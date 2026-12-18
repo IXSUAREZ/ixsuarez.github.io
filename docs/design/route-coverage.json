@@ -96,6 +96,12 @@
   ],
   "supporting_documents": [
     {
+      "file": "chess/index.html",
+      "integration_errors": [],
+      "source_controls": {},
+      "visual_review": "pending"
+    },
+    {
       "file": "simply-endorsed/index.html",
       "integration_errors": [],
       "source_controls": {},

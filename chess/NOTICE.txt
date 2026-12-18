@@ -1,0 +1,1 @@
+Chess Pocket is distributed under GPL-3.0-or-later. See licenses/GPL-3.0.txt and source.zip. Includes Chessground by Lichess (GPL-3.0-or-later) and pieces by Colin M. L. Burnett (GPL-2.0-or-later). See licenses for further notices.

@@ -51,13 +51,15 @@ for p in root.rglob('*.html'):
   base=re.sub(r'href="(?:\.\./|\./)*style\.css(?:\?[^"]*)?"', 'href="/blog/style.css?v='+app_versions['blog/style.css']+'"',base)
  if rel.parts[0]=='simply-endorsed':
   base=re.sub(r'href="(?:\.\./)+css/seo\.css(?:\?[^"]*)?"', 'href="/simply-endorsed/css/seo.css?v='+app_versions['simply-endorsed/css/seo.css']+'"',base)
- if rel.parts[0]=='foi-cards':
-  base=re.sub(r'src="app\.js(?:\?[^"]*)?"', 'src="/foi-cards/app.js?v='+app_versions['foi-cards/app.js']+'"',base)
-  base=re.sub(r'href="styles\.css(?:\?[^"]*)?"', 'href="/foi-cards/styles.css?v='+app_versions['foi-cards/styles.css']+'"',base)
  if not re.search(r'<head[\s>]',s,re.I):continue
  t=re.sub(r'\n?\s*<script src="/assets/appearance.js(?:\?[^\"]*)?"></script>','',base)
  t=re.sub(r'\s*<meta\s+[^>]*name="theme-color"[^>]*>\s*','',t,flags=re.I)
- t=re.sub(r'(<head[^>]*>)\s*',lambda m:m.group(1)+'\n<meta name="theme-color" content="#E3E3E3">\n'+appearance+'\n',t,count=1,flags=re.I)
+ t=re.sub(r'(<head[^>]*>)\s*',lambda m:m.group(1)+'\n<meta name="theme-color" content="#F4F1EA">\n'+appearance+'\n',t,count=1,flags=re.I)
+ # Dock, search and canvas light: every page carrying the shared dock.
+ t=re.sub(r'\s*<(?:link[^>]*href|script[^>]*src)="/assets/glass\.(?:css|js)(?:\?[^"]*)?"[^>]*>(?:</script>)?','',t)
+ shell='class="av-destinations"' in t
+ if shell:
+  t=t.replace('</head>',f'<link rel="stylesheet" href="/assets/glass.css?v={asset_versions["assets/glass.css"]}">\n<script defer src="/assets/glass.js?v={asset_versions["assets/glass.js"]}"></script>\n</head>',1)
  # The single material authority must follow every app-owned stylesheet.
  t=re.sub(r'\s*<link[^>]*href="/assets/avionics\.css(?:\?[^\"]*)?"[^>]*>', '', t)
  t=t.replace('</head>',f'<link rel="stylesheet" href="/assets/avionics.css?v={version}">\n</head>')

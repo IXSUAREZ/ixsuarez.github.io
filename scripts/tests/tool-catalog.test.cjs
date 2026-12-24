@@ -116,7 +116,7 @@ test('old carousel preferences and blocked storage cannot hide apps on arrival',
   } finally { p.close(); }
   const restored = setup({enhance: false});
   try {
-    restored.w.sessionStorage.setItem('suarez:tool-orbit:v1', JSON.stringify({group: 'training', selected: 'foi-cards'}));
+    restored.w.sessionStorage.setItem('suarez:tool-orbit:v1', JSON.stringify({group: 'training', selected: 'retired-app'}));
     restored.w.eval(script);
     assert.equal(visible(restored.d).length, catalog.tools.length);
   } finally { restored.close(); }

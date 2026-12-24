@@ -1,28 +1,34 @@
-/* Approved SuarezCFI neumorphic materials. Source-owned, stable export asset.
+/* SuarezCFI glass materials for Crank & Core. Source-owned, stable export asset.
+   The file name is kept because released pages and caches refer to it.
    Canonical site tokens take precedence; fallbacks support standalone previews.
    Diagrams, engine geometry, phase colors, and calculated quantities are untouched. */
 :root {
-  --nu-canvas:var(--av-neu-canvas,#e3e3e3);
-  --nu-surface:var(--av-neu-surface,#e3e3e3);
-  --nu-well:var(--av-neu-well,#dedede);
-  --nu-ink:var(--g-ink,#25282b);
-  --nu-muted:var(--g-muted,#53575b);
-  --nu-line:var(--g-line,#b6b6b6);
-  --nu-accent:var(--g-accent,#795820);
-  --nu-gold:var(--g-gold,#e2b44b);
-  --nu-key-ink:var(--g-key-ink,#232323);
-  --nu-shadow:var(--av-neu-shadow,9px 9px 20px #00000020,-9px -9px 20px #ffffffd9);
-  --nu-shadow-sm:var(--av-neu-shadow-sm,4px 4px 9px #00000021,-4px -4px 9px #ffffffc7);
-  --nu-inset:var(--av-neu-inset,inset 3px 3px 7px #00000022,inset -3px -3px 7px #ffffffbb);
-  --nu-gold-shadow:var(--av-neu-gold-shadow,4px 4px 9px #00000026,-4px -4px 9px #ffffffbb,inset 0 1px 1px #fff9);
+  --nu-canvas:var(--av-neu-canvas,#f4f1ea);
+  --nu-surface:var(--av-neu-surface,#f4f1ea);
+  --nu-well:var(--av-neu-well,#ebe4d5);
+  --nu-ink:var(--g-ink,#231f18);
+  --nu-muted:var(--g-muted,#5f5747);
+  --nu-line:var(--g-line,#cdbf9f);
+  --nu-accent:var(--g-accent,#76510f);
+  --nu-gold:var(--g-gold,#e3b741);
+  --nu-key-ink:var(--g-key-ink,#231a06);
+  --nu-shadow:var(--av-neu-shadow,0 24px 48px -24px #5c461a59);
+  --nu-shadow-sm:var(--av-neu-shadow-sm,0 10px 20px -12px #5c461a59);
+  --nu-inset:var(--av-neu-inset,inset 0 2px 5px #5c461a29);
+  --nu-gold-shadow:var(--av-neu-gold-shadow,0 12px 24px -12px #b07e18bf,inset 0 1px 0 #ffffffb3);
+  --nu-clear:var(--g-clear,linear-gradient(165deg,#fffffff2,#ffffff75 48%,#ffffffbd));
+  --nu-clear-shadow:var(--g-clear-shadow,inset 0 0 0 1px #ffffffcc,0 0 0 1px #5c461a21,0 14px 24px -14px #5c461a80);
+  --nu-field:var(--g-field,#f3eee2);--nu-field-shadow:var(--g-field-shadow,inset 0 2px 5px #5c461a29);
+  --nu-display:var(--font-display,Archivo,"Arial Black",Arial,sans-serif);--nu-text:var(--font-ui,"Plus Jakarta Sans",system-ui,sans-serif);
+  --nu-rule:var(--g-rule,#231f18);--nu-press:transform .5s var(--g-spring,ease-out);
 }
 :root:is([data-suarez-theme="dark"],[data-gold-mode="dark"],[data-theme="night"]) {
-  --nu-canvas:var(--av-neu-canvas,#414141);--nu-surface:var(--av-neu-surface,#414141);--nu-well:var(--av-neu-well,#393939);
-  --nu-ink:var(--g-ink,#f4f4f4);--nu-muted:var(--g-muted,#c7c7c7);--nu-line:var(--g-line,#747474);--nu-accent:var(--g-accent,#f0d28a);
-  --nu-shadow:var(--av-neu-shadow,9px 9px 20px #00000052,-9px -9px 20px #ffffff0d);
-  --nu-shadow-sm:var(--av-neu-shadow-sm,4px 4px 9px #00000052,-4px -4px 9px #ffffff0d);
-  --nu-inset:var(--av-neu-inset,inset 3px 3px 7px #00000052,inset -3px -3px 7px #ffffff0d);
-  --nu-gold-shadow:var(--av-neu-gold-shadow,4px 4px 9px #00000052,-4px -4px 9px #ffffff0d,inset 0 1px 1px #fff8);
+  --nu-canvas:var(--av-neu-canvas,#181613);--nu-surface:var(--av-neu-surface,#181613);--nu-well:var(--av-neu-well,#100e0a);
+  --nu-ink:var(--g-ink,#f8f4ec);--nu-muted:var(--g-muted,#c9bfab);--nu-line:var(--g-line,#6b5f48);--nu-accent:var(--g-accent,#f0d28a);
+  --nu-shadow:var(--av-neu-shadow,0 24px 48px -24px #000);
+  --nu-shadow-sm:var(--av-neu-shadow-sm,0 10px 20px -12px #000);
+  --nu-inset:var(--av-neu-inset,inset 0 2px 6px #0008);
+  --nu-gold-shadow:var(--av-neu-gold-shadow,0 14px 28px -12px #e3b74180,inset 0 1px 0 #fff8);
   color-scheme:dark;
 }
 @media(prefers-contrast:more) { :root {--nu-line:currentColor} }
@@ -32,13 +38,13 @@ html body,html body #root,html body .app {background:var(--nu-canvas)!important;
 html body .app :is(.topbar,.preset-bar,.study-navigation,.explorer-context,.explorer-tool-deck,.sidebar,.inspector,.learning-guide,.explorer-panel,.study-panel,.control-deck,.edge-rail,.navigation-rail,.action-rail,.explorer-corner,.resource-menu>div,.more-menu>div,.reading-actions,.sidebar-title) {
   background:var(--nu-surface)!important;color:var(--nu-ink)!important;border-color:color-mix(in srgb,var(--nu-line) 35%,transparent)!important;box-shadow:var(--nu-shadow)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
 }
-html body .app :is(.explorer-panel,.study-panel,.inspector,.learning-guide,.control-deck,.edge-rail,.navigation-rail,.action-rail,.explorer-corner,.resource-menu>div,.more-menu>div) {border-radius:18px!important}
+html body .app :is(.explorer-panel,.study-panel,.inspector,.learning-guide,.control-deck,.edge-rail,.navigation-rail,.action-rail,.explorer-corner,.resource-menu>div,.more-menu>div) {border-radius:32px!important}
 html body .app .viewport {background:var(--nu-canvas)!important;box-shadow:none!important}
 html body .app :is(button,select,.resource-menu>summary,.more-menu>summary,.search,.browse-tabs,.tool-content,.official-source-links a,.model-notice,.collection-specs) {
-  border:1px solid color-mix(in srgb,var(--nu-line) 30%,transparent)!important;border-radius:11px!important;background:var(--nu-surface)!important;color:var(--nu-ink)!important;
-  box-shadow:var(--nu-shadow-sm)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  border:1px solid transparent!important;border-radius:999px!important;background:var(--nu-clear)!important;color:var(--nu-ink)!important;
+  box-shadow:var(--nu-clear-shadow)!important;backdrop-filter:blur(14px) saturate(160%)!important;-webkit-backdrop-filter:blur(14px) saturate(160%)!important;transition:var(--nu-press),box-shadow .25s!important;
 }
-html body .app :is(.search,select,.browse-tabs,.phase-control) {box-shadow:var(--nu-inset)!important}
+html body .app :is(.search,select,.browse-tabs,.phase-control) {background:var(--nu-field)!important;box-shadow:var(--nu-field-shadow)!important}
 html body .app .search input {background:transparent!important;color:var(--nu-ink)!important;box-shadow:none!important}
 html body .app :is(.primary,.engine-choice,.engine-switcher button[aria-pressed=true],.preset-bar button[aria-pressed=true],.study-tabs button[aria-pressed=true],.panel-navigation button[aria-expanded=true],.tools-tabs button[aria-pressed=true],.browse-tabs button[aria-pressed=true],.part-row.active,.tool-disclosure>button[aria-expanded=true],.resource-menu[open]>summary) {
   border:1px solid var(--g-edge,#a77a29)!important;background:var(--nu-gold)!important;color:var(--nu-key-ink)!important;box-shadow:var(--nu-gold-shadow)!important;
@@ -47,12 +53,12 @@ html body .app :is(.engine-switcher button[aria-pressed=true],.part-row.active,.
 html body .app :is(.collection-intro h1,.engine-title,.lycoming-title,.product-wordmark h1,.inspector h2,.inspector h3,.learning-guide h2,.source-library h3,.official-source-links strong) {color:var(--nu-ink)!important}
 html body .app :is(.product-wordmark p,.selection-caption,.collection-specs,.model-notice,.list-caption,.catalog-note p,.part-row small,.view-label,.motion-title small,.learning-guide p,.inspector p,.official-source-links small,.source-link small,.lesson-step-navigation,.dialog-body p,.dialog-body li) {color:var(--nu-muted)!important}
 html body .app :is(.product-wordmark h1 span,.resource-menu>summary svg,.status-button,.kicker,.loading-eyebrow) {color:var(--nu-accent)!important}
-html body .audit-dialog {background:var(--nu-surface)!important;color:var(--nu-ink)!important;border:1px solid var(--nu-line)!important;border-radius:20px;box-shadow:var(--nu-shadow)!important;backdrop-filter:none!important}
+html body .audit-dialog {background:var(--nu-surface)!important;color:var(--nu-ink)!important;border:1px solid var(--nu-line)!important;border-radius:36px;box-shadow:var(--nu-shadow)!important;backdrop-filter:none!important}
 html body .audit-dialog :is(.dialog-head,.audit-stats,.import-review,.official-source-links a) {background:var(--nu-surface)!important;color:var(--nu-ink)!important;backdrop-filter:none!important}
 html body .audit-dialog .dialog-head {box-shadow:var(--nu-shadow-sm)!important}
 html body .app :is(button,a,input,select,summary):focus-visible {outline:3px solid var(--nu-accent)!important;outline-offset:3px}
 html body .app input[type=range] {accent-color:var(--nu-accent)}
-html body .app button:not(:disabled):active {box-shadow:var(--nu-inset)!important;transform:translateY(1px)}
+html body .app button:not(:disabled):not(.engine-hit-area):active {transform:scale(.955);transition-duration:.09s!important}
 /* Floating panels retain their existing placement and responsive behavior. */
 @media(prefers-reduced-motion:reduce) {html body .app :is(button,.explorer-panel,.study-panel) {transition:none!important}}
 
@@ -81,11 +87,11 @@ html body .ignition-lab :is(h2,h3,.lab-evidence strong,.lab-explanation>strong) 
 html body .ignition-lab :is(.lab-letter,.lab-orbit-note,.lab-live-state>span:not(.spark-live),.lab-spark-destinations>span:not(.on),.lab-differences thead) {
   background:var(--nu-surface)!important;background-image:none!important;color:var(--nu-ink)!important;border-color:var(--nu-line)!important;box-shadow:var(--nu-inset)!important;
 }
-html body .ignition-lab button {background:var(--nu-surface)!important;color:var(--nu-ink)!important;border-color:var(--nu-line)!important;box-shadow:var(--nu-shadow-sm)!important;border-radius:11px}
+html body .ignition-lab button {background:var(--nu-clear)!important;color:var(--nu-ink)!important;border-color:transparent!important;box-shadow:var(--nu-clear-shadow)!important;border-radius:999px;transition:var(--nu-press)}
 html body .ignition-lab button[aria-pressed=true] {background:var(--nu-gold)!important;color:var(--nu-key-ink)!important;border-color:var(--g-edge,#a77a29)!important;box-shadow:var(--nu-gold-shadow)!important}
 html body .ignition-lab select {background:var(--nu-surface)!important;color:var(--nu-ink)!important;box-shadow:var(--nu-inset)!important;border-color:var(--nu-line)!important}
 html body .ignition-lab :is(button,a,input,select):focus-visible {outline:3px solid var(--nu-accent)!important;outline-offset:3px}
-html body .ignition-lab button:not(:disabled):active {box-shadow:var(--nu-inset)!important}
+html body .ignition-lab button:not(:disabled):active {transform:scale(.955)}
 /* Stroke and valve colors carry teaching meaning; only neutral chrome changes. */
 html body .app :is(.combustion-live-state,.cycle-card.firing-order-card) {background:var(--nu-surface)!important;color:var(--nu-ink)!important;box-shadow:var(--nu-inset)!important;border-color:var(--nu-line)!important;border-radius:12px}
 html body .app .combustion-live-state {border-left-color:var(--stage-color)!important}
@@ -105,7 +111,6 @@ html body .app button:is([aria-pressed=true],[role=switch][aria-checked=true],[a
  background:var(--nu-gold)!important;color:var(--nu-key-ink)!important;
  border-color:var(--g-edge,#a77a29)!important;box-shadow:var(--nu-gold-shadow)!important;
 }
-html body .app button:not(:disabled):active {box-shadow:var(--nu-inset)!important}
 
 /* The alternate engine's learning guide uses distinct neutral fact/readout names. */
 html body .app .lycoming-guide :is(.lycoming-eyebrow,.lycoming-angle,.lycoming-facts b,.lycoming-source-note a) {color:var(--nu-accent)!important}
@@ -226,3 +231,54 @@ html body #root .app.collection:not(.fi-app) .engine-choice {
 html body #root .app.collection:not(.fi-app) .engine-choice:is(:hover,:active) {transform:none}
 html body #root .app.collection:not(.fi-app) .category-picker {flex-wrap:wrap;width:fit-content}
 html body #root .app.collection:not(.fi-app) .category-picker button {min-width:0;white-space:normal;overflow-wrap:anywhere}
+
+/* Bold structure, soft glass: the site's type, one ink rule, floating glass.
+   Rows and cards that hold several lines keep a softer corner than a pill. */
+html body .app,html body :is(.audit-dialog,.ignition-lab) {font-family:var(--nu-text)!important;--font-ui:var(--nu-text)}
+html body .app :is(h1,h2,h3,.engine-title),html body :is(.audit-dialog,.ignition-lab) :is(h2,h3) {font-family:var(--nu-display)!important;font-weight:900!important;letter-spacing:-.04em!important}
+html body .app :is(.kicker,.kicker *,.view-label,.engine-switcher button span,.collection-specs span,.product-descriptor),html body :is(.audit-dialog .eyebrow,.ignition-lab .kicker) {font-family:var(--nu-text)!important;letter-spacing:.01em!important;text-transform:none!important}
+html body .app .kicker,html body .audit-dialog .eyebrow {font-size:13px!important;font-weight:700!important}
+html body #root .app.collection>.topbar {background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body #root .app .collection-intro {text-align:left}
+html body #root .app .collection-intro h2 {font-size:clamp(3rem,6vw,5.4rem)!important;line-height:.92!important;max-width:none;margin:12px 0 0}
+html body #root .app.collection:not(.fi-app) .collection-intro>p:not(.kicker) {margin:20px 0 0;font-size:clamp(17px,1.35vw,20px)}
+html body #root .app .collection-intro .kicker {justify-content:flex-start;margin:0}
+html body #root .app.collection:not(.fi-app) .engine-switcher {margin:28px 0 0;justify-content:flex-start}
+html body #root .app.collection:not(.fi-app) .engine-switcher button {min-height:66px;padding:12px 28px}
+html body #root .app .engine-switcher strong {font:800 17px/1.2 var(--nu-display);letter-spacing:-.025em}
+html body #root .app .engine-switcher button span {font-size:13px}
+html body #root .app .engine-choice {min-height:58px;padding-inline:30px!important;font-size:16px;font-weight:700}
+html body .app :is(.part-row,.tool-content,.model-notice,.collection-specs,.official-source-links a) {border-radius:22px!important}
+html body .app :is(.tool-disclosure>button,.lesson-list button,.source-link) {border-radius:22px!important}
+html body #root .app .engine-hit-area {backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:none!important;box-shadow:none!important}
+html body .app .part-row {margin-block:4px}
+html body .app .part-row small {font-family:var(--nu-text)!important;font-size:12px}
+html body .app .phase-control {box-sizing:border-box;padding:8px 18px!important;border-radius:999px!important;border:0!important}
+html body .app :is(.phase-control,.phase-control span,.phase-control output,.product-descriptor) {color:var(--nu-muted)!important;font-family:var(--nu-text)!important}
+html body .app :is(.firing-disclosure,.firing-disclosure>.firing-toggle) {border-radius:24px!important}
+html body .app .firing-disclosure>.firing-toggle {width:100%;padding-inline:18px!important}
+html body .app .explorer-panel .combustion-toggle {margin-inline:0;width:100%;justify-content:flex-start}
+html body .app .rail-button {border-radius:22px!important;font-weight:700}
+html body .app .explorer-panel {background:color-mix(in srgb,var(--nu-surface) 86%,transparent)!important;backdrop-filter:blur(26px) saturate(170%)!important;-webkit-backdrop-filter:blur(26px) saturate(170%)!important}
+html body .app .explorer-panel-header h2 {font-size:1.7rem!important;line-height:1}
+@media(max-width:620px) {html body #root .app .collection-intro h2 {font-size:clamp(2.7rem,14vw,4.4rem)!important}}
+@media(prefers-reduced-motion:reduce) {html body :is(.app,.ignition-lab) button {transition:none!important}}
+@media(prefers-reduced-transparency:reduce) {html body .app :is(button,summary,.explorer-panel) {background-color:var(--nu-surface)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+/* Wide screens: headline and choices on the left, the engine beside them. */
+@media(min-width:1000px) {
+ html body #root .app.collection:not(.fi-app) .viewport {grid-template-columns:minmax(0,9fr) minmax(0,10fr);grid-template-rows:auto auto auto auto 1fr;column-gap:clamp(24px,3vw,56px);row-gap:20px;padding-top:clamp(20px,5vh,64px)}
+ html body #root .app .collection-intro h2 {font-size:clamp(3.4rem,6.6vw,6.6rem)!important}
+ html body #root .app.collection:not(.fi-app) .collection-intro {grid-area:1 / 1}
+ html body #root .app.collection:not(.fi-app) .engine-title {grid-area:2 / 1;justify-self:start;margin-top:16px;font-size:2.6rem!important}
+ html body #root .app.collection:not(.fi-app) .collection-specs {grid-area:3 / 1;justify-self:start}
+ html body #root .app.collection:not(.fi-app) .engine-choice {grid-area:4 / 1;justify-self:start}
+ html body #root .app.collection:not(.fi-app) .viewport>:is(.canvas-host,.loading-model,.reference-stage),html body #root .app.collection:not(.fi-app) .engine-hit-area {grid-area:1 / 2 / -1 / 3;height:calc(100dvh - 190px);min-height:480px;align-self:start}
+}
+/* The opening veil follows the page in both modes; its blueprint stays original. */
+html body .app .viewport>.loading-model {background:color-mix(in srgb,var(--nu-surface) 90%,transparent)!important;border:1px solid color-mix(in srgb,var(--nu-line) 25%,transparent)!important;border-radius:36px!important;box-shadow:var(--nu-shadow)!important;color:var(--nu-ink)!important}
+html body .app .loading-copy strong {color:var(--nu-ink)!important;font-family:var(--nu-display);font-weight:900}
+html body .app .loading-copy>span:nth-of-type(2) {color:var(--nu-muted)!important}
+html body .app .loading-eyebrow {font:700 13px/1.4 var(--nu-text)!important;letter-spacing:.01em!important;color:var(--nu-accent)!important}
+:root:is([data-gold-mode="dark"],[data-suarez-theme="dark"]) body .app .loading-model svg {filter:brightness(1.7)}
+/* Narrow screens: the page places its notes and Resources keys on this line. */
+@media(max-width:999px) {html body #root .app.collection:not(.fi-app) .collection-intro {padding-top:44px}}

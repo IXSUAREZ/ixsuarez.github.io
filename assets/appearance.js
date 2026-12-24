@@ -1,4 +1,4 @@
-/* Shared neumorphic gold appearance; System on first visit. */
+/* Shared glass and gold appearance; off-white (Day) on first visit. */
 (function () {
   'use strict';
   var key = 'suarez-cfi-appearance', legacyKey = 'suarez:appearance', solidKey = 'suarez:solid-controls';
@@ -9,7 +9,7 @@
   function save(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
   var stored = read(key), preference = stored;
   // Migrate only when the canonical key is absent. An invalid canonical value
-  // deliberately resolves to System instead of resurrecting a stale override.
+  // deliberately resolves to Day instead of resurrecting a stale override.
   if (stored === null) {
     preference = normalize(read(legacyKey));
     if (!valid(preference)) {
@@ -17,13 +17,13 @@
     }
     if (valid(preference)) save(key, preference);
   }
-  if (!valid(preference)) preference = 'system';
+  if (!valid(preference)) preference = 'day';
   var solid = read(solidKey) === 'true';
   var os = matchMedia('(prefers-color-scheme: dark)');
   var transparency = matchMedia('(prefers-reduced-transparency: reduce)');
   function themeColor(theme) {
     document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#414141' : '#E3E3E3');
+      meta.setAttribute('content', theme === 'dark' ? '#181613' : '#F4F1EA');
     });
   }
   function apply() {
@@ -32,7 +32,7 @@
     root.dataset.theme = preference;
     root.dataset.goldMode = dark ? 'dark' : 'day';
     root.dataset.goldFinish = 'aurum';
-    root.dataset.design = 'neumorphism';
+    root.dataset.design = 'glass';
     root.dataset.goldEffects = solid || transparency.matches ? 'quiet' : 'normal';
     root.dataset.suarezTheme = theme;
     root.dataset.suarezPreference = preference === 'day' ? 'light' : preference;
@@ -62,12 +62,12 @@
   window.addEventListener('storage', function (event) {
     if (event.key === key || event.key === null) {
       var next = event.key === null ? read(key) : event.newValue;
-      preference = valid(next) ? next : 'system';
+      preference = valid(next) ? next : 'day';
       if (event.key === null) solid = read(solidKey) === 'true';
       apply();
     } else if (event.key === legacyKey) {
       var migrated = normalize(event.newValue);
-      preference = valid(migrated) ? migrated : 'system'; save(key, preference); apply();
+      preference = valid(migrated) ? migrated : 'day'; save(key, preference); apply();
     } else if (event.key === solidKey) { solid = event.newValue === 'true'; apply(); }
   });
   [os, transparency].forEach(function (media) {

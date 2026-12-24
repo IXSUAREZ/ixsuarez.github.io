@@ -39,8 +39,6 @@ def apply():
             category = "home-page"
         elif relative.parts[0] in {"simply-endorsed-cfi", "part-61-calculator", "certificate-generator"}:
             category = "tool-page"
-        elif relative.parts[0] == "foi-cards":
-            category = "foi-page"
         def body(match):
             attrs = match.group(1)
             classes = re.search(r'class="([^"]*)"', attrs)

@@ -1,14 +1,14 @@
 {
   "scope": "Canonical opaque text, input-border and base metallic-gradient pairs plus Simply Endorsed category text on filled cards and normal/hover Day/Night reading surfaces. Night hover retains the solid surface and adds a gold edge. Includes sRGB glass compositing over black/white bounds, shared error text and text-selection colors. Excludes edge shadows, other app overrides, diagrams, disabled states and full rendered accessibility.",
-  "stylesheet_sha256": "0504f391630d1155b4d2302afcec473d3702e1fe576f1c829e82ccd97f9c3fdf",
+  "stylesheet_sha256": "d9e0a0fc048df3f95e201961ca7197984a7d4f9b37b6268b3ea60cacb6e87875",
   "category_palette_sha256": "e4ffa6a6a24591eebe284898554ecf51df5b17c9974b6241200a08a43c4d297d",
-  "category_stylesheet_sha256": "79cba30646222aa49f6efbd012cfddb3877308cde5a08504d517961da9deec91",
+  "category_stylesheet_sha256": "6b8d8d6369921e5ee67d20323c5d0fd1c982b671f64483606c2079ceb635f56f",
   "checks": [
     {
       "mode": "day",
       "foreground": "--g-ink",
       "background": "--g-bg",
-      "ratio": 11.64,
+      "ratio": 14.537,
       "required": 4.5,
       "pass": true
     },
@@ -16,7 +16,7 @@
       "mode": "day",
       "foreground": "--g-ink",
       "background": "--g-surface",
-      "ratio": 11.64,
+      "ratio": 15.594,
       "required": 4.5,
       "pass": true
     },
@@ -24,7 +24,7 @@
       "mode": "day",
       "foreground": "--g-ink",
       "background": "--g-raised",
-      "ratio": 12.304,
+      "ratio": 16.398,
       "required": 4.5,
       "pass": true
     },
@@ -32,7 +32,7 @@
       "mode": "day",
       "foreground": "--g-ink",
       "background": "--g-well",
-      "ratio": 10.894,
+      "ratio": 13.298,
       "required": 4.5,
       "pass": true
     },
@@ -40,7 +40,7 @@
       "mode": "day",
       "foreground": "--g-muted",
       "background": "--g-bg",
-      "ratio": 5.458,
+      "ratio": 5.956,
       "required": 4.5,
       "pass": true
     },
@@ -48,7 +48,7 @@
       "mode": "day",
       "foreground": "--g-muted",
       "background": "--g-surface",
-      "ratio": 5.458,
+      "ratio": 6.389,
       "required": 4.5,
       "pass": true
     },
@@ -56,7 +56,7 @@
       "mode": "day",
       "foreground": "--g-muted",
       "background": "--g-raised",
-      "ratio": 5.77,
+      "ratio": 6.718,
       "required": 4.5,
       "pass": true
     },
@@ -64,7 +64,7 @@
       "mode": "day",
       "foreground": "--g-muted",
       "background": "--g-well",
-      "ratio": 5.108,
+      "ratio": 5.448,
       "required": 4.5,
       "pass": true
     },
@@ -72,7 +72,7 @@
       "mode": "day",
       "foreground": "--g-accent",
       "background": "--g-bg",
-      "ratio": 5.375,
+      "ratio": 6.116,
       "required": 4.5,
       "pass": true
     },
@@ -80,7 +80,7 @@
       "mode": "day",
       "foreground": "--g-accent",
       "background": "--g-surface",
-      "ratio": 5.375,
+      "ratio": 6.56,
       "required": 4.5,
       "pass": true
     },
@@ -88,7 +88,7 @@
       "mode": "day",
       "foreground": "--g-accent",
       "background": "--g-raised",
-      "ratio": 5.682,
+      "ratio": 6.898,
       "required": 4.5,
       "pass": true
     },
@@ -96,7 +96,7 @@
       "mode": "day",
       "foreground": "--g-accent",
       "background": "--g-well",
-      "ratio": 5.031,
+      "ratio": 5.594,
       "required": 4.5,
       "pass": true
     },
@@ -112,7 +112,7 @@
       "mode": "day",
       "foreground": "--av-error",
       "background": "--g-bg",
-      "ratio": 5.49,
+      "ratio": 6.246,
       "required": 4.5,
       "pass": true
     },
@@ -120,7 +120,7 @@
       "mode": "day",
       "foreground": "--av-error",
       "background": "--g-surface",
-      "ratio": 5.49,
+      "ratio": 6.7,
       "required": 4.5,
       "pass": true
     },
@@ -128,7 +128,7 @@
       "mode": "day",
       "foreground": "--av-error",
       "background": "--g-raised",
-      "ratio": 5.803,
+      "ratio": 7.045,
       "required": 4.5,
       "pass": true
     },
@@ -136,7 +136,7 @@
       "mode": "day",
       "foreground": "--av-error",
       "background": "--g-well",
-      "ratio": 5.138,
+      "ratio": 5.714,
       "required": 4.5,
       "pass": true
     },
@@ -144,7 +144,7 @@
       "mode": "day",
       "foreground": "--g-ink",
       "background": "navigation material over black/white bounds",
-      "ratio": 11.64,
+      "ratio": 13.355,
       "required": 4.5,
       "pass": true
     },
@@ -152,7 +152,7 @@
       "mode": "day",
       "foreground": "--g-muted",
       "background": "navigation material over black/white bounds",
-      "ratio": 5.458,
+      "ratio": 5.472,
       "required": 4.5,
       "pass": true
     },
@@ -160,7 +160,7 @@
       "mode": "day",
       "foreground": "--g-accent",
       "background": "navigation material over black/white bounds",
-      "ratio": 5.375,
+      "ratio": 5.618,
       "required": 4.5,
       "pass": true
     },
@@ -168,7 +168,7 @@
       "mode": "day",
       "foreground": "--g-control-line",
       "background": "--g-surface",
-      "ratio": 3.298,
+      "ratio": 3.661,
       "required": 3,
       "pass": true
     },
@@ -176,7 +176,7 @@
       "mode": "day",
       "foreground": "--g-control-line",
       "background": "--g-raised",
-      "ratio": 3.486,
+      "ratio": 3.85,
       "required": 3,
       "pass": true
     },
@@ -192,7 +192,7 @@
       "mode": "dark",
       "foreground": "--g-ink",
       "background": "--g-bg",
-      "ratio": 9.281,
+      "ratio": 16.46,
       "required": 4.5,
       "pass": true
     },
@@ -200,7 +200,7 @@
       "mode": "dark",
       "foreground": "--g-ink",
       "background": "--g-surface",
-      "ratio": 9.281,
+      "ratio": 15.14,
       "required": 4.5,
       "pass": true
     },
@@ -208,7 +208,7 @@
       "mode": "dark",
       "foreground": "--g-ink",
       "background": "--g-raised",
-      "ratio": 8.316,
+      "ratio": 13.53,
       "required": 4.5,
       "pass": true
     },
@@ -216,7 +216,7 @@
       "mode": "dark",
       "foreground": "--g-ink",
       "background": "--g-well",
-      "ratio": 10.342,
+      "ratio": 17.413,
       "required": 4.5,
       "pass": true
     },
@@ -224,7 +224,7 @@
       "mode": "dark",
       "foreground": "--g-muted",
       "background": "--g-bg",
-      "ratio": 6.618,
+      "ratio": 9.473,
       "required": 4.5,
       "pass": true
     },
@@ -232,7 +232,7 @@
       "mode": "dark",
       "foreground": "--g-muted",
       "background": "--g-surface",
-      "ratio": 6.618,
+      "ratio": 8.713,
       "required": 4.5,
       "pass": true
     },
@@ -240,7 +240,7 @@
       "mode": "dark",
       "foreground": "--g-muted",
       "background": "--g-raised",
-      "ratio": 5.93,
+      "ratio": 7.786,
       "required": 4.5,
       "pass": true
     },
@@ -248,7 +248,7 @@
       "mode": "dark",
       "foreground": "--g-muted",
       "background": "--g-well",
-      "ratio": 7.375,
+      "ratio": 10.021,
       "required": 4.5,
       "pass": true
     },
@@ -256,7 +256,7 @@
       "mode": "dark",
       "foreground": "--g-accent",
       "background": "--g-bg",
-      "ratio": 6.979,
+      "ratio": 12.345,
       "required": 4.5,
       "pass": true
     },
@@ -264,7 +264,7 @@
       "mode": "dark",
       "foreground": "--g-accent",
       "background": "--g-surface",
-      "ratio": 6.979,
+      "ratio": 11.355,
       "required": 4.5,
       "pass": true
     },
@@ -272,7 +272,7 @@
       "mode": "dark",
       "foreground": "--g-accent",
       "background": "--g-raised",
-      "ratio": 6.253,
+      "ratio": 10.148,
       "required": 4.5,
       "pass": true
     },
@@ -280,7 +280,7 @@
       "mode": "dark",
       "foreground": "--g-accent",
       "background": "--g-well",
-      "ratio": 7.777,
+      "ratio": 13.06,
       "required": 4.5,
       "pass": true
     },
@@ -296,7 +296,7 @@
       "mode": "dark",
       "foreground": "--av-error",
       "background": "--g-bg",
-      "ratio": 6.717,
+      "ratio": 11.882,
       "required": 4.5,
       "pass": true
     },
@@ -304,7 +304,7 @@
       "mode": "dark",
       "foreground": "--av-error",
       "background": "--g-surface",
-      "ratio": 6.717,
+      "ratio": 10.929,
       "required": 4.5,
       "pass": true
     },
@@ -312,7 +312,7 @@
       "mode": "dark",
       "foreground": "--av-error",
       "background": "--g-raised",
-      "ratio": 6.019,
+      "ratio": 9.767,
       "required": 4.5,
       "pass": true
     },
@@ -320,7 +320,7 @@
       "mode": "dark",
       "foreground": "--av-error",
       "background": "--g-well",
-      "ratio": 7.485,
+      "ratio": 12.57,
       "required": 4.5,
       "pass": true
     },
@@ -328,7 +328,7 @@
       "mode": "dark",
       "foreground": "--g-ink",
       "background": "navigation material over black/white bounds",
-      "ratio": 9.281,
+      "ratio": 12.942,
       "required": 4.5,
       "pass": true
     },
@@ -336,7 +336,7 @@
       "mode": "dark",
       "foreground": "--g-muted",
       "background": "navigation material over black/white bounds",
-      "ratio": 6.618,
+      "ratio": 7.448,
       "required": 4.5,
       "pass": true
     },
@@ -344,7 +344,7 @@
       "mode": "dark",
       "foreground": "--g-accent",
       "background": "navigation material over black/white bounds",
-      "ratio": 6.979,
+      "ratio": 9.707,
       "required": 4.5,
       "pass": true
     },
@@ -352,7 +352,7 @@
       "mode": "dark",
       "foreground": "--g-control-line",
       "background": "--g-surface",
-      "ratio": 4.144,
+      "ratio": 4.56,
       "required": 3,
       "pass": true
     },
@@ -360,7 +360,7 @@
       "mode": "dark",
       "foreground": "--g-control-line",
       "background": "--g-raised",
-      "ratio": 3.713,
+      "ratio": 4.075,
       "required": 3,
       "pass": true
     },
@@ -384,7 +384,7 @@
       "mode": "day",
       "foreground": "practical-test-prereqs label (90% category + 10% black)",
       "background": "--g-surface",
-      "ratio": 4.987,
+      "ratio": 6.086,
       "required": 4.5,
       "pass": true
     },
@@ -392,7 +392,7 @@
       "mode": "day hover",
       "foreground": "practical-test-prereqs label (90% category + 10% black)",
       "background": "--g-raised",
-      "ratio": 5.272,
+      "ratio": 6.4,
       "required": 4.5,
       "pass": true
     },
@@ -400,7 +400,7 @@
       "mode": "dark",
       "foreground": "practical-test-prereqs label",
       "background": "--g-surface",
-      "ratio": 5.234,
+      "ratio": 8.515,
       "required": 4.5,
       "pass": true
     },
@@ -408,7 +408,7 @@
       "mode": "dark hover",
       "foreground": "practical-test-prereqs label",
       "background": "--g-surface with gold edge",
-      "ratio": 5.234,
+      "ratio": 8.515,
       "required": 4.5,
       "pass": true
     },
@@ -424,7 +424,7 @@
       "mode": "day",
       "foreground": "student-pilot label (90% category + 10% black)",
       "background": "--g-surface",
-      "ratio": 5.253,
+      "ratio": 6.411,
       "required": 4.5,
       "pass": true
     },
@@ -432,7 +432,7 @@
       "mode": "day hover",
       "foreground": "student-pilot label (90% category + 10% black)",
       "background": "--g-raised",
-      "ratio": 5.553,
+      "ratio": 6.742,
       "required": 4.5,
       "pass": true
     },
@@ -440,7 +440,7 @@
       "mode": "dark",
       "foreground": "student-pilot label",
       "background": "--g-surface",
-      "ratio": 6.494,
+      "ratio": 10.566,
       "required": 4.5,
       "pass": true
     },
@@ -448,7 +448,7 @@
       "mode": "dark hover",
       "foreground": "student-pilot label",
       "background": "--g-surface with gold edge",
-      "ratio": 6.494,
+      "ratio": 10.566,
       "required": 4.5,
       "pass": true
     },
@@ -464,7 +464,7 @@
       "mode": "day",
       "foreground": "sport-pilot label (90% category + 10% black)",
       "background": "--g-surface",
-      "ratio": 5.238,
+      "ratio": 6.393,
       "required": 4.5,
       "pass": true
     },
@@ -472,7 +472,7 @@
       "mode": "day hover",
       "foreground": "sport-pilot label (90% category + 10% black)",
       "background": "--g-raised",
-      "ratio": 5.537,
+      "ratio": 6.722,
       "required": 4.5,
       "pass": true
     },
@@ -480,7 +480,7 @@
       "mode": "dark",
       "foreground": "sport-pilot label",
       "background": "--g-surface",
-      "ratio": 6.218,
+      "ratio": 10.117,
       "required": 4.5,
       "pass": true
     },
@@ -488,7 +488,7 @@
       "mode": "dark hover",
       "foreground": "sport-pilot label",
       "background": "--g-surface with gold edge",
-      "ratio": 6.218,
+      "ratio": 10.117,
       "required": 4.5,
       "pass": true
     },
@@ -504,7 +504,7 @@
       "mode": "day",
       "foreground": "recreational-pilot label (90% category + 10% black)",
       "background": "--g-surface",
-      "ratio": 5.056,
+      "ratio": 6.171,
       "required": 4.5,
       "pass": true
     },
@@ -512,7 +512,7 @@
       "mode": "day hover",
       "foreground": "recreational-pilot label (90% category + 10% black)",
       "background": "--g-raised",
-      "ratio": 5.345,
+      "ratio": 6.489,
       "required": 4.5,
       "pass": true
     },
@@ -520,7 +520,7 @@
       "mode": "dark",
       "foreground": "recreational-pilot label",
       "background": "--g-surface",
-      "ratio": 6.652,
+      "ratio": 10.822,
       "required": 4.5,
       "pass": true
     },
@@ -528,7 +528,7 @@
       "mode": "dark hover",
       "foreground": "recreational-pilot label",
       "background": "--g-surface with gold edge",
-      "ratio": 6.652,
+      "ratio": 10.822,
       "required": 4.5,
       "pass": true
     },
@@ -544,7 +544,7 @@
       "mode": "day",
       "foreground": "private-pilot label (90% category + 10% black)",
       "background": "--g-surface",
-      "ratio": 5.481,
+      "ratio": 6.689,
       "required": 4.5,
       "pass": true
     },
@@ -552,7 +552,7 @@
       "mode": "day hover",
       "foreground": "private-pilot label (90% category + 10% black)",
       "background": "--g-raised",
-      "ratio": 5.793,
+      "ratio": 7.034,
       "required": 4.5,
       "pass": true
     },
@@ -560,7 +560,7 @@
       "mode": "dark",
       "foreground": "private-pilot label",
       "background": "--g-surface",
-      "ratio": 6.214,
+      "ratio": 10.11,
       "required": 4.5,
       "pass": true
     },
@@ -568,7 +568,7 @@
       "mode": "dark hover",
       "foreground": "private-pilot label",
       "background": "--g-surface with gold edge",
-      "ratio": 6.214,
+      "ratio": 10.11,
       "required": 4.5,
       "pass": true
     },
@@ -584,7 +584,7 @@
       "mode": "day",
       "foreground": "commercial-pilot label (90% category + 10% black)",
       "background": "--g-surface",
-      "ratio": 4.952,
+      "ratio": 6.043,
       "required": 4.5,
       "pass": true
     },
@@ -592,7 +592,7 @@
       "mode": "day hover",
       "foreground": "commercial-pilot label (90% category + 10% black)",
       "background": "--g-raised",
-      "ratio": 5.234,
+      "ratio": 6.355,
       "required": 4.5,
       "pass": true
     },
@@ -600,7 +600,7 @@
       "mode": "dark",
       "foreground": "commercial-pilot label",
       "background": "--g-surface",
-      "ratio": 6.808,
+      "ratio": 11.077,
       "required": 4.5,
       "pass": true
     },
@@ -608,7 +608,7 @@
       "mode": "dark hover",
       "foreground": "commercial-pilot label",
       "background": "--g-surface with gold edge",
-      "ratio": 6.808,
+      "ratio": 11.077,
       "required": 4.5,
       "pass": true
     },
@@ -624,7 +624,7 @@
       "mode": "day",
       "foreground": "atp label (90% category + 10% black)",
       "background": "--g-surface",
-      "ratio": 5.41,
+      "ratio": 6.603,
       "required": 4.5,
       "pass": true
     },
@@ -632,7 +632,7 @@
       "mode": "day hover",
       "foreground": "atp label (90% category + 10% black)",
       "background": "--g-raised",
-      "ratio": 5.719,
+      "ratio": 6.943,
       "required": 4.5,
       "pass": true
     },
@@ -640,7 +640,7 @@
       "mode": "dark",
       "foreground": "atp label",
       "background": "--g-surface",
-      "ratio": 5.311,
+      "ratio": 8.641,
       "required": 4.5,
       "pass": true
     },
@@ -648,7 +648,7 @@
       "mode": "dark hover",
       "foreground": "atp label",
       "background": "--g-surface with gold edge",
-      "ratio": 5.311,
+      "ratio": 8.641,
       "required": 4.5,
       "pass": true
     },
@@ -664,7 +664,7 @@
       "mode": "day",
       "foreground": "instrument-rating label (90% category + 10% black)",
       "background": "--g-surface",
-      "ratio": 5.814,
+      "ratio": 7.096,
       "required": 4.5,
       "pass": true
     },
@@ -672,7 +672,7 @@
       "mode": "day hover",
       "foreground": "instrument-rating label (90% category + 10% black)",
       "background": "--g-raised",
-      "ratio": 6.146,
+      "ratio": 7.462,
       "required": 4.5,
       "pass": true
     },
@@ -680,7 +680,7 @@
       "mode": "dark",
       "foreground": "instrument-rating label",
       "background": "--g-surface",
-      "ratio": 6.651,
+      "ratio": 10.821,
       "required": 4.5,
       "pass": true
     },
@@ -688,7 +688,7 @@
       "mode": "dark hover",
       "foreground": "instrument-rating label",
       "background": "--g-surface with gold edge",
-      "ratio": 6.651,
+      "ratio": 10.821,
       "required": 4.5,
       "pass": true
     },
@@ -704,7 +704,7 @@
       "mode": "day",
       "foreground": "flight-instructor label (90% category + 10% black)",
       "background": "--g-surface",
-      "ratio": 5.867,
+      "ratio": 7.16,
       "required": 4.5,
       "pass": true
     },
@@ -712,7 +712,7 @@
       "mode": "day hover",
       "foreground": "flight-instructor label (90% category + 10% black)",
       "background": "--g-raised",
-      "ratio": 6.202,
+      "ratio": 7.529,
       "required": 4.5,
       "pass": true
     },
@@ -720,7 +720,7 @@
       "mode": "dark",
       "foreground": "flight-instructor label",
       "background": "--g-surface",
-      "ratio": 5.713,
+      "ratio": 9.295,
       "required": 4.5,
       "pass": true
     },
@@ -728,7 +728,7 @@
       "mode": "dark hover",
       "foreground": "flight-instructor label",
       "background": "--g-surface with gold edge",
-      "ratio": 5.713,
+      "ratio": 9.295,
       "required": 4.5,
       "pass": true
     },
@@ -744,7 +744,7 @@
       "mode": "day",
       "foreground": "sport-pilot-instructor label (90% category + 10% black)",
       "background": "--g-surface",
-      "ratio": 5.312,
+      "ratio": 6.484,
       "required": 4.5,
       "pass": true
     },
@@ -752,7 +752,7 @@
       "mode": "day hover",
       "foreground": "sport-pilot-instructor label (90% category + 10% black)",
       "background": "--g-raised",
-      "ratio": 5.616,
+      "ratio": 6.818,
       "required": 4.5,
       "pass": true
     },
@@ -760,7 +760,7 @@
       "mode": "dark",
       "foreground": "sport-pilot-instructor label",
       "background": "--g-surface",
-      "ratio": 6.213,
+      "ratio": 10.109,
       "required": 4.5,
       "pass": true
     },
@@ -768,7 +768,7 @@
       "mode": "dark hover",
       "foreground": "sport-pilot-instructor label",
       "background": "--g-surface with gold edge",
-      "ratio": 6.213,
+      "ratio": 10.109,
       "required": 4.5,
       "pass": true
     },
@@ -784,7 +784,7 @@
       "mode": "day",
       "foreground": "additional-recurrent label (90% category + 10% black)",
       "background": "--g-surface",
-      "ratio": 5.499,
+      "ratio": 6.711,
       "required": 4.5,
       "pass": true
     },
@@ -792,7 +792,7 @@
       "mode": "day hover",
       "foreground": "additional-recurrent label (90% category + 10% black)",
       "background": "--g-raised",
-      "ratio": 5.813,
+      "ratio": 7.057,
       "required": 4.5,
       "pass": true
     },
@@ -800,7 +800,7 @@
       "mode": "dark",
       "foreground": "additional-recurrent label",
       "background": "--g-surface",
-      "ratio": 6.69,
+      "ratio": 10.885,
       "required": 4.5,
       "pass": true
     },
@@ -808,7 +808,7 @@
       "mode": "dark hover",
       "foreground": "additional-recurrent label",
       "background": "--g-surface with gold edge",
-      "ratio": 6.69,
+      "ratio": 10.885,
       "required": 4.5,
       "pass": true
     },
@@ -824,7 +824,7 @@
       "mode": "day",
       "foreground": "robinson-sfar73 label (90% category + 10% black)",
       "background": "--g-surface",
-      "ratio": 5.655,
+      "ratio": 6.902,
       "required": 4.5,
       "pass": true
     },
@@ -832,7 +832,7 @@
       "mode": "day hover",
       "foreground": "robinson-sfar73 label (90% category + 10% black)",
       "background": "--g-raised",
-      "ratio": 5.978,
+      "ratio": 7.257,
       "required": 4.5,
       "pass": true
     },
@@ -840,7 +840,7 @@
       "mode": "dark",
       "foreground": "robinson-sfar73 label",
       "background": "--g-surface",
-      "ratio": 5.519,
+      "ratio": 8.98,
       "required": 4.5,
       "pass": true
     },
@@ -848,7 +848,7 @@
       "mode": "dark hover",
       "foreground": "robinson-sfar73 label",
       "background": "--g-surface with gold edge",
-      "ratio": 5.519,
+      "ratio": 8.98,
       "required": 4.5,
       "pass": true
     },
@@ -864,7 +864,7 @@
       "mode": "day",
       "foreground": "specialty-operations label (90% category + 10% black)",
       "background": "--g-surface",
-      "ratio": 5.871,
+      "ratio": 7.165,
       "required": 4.5,
       "pass": true
     },
@@ -872,7 +872,7 @@
       "mode": "day hover",
       "foreground": "specialty-operations label (90% category + 10% black)",
       "background": "--g-raised",
-      "ratio": 6.206,
+      "ratio": 7.534,
       "required": 4.5,
       "pass": true
     },
@@ -880,7 +880,7 @@
       "mode": "dark",
       "foreground": "specialty-operations label",
       "background": "--g-surface",
-      "ratio": 5.591,
+      "ratio": 9.097,
       "required": 4.5,
       "pass": true
     },
@@ -888,7 +888,7 @@
       "mode": "dark hover",
       "foreground": "specialty-operations label",
       "background": "--g-surface with gold edge",
-      "ratio": 5.591,
+      "ratio": 9.097,
       "required": 4.5,
       "pass": true
     }

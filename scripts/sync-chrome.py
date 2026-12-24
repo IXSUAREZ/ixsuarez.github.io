@@ -55,10 +55,6 @@ Skipped directories (never touched, never warned about):
   flight-risk-assessment/  compiled React SPA — its chrome is baked in by its
                            own build; syncing it here would be overwritten on
                            the next app build and could corrupt the bundle.
-  foi-cards/               immersive variant — deliberately ships a compact
-                           dark chip nav (.chipnav-wrap) instead of the site
-                           pill, and no footer. That is the intended "app
-                           mode" for a focused study deck, not chrome drift.
 
 Pages with no site chrome at all (e.g. frat/, simply-endorsed/ redirect
 stubs) are ignored silently.
@@ -78,7 +74,7 @@ PARTIALS = ROOT / "assets" / "partials"
 SKIP_DIRS = {
     "pilotsolve": "standalone flight computer — intentionally no shared navigation or footer",
     "flight-risk-assessment": "compiled React SPA — chrome owned by its app build",
-    "foi-cards": "immersive app; index navigation uses nav-foi.html, no footer",
+    "foi-cards": "retired app; forwards to /tools/",
 }
 
 NAV_OPEN = "<!-- site-nav -->"
@@ -167,8 +163,6 @@ def insert_aria_current(text, href, page):
 
 def render_nav(current_block, page):
     """Render fresh nav markup (column-0) from partial + preserved slots."""
-    if page == "foi-cards/index.html":
-        return load_partial("nav-foi.html")
     variant = "tool" if 'class="nav nav--tool"' in current_block else "site"
     partial = load_partial("nav-tool.html" if variant == "tool" else "nav.html")
     lines = current_block.split("\n")
@@ -385,7 +379,7 @@ def iter_pages(footer_only=False):
         top = rel.parts[0]
         if "pdf-build" in rel.parts or "templates" in rel.parts or "output" in rel.parts:
             continue
-        if top in SKIP_DIRS and rel.as_posix() != "foi-cards/index.html" and not (footer_only and top == "flight-risk-assessment" and rel.as_posix() in {"flight-risk-assessment/index.html", "flight-risk-assessment/guide/index.html", "flight-risk-assessment/methodology/index.html"}):
+        if top in SKIP_DIRS and not (footer_only and top == "flight-risk-assessment" and rel.as_posix() in {"flight-risk-assessment/index.html", "flight-risk-assessment/guide/index.html", "flight-risk-assessment/methodology/index.html"}):
             continue
         yield p
 

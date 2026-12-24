@@ -10,7 +10,7 @@ and versioned premium stylesheet. They are authoring sources, not public routes.
 | `library.html` | Journal index, topic and learning libraries | `/blog/`, `/learn/` |
 | `article.html` | General reading pages | `/blog/_template/index.html` is the richer dated blog variant |
 | `workspace.html` | Search/detail, calculators and assessment panels | Simply Endorsed, Part 61, FlightRisk |
-| `study.html` | Focused dark card learning | `/foi-cards/`, keep its card IDs and app engine |
+| `study.html` | Focused dark card learning | No current page (FOI Cards is retired) |
 | `editor.html` | Select, fill, preview, export | `/certificate-generator/`, keep its export engine |
 
 Render a new page with `python3 scripts/render-template.py service path/index.html

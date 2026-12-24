@@ -2,6 +2,8 @@
   "managed": [
     "assets/appearance.js",
     "assets/avionics.css",
+    "assets/glass.css",
+    "assets/glass.js",
     "assets/tactile.js",
     "assets/site-footer.css",
     "assets/site-nav.js",
@@ -25,8 +27,6 @@
     "simply-endorsed/js/workspace.css",
     "simply-endorsed/js/workspace.js",
     "simply-endorsed/js/workspace-model.js",
-    "foi-cards/styles.css",
-    "foi-cards/app.js",
     "part-61-calculator/storage.css",
     "engine-explorer/app/assets/avionics-overlay.css",
     "engine-explorer/app/assets/avionics-overlay.js",

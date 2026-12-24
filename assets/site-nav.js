@@ -253,6 +253,8 @@
     function render(next) {
       next = !!next && media.matches && !locked();
       if (collapsed === next) return;
+      // Keys can change after the first measure; folding needs their places now.
+      if (next) { measuredWidth = 0; measure(); }
       collapsed = next;
       nav.dataset.compactDock = next ? 'collapsed' : 'expanded';
       destinations.inert = next;

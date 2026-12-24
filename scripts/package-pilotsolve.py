@@ -50,6 +50,9 @@ if not material.is_file():
     raise SystemExit('Mobile build is missing source-owned neumorphism.css')
 if './neumorphism.css' not in build['files']:
     build['files'].append('./neumorphism.css')
+# The shared stylesheet's self-hosted type has to work offline too.
+shared_fonts = sorted(set(re.findall(r'url\("(/assets/fonts/[^"]+)"\)', (root / 'assets/avionics.css').read_text())))
+build['files'] += [font for font in shared_fonts if font not in build['files']]
 shutil.copy2(material, app / 'neumorphism.css')
 material_version = sha256(material.read_bytes()).hexdigest()[:10]
 build['cache'] = json.loads((app / 'BUILD.json').read_text())['cache']

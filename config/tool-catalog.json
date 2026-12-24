@@ -43,20 +43,6 @@
       "accent": "#76c799"
     },
     {
-      "id": "part-61-calculator",
-      "name": "CertPath",
-      "path": "/part-61-calculator/",
-      "group": "training",
-      "short": "Your training plan",
-      "description": "Map FAA training requirements to your experience and build an estimated rating plan.",
-      "compatibility": "Phone, tablet & desktop",
-      "features": [
-        "A guided four-stage training planner",
-        "Experience and estimated cost breakdowns"
-      ],
-      "accent": "#ffb46f"
-    },
-    {
       "id": "simply-endorsed-cfi",
       "name": "Simply Endorsed CFI",
       "path": "/simply-endorsed-cfi/",
@@ -69,20 +55,6 @@
         "Related checklists and source guidance"
       ],
       "accent": "#8da9ff"
-    },
-    {
-      "id": "foi-cards",
-      "name": "FOI Cards",
-      "path": "/foi-cards/",
-      "group": "training",
-      "short": "Instructor study cards",
-      "description": "Practice instructor knowledge with a focused study deck and saved progress.",
-      "compatibility": "Phone, tablet & desktop",
-      "features": [
-        "Study by FOI section",
-        "Review cards and track memorized material"
-      ],
-      "accent": "#b8a0ff"
     },
     {
       "id": "engine-explorer",

@@ -42,8 +42,8 @@ for file in ('simply-endorsed-cfi/site.webmanifest', 'simply-endorsed/site.webma
              'pilotsolve/manifest.webmanifest'):
     manifest=json.loads((root/file).read_text())
     colors={key:manifest.get(key) for key in ('background_color','theme_color')}
-    errors=[f'{key} must use the Day gray fallback #E3E3E3, got {value!r}'
-            for key,value in colors.items() if value != '#E3E3E3']
+    errors=[f'{key} must use the Day off-white fallback #F4F1EA, got {value!r}'
+            for key,value in colors.items() if value != '#F4F1EA']
     pwa_manifests.append({'file':file,'colors':colors,'integration_errors':errors})
 known_files={page['file'] for page in registered_pages} | set(supporting_files)
 excluded_html=[]

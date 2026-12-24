@@ -94,7 +94,7 @@ test('CertPath dock uses native prerequisite handler instead of advancing itself
 });
 
 test('Simply Endorsed rerender updates active section and restores dock focus', async () => {
-  const workspace = current => `<header class="se-app-header"><nav aria-label="Workspace">${['Endorsements','Checklists','Guidance'].map((label, i) => `<a href="?view=${i}"${i === current ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav></header>`;
+  const workspace = current => `<aside class="se-category-rail"><nav class="se-primary-nav" aria-label="Workspace">${['Endorsements','Checklists','Guidance'].map((label, i) => `<a href="?view=${i}"${i === current ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav></aside>`;
   const p = await page(`${nav()}<div id="se-workspace">${workspace(0)}</div>`, 'https://suarezcfi.com/simply-endorsed-cfi/');
   try {
     p.run('adapter');
@@ -108,7 +108,7 @@ test('Simply Endorsed rerender updates active section and restores dock focus', 
     assert.equal(dock.children[2].getAttribute('aria-current'), 'page');
     assert.equal(p.document.activeElement, dock.children[2]);
     let called = 0;
-    p.document.querySelectorAll('.se-app-header nav a')[1].addEventListener('click', event => { called++; event.preventDefault(); });
+    p.document.querySelectorAll('.se-primary-nav a')[1].addEventListener('click', event => { called++; event.preventDefault(); });
     dock.children[1].click();
     await p.settle();
     assert.equal(called, 1);
@@ -214,28 +214,6 @@ test('liquid sections retain their order with keyboard, trap focus and reset to 
   assert.equal(dialog.querySelectorAll('.av-appearance').length,1);
   assert.equal(p.errors.length,0);
  }finally{p.close()}
-});
-
-test('FOI shared menu preserves study actions and reflows enlarged section labels', async () => {
-  const markup=fs.readFileSync(path.join(site,'assets/partials/nav-foi.html'),'utf8');
-  const p=await page(markup,'https://suarezcfi.com/foi-cards/');
-  try {
-    p.document.documentElement.style.fontSize='32px';
-    let resets=0;
-    p.document.querySelector('#resetButton').addEventListener('click',()=>resets++);
-    p.run('appearance'); p.run('navigation');
-    p.document.querySelector('.nav-menu-toggle').click();
-    const dialog=p.document.querySelector('dialog');
-    assert.ok(dialog.classList.contains('liquid-large-text'));
-    assert.equal(dialog.querySelector('[role="tablist"]').getAttribute('aria-orientation'),'vertical');
-    assert.equal(dialog.querySelectorAll('.liquid-panel:not([hidden]) > a').length,5);
-    assert.ok(dialog.querySelector('#resetButton').closest('[aria-label="Study actions"]'));
-    assert.equal(dialog.querySelector('[data-cta-id="foi-nav-plan"]').getAttribute('href'),'/flight-training-louisville-ky/');
-    dialog.querySelector('#resetButton').click();
-    assert.equal(resets,1);
-    assert.equal(dialog.open,false);
-    assert.equal(p.errors.length,0);
-  } finally {p.close()}
 });
 
 test('contextual action transfers focus to the app dialog without leaving two open modals', async () => {

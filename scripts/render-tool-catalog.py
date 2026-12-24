@@ -52,7 +52,7 @@ def app_grid(context):
 def tools_main():
     count = len(data()['tools'])
     return f'''<main id="main-content" class="tools-experience">
- <header class="tools-intro"><p class="tools-eyebrow">THE SUAREZCFI TOOLKIT</p><h1>A tool for your next step.</h1><p>{count} free apps, built by your instructor.</p></header>
+ <header class="tools-intro"><p class="tools-eyebrow">The SuarezCFI toolkit</p><h1>A tool for <span class="hl">your next step.</span></h1><p>{count} free apps, built by your instructor.</p></header>
  <section class="tools-collection" aria-label="Pilot tools">
  {app_grid('directory')}
  <p class="catalog-guide-link"><a href="/learn/">Browse the aviation library <span aria-hidden="true">→</span></a></p>

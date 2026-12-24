@@ -2,15 +2,15 @@
   "generated_by": "scripts/audit-site.py",
   "origin": "https://suarezcfi.com",
   "summary": {
-    "manifest_routes": 523,
-    "discovered_html": 527,
-    "audit_rows": 527,
-    "alias_count": 2,
+    "manifest_routes": 522,
+    "discovered_html": 528,
+    "audit_rows": 528,
+    "alias_count": 3,
     "built_runtime_entry_count": 2,
-    "failure_count": 0,
+    "failure_count": 1,
     "broken_reference_count": 0,
     "jsonld_failure_count": 0,
-    "origin_unknown_failure_count": 0
+    "origin_unknown_failure_count": 1
   },
   "aliases": [
     {
@@ -18,11 +18,21 @@
       "destination": "/simply-endorsed-cfi/"
     },
     {
+      "route": "/foi-cards/",
+      "destination": "/tools/"
+    },
+    {
       "route": "/frat/",
       "destination": "/flight-risk-assessment/"
     }
   ],
-  "failures": [],
+  "failures": [
+    {
+      "kind": "unmanifested_route",
+      "route": "/chess/index.html",
+      "detail": "HTML route is outside config/site-pages.json"
+    }
+  ],
   "rows": [
     {
       "route": "/",
@@ -82,7 +92,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Louisville flying, explained plainly.",
+        "Louisville flying,",
+        "explained plainly.",
         "How Much Does a Private Pilot Certificate Actually Cost in Louisville?",
         "More to explore",
         "Where to Take the FAA Written Test Near Louisville",
@@ -724,7 +735,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Bowman Field training support for Louisville pilots",
+        "Bowman Field training support",
+        "for Louisville pilots",
         "Make the local airport picture less abstract",
         "KLOU topics",
         "Use KLOU context with the right training topic",
@@ -759,7 +771,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Certificate Generator",
+        "Certificate",
+        "Generator",
         "Select certificate",
         "Who earned it?",
         "Add the photo",
@@ -792,7 +805,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Checkride oral prep built around plain explanations",
+        "Checkride oral prep built around",
+        "plain explanations",
         "Practice explaining, not just recognizing answers",
         "Best fit before",
         "Oral-prep structure",
@@ -804,6 +818,18 @@
         "Explore",
         "Flight instruction"
       ]
+    },
+    {
+      "route": "/chess/",
+      "title": "Chess Pocket",
+      "description": "",
+      "kind": "discovered",
+      "identity": null,
+      "indexable": null,
+      "classification_note": null,
+      "source_urls": [],
+      "broken_refs": [],
+      "headings": []
     },
     {
       "route": "/discovery-flight-louisville-ky/",
@@ -827,7 +853,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Discovery Flight in Louisville",
+        "Discovery Flight",
+        "in Louisville",
         "A real first lesson, not a sightseeing ride",
         "Every flight includes",
         "How the flight actually goes",
@@ -899,7 +926,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "FAA written-test prep without guessing what matters",
+        "FAA written-test prep",
+        "without guessing what matters",
         "Prep for the test without losing the actual knowledge",
         "Useful for",
         "Written-test support path",
@@ -935,7 +963,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "One-on-one flight lessons in Louisville with a dedicated CFI",
+        "One-on-one flight lessons in Louisville",
+        "with a dedicated CFI",
         "Flight instruction and ground instruction, from the same instructor",
         "Services",
         "What my certificates cover — and what they don't",
@@ -967,7 +996,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Flight Lesson Guide"
+        "Flight Lesson",
+        "Guide"
       ]
     },
     {
@@ -1070,7 +1100,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Flight training in Louisville, one lesson at a time",
+        "Flight training in Louisville,",
+        "one lesson at a time",
         "Where are you on the route?",
         "Not sure where to start?",
         "We can sort out",
@@ -1095,29 +1126,17 @@
     },
     {
       "route": "/foi-cards/",
-      "title": "FOI Cards | Fundamentals of Instructing Flashcards",
-      "description": "Study Fundamentals of Instructing with free FOI flashcards, topic review, and progress saved on your device. Built for instructor study by SuarezCFI.",
-      "kind": "page",
-      "identity": "foi-cards",
-      "indexable": true,
+      "title": "FOI Cards has been retired | SuarezCFI",
+      "description": "",
+      "kind": "alias",
+      "identity": null,
+      "indexable": false,
       "classification_note": null,
       "source_urls": [
-        "https://suarezcfi.com/foi-cards/",
-        "https://fonts.googleapis.com",
-        "https://fonts.gstatic.com",
-        "https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap",
-        "https://plausible.io/js/script.js"
+        "https://suarezcfi.com/tools/"
       ],
       "broken_refs": [],
-      "headings": [
-        "Study actions",
-        "Related tools",
-        "FOI Cards",
-        "Nice work.",
-        "Study a section",
-        "Reset study progress?",
-        "Studying for your CFI checkride?"
-      ]
+      "headings": []
     },
     {
       "route": "/frat/",
@@ -1156,7 +1175,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Ground school support for Louisville student pilots",
+        "Ground school support",
+        "for Louisville student pilots",
         "Ground school built around the lesson you are actually stuck on",
         "Common topics",
         "Where this fits in your training",
@@ -1192,7 +1212,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Learn to fly in Louisville, Kentucky — no experience needed",
+        "Learn to fly in Louisville, Kentucky —",
+        "no experience needed",
         "The first steps, in plain order",
         "Your first four steps",
         "Learning at KLOU is a real advantage",
@@ -1230,7 +1251,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Learn at your own pace.",
+        "Learn at",
+        "your own pace.",
         "Choose where to start",
         "Explore",
         "Flight instruction"
@@ -1258,7 +1280,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Aircraft ownership, costs, and operations",
+        "Aircraft ownership,",
+        "costs, and operations",
         "All guides in this collection",
         "12 Practical Ways to Pay for Flight School",
         "Affordable Single-Engine Aircraft to Research",
@@ -1702,7 +1725,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Aircraft systems and flight theory",
+        "Aircraft systems",
+        "and flight theory",
         "All guides in this collection",
         "4 Types of Airspeed Explained: IAS, CAS, TAS, and EAS",
         "ACARS Explained: How Aircraft Send Digital Messages",
@@ -9299,7 +9323,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Airspace, ATC, and airport operations",
+        "Airspace, ATC,",
+        "and airport operations",
         "All guides in this collection",
         "A Practical Guide to Airport Fees",
         "ADS-B Airspace Requirements Explained for Pilots",
@@ -10929,7 +10954,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Airspace and radio communication guides",
+        "Airspace and radio",
+        "communication guides",
         "All guides in this collection",
         "Class B Airspace Explained for Student Pilots",
         "Class C Airspace Explained for Student Pilots",
@@ -10990,7 +11016,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Aviation career and instructor path guides",
+        "Aviation career and instructor",
+        "path guides",
         "All guides in this collection",
         "Aircraft Dispatcher Job Requirements and Career Fit",
         "Aircraft Dispatcher Pay Factors and Career Growth",
@@ -11935,7 +11962,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "CFI study and instructor-path guides",
+        "CFI study and",
+        "instructor-path guides",
         "All guides in this collection",
         "How to Become a Flight Instructor",
         "How to Make CFI Flashcards That Actually Work",
@@ -11970,7 +11998,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Checkride prep guides",
+        "Checkride prep",
+        "guides",
         "All guides in this collection",
         "How to Prepare for Your Private Pilot Checkride",
         "10 Tips for Passing Your Private Pilot Checkride",
@@ -12023,7 +12052,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Checkrides, testing, and oral-prep guides",
+        "Checkrides, testing, and",
+        "oral-prep guides",
         "All guides in this collection",
         "How to Fly Lazy Eights Smoothly",
         "How to Prepare for Your Private Pilot Checkride",
@@ -12146,7 +12176,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Commercial pilot guides",
+        "Commercial pilot",
+        "guides",
         "All guides in this collection",
         "How to Get a Commercial Pilot Certificate Step by Step",
         "Commercial Pilot Timeline: From Private to CPL, Step by Step",
@@ -12209,7 +12240,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Drone, Remote ID, and Part 107 guides",
+        "Drone, Remote ID, and",
+        "Part 107 guides",
         "DJI Mini 3 and 4 Remote ID Explained",
         "FAA Drone Rules and Why GA Pilots Should Care",
         "Remote ID Broadcast Modules for Drones",
@@ -12547,7 +12579,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "FAA written test study guides",
+        "FAA written test",
+        "study guides",
         "All guides in this collection",
         "FAA Private Pilot Written Test Checklist",
         "FAA Written Test Procedures and the FTN",
@@ -12604,7 +12637,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Flight training cost guides",
+        "Flight training",
+        "cost guides",
         "All guides in this collection",
         "Pilot Training Cost Factors and Budget Planning",
         "Checkride Cost Factors and Budget Planning",
@@ -12659,7 +12693,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Ground school and knowledge-test lessons",
+        "Ground school and",
+        "knowledge-test lessons",
         "All guides in this collection",
         "Aiming Point vs. Touchdown Point: Landing Accuracy Explained",
         "CRAFT Explained: IFR Made Simple for Pilots",
@@ -14621,7 +14656,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "IFR procedure guides",
+        "IFR",
+        "procedure guides",
         "All guides in this collection",
         "How to Read an IFR Approach Chart",
         "How to Brief an Instrument Approach Step by Step",
@@ -14684,7 +14720,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Instrument rating guides",
+        "Instrument rating",
+        "guides",
         "All guides in this collection",
         "How to Get an Instrument Rating Step by Step",
         "How Hard Is It to Get an Instrument Rating?",
@@ -14753,7 +14790,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Landings and takeoffs guides",
+        "Landings and",
+        "takeoffs guides",
         "All guides in this collection",
         "Airplane Landing Technique for Student Pilots",
         "Private Pilot Landing Tips for Safer Touchdowns",
@@ -14808,7 +14846,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Medical certificates and pilot certification",
+        "Medical certificates and",
+        "pilot certification",
         "All guides in this collection",
         "Are You Too Old to Become an Airline Pilot?",
         "BasicMed Guide: What Pilots Should Know",
@@ -15820,7 +15859,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Multi-engine rating guides",
+        "Multi-engine rating",
+        "guides",
         "All guides in this collection",
         "Multi-Engine Rating: Cost and Requirements",
         "Single Engine vs. Multi Engine: Which Is Better?",
@@ -15877,7 +15917,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Pilot career guides",
+        "Pilot career",
+        "guides",
         "All guides in this collection",
         "Pilot Salary Guide: How Pilot Pay Works",
         "US Pilot Salary Data: How to Read BLS Pay",
@@ -15940,7 +15981,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Pilot gear, apps, and training tools",
+        "Pilot gear, apps, and",
+        "training tools",
         "All guides in this collection",
         "Flight Simulator Throttle Quadrants",
         "How to Choose Aviation Apps for Pilots",
@@ -16056,7 +16098,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Pilot medical certificate guides",
+        "Pilot medical certificate",
+        "guides",
         "All guides in this collection",
         "FAA Medical Certificates for Student Pilots",
         "FAA Medical Certificate Requirements Made Easy",
@@ -16112,7 +16155,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Private pilot training guides",
+        "Private pilot",
+        "training guides",
         "All guides in this collection",
         "10 Gift Ideas for Aviation Lovers and Enthusiasts",
         "10 Inspirational Flying Quotes for Student Pilots",
@@ -20410,7 +20454,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Weather, risk management, and safety",
+        "Weather, risk management,",
+        "and safety",
         "All guides in this collection",
         "AIRMETs vs SIGMETs: What Pilots Should Know",
         "Can Planes Fly in Rain or Severe Weather?",
@@ -22369,7 +22414,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Weather guides for student pilots",
+        "Weather guides",
+        "for student pilots",
         "All guides in this collection",
         "How to Read METAR and TAF Reports",
         "How to Read a METAR Weather Report",
@@ -22414,7 +22460,7 @@
       "description": "CertPath is a free CFI planning aid. Compare your current credentials and flight time with FAA Part 61 requirements, then get a personalized training plan, endorsements, milestones, cost estimate, and official source links.",
       "kind": "page",
       "identity": "part-61-calculator",
-      "indexable": true,
+      "indexable": false,
       "classification_note": null,
       "source_urls": [
         "https://suarezcfi.com/part-61-calculator/",
@@ -22491,7 +22537,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Private pilot ground school that connects the books to the airplane",
+        "Private pilot ground school that connects",
+        "the books to the airplane",
         "A private pilot path that feels organized before it gets expensive",
         "Best fit if you need",
         "Use these before we talk",
@@ -22526,7 +22573,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Remote ground instruction for focused aviation study",
+        "Remote ground instruction",
+        "for focused aviation study",
         "Focused ground help when you are between lessons",
         "Good remote topics",
         "How a remote ground lesson works",
@@ -22925,7 +22973,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "FAA AC 61-65K endorsement guides, organized as articles",
+        "FAA AC",
+        "61-65K",
         "What Is Simply Endorsed CFI?",
         "FAA Endorsements List",
         "CFI Endorsements",
@@ -23648,7 +23697,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "Flight training for Southern Indiana students, minutes across the river",
+        "Flight training for Southern Indiana students,",
+        "minutes across the river",
         "Bowman Field is closer than you think",
         "What Indiana students train for here",
         "Start the ground work from Indiana — no bridge required",
@@ -23682,7 +23732,8 @@
       ],
       "broken_refs": [],
       "headings": [
-        "A tool for your next step.",
+        "A tool for",
+        "your next step.",
         "Explore",
         "Flight instruction"
       ]

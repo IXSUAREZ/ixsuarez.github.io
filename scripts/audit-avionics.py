@@ -170,7 +170,7 @@ def main():
         if cur.is_file(): actual=sha(cur); status='match' if actual==expected else 'changed'
         else: actual=None; status='missing'
         # Declared UI-only exceptions are permissive only for the named adapter files.
-        permitted=rel in {'foi-cards/app.js','flight-risk-assessment/src/components/NavExtras.tsx'} or (rel in APPROVED_UI_SHA256 and actual==APPROVED_UI_SHA256[rel])
+        permitted=rel in {'flight-risk-assessment/src/components/NavExtras.tsx'} or (rel in APPROVED_UI_SHA256 and actual==APPROVED_UI_SHA256[rel])
         protected.append({'file':rel,'baselineSha256':expected,'currentSha256':actual,'status':status,'allowedUIException':permitted})
         if status!='match' and not permitted: failures.append(f'protected core source {status}: {rel}')
     summary={'canonicalRouteCount':len(routes),'canonicalRoutesExisting':sum(1 for r in route_records if r['exists']),'canonicalRouteKinds':{},'htmlFileCount':len(html_files),'renderableNonRouteHtmlCount':sum(1 for h in html_records if not h['canonicalRoute'] and h['type'] not in ('template/partial','non-release-fixture-or-fragment')),'templatePartialHtmlCount':sum(1 for h in html_records if h['type']=='template/partial'),'nonReleaseFixtureOrFragmentCount':sum(1 for h in html_records if h['type']=='non-release-fixture-or-fragment'),'ownerExemptHtmlCount':sum(1 for h in html_records if h['sharedShellExempt']),'failures':len(failures)}

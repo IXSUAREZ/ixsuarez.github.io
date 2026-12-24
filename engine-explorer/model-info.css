@@ -28,3 +28,14 @@ body.engine-explorer-page .model-info-dialog :is(button,a):focus-visible,body.en
  body.engine-explorer-page .model-info-reading{gap:10px}
  body.engine-explorer-page .model-info-reading a{padding-inline:12px;border:1px solid var(--g-glass-edge)}
 }
+/* The headline starts at the left edge, so notes sit beside Resources. */
+@media screen{
+ body.engine-explorer-page .model-info-trigger{inset-inline-start:auto;inset-inline-end:174px;min-height:46px;border:0;border-radius:999px;background:var(--g-clear);box-shadow:var(--g-clear-shadow);font-weight:700}
+ body.engine-explorer-page .model-info-dialog{border-radius:32px}
+ body.engine-explorer-page .model-info-close{border:0;border-radius:50%;background:var(--g-clear);box-shadow:var(--g-clear-shadow)}
+ body.engine-explorer-page .model-info-reading a{border:0;border-radius:22px;padding-inline:18px;background:var(--g-clear);box-shadow:var(--g-clear-shadow)}
+ body.engine-explorer-page .model-info-dialog h2{font:900 clamp(1.8rem,5vw,2.4rem)/1 var(--font-display);letter-spacing:-.045em}
+ body.engine-explorer-page .model-info-dialog :is(p:not(.model-info-eyebrow),h3,a){font-family:var(--font-ui)}
+ body.engine-explorer-page .model-info-eyebrow{font:700 13px/1.4 var(--font-ui);letter-spacing:.01em}
+}
+@media screen and (max-width:600px){body.engine-explorer-page .model-info-trigger{inset-inline-start:auto;inset-inline-end:68px}}

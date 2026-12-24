@@ -312,61 +312,6 @@ FLIGHTRISK_SVG = """
 </svg>
 """
 
-FOI_SVG = """
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="foi-disc" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#4F46E5"/>
-      <stop offset="45%" stop-color="#4338CA"/>
-      <stop offset="100%" stop-color="#312E81"/>
-    </linearGradient>
-    <radialGradient id="foi-glow" cx="30%" cy="20%" r="65%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="card-depth" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#0F0D2E" flood-opacity="0.55"/>
-    </filter>
-  </defs>
-
-  <!-- Base deep indigo circular disc -->
-  <circle cx="256" cy="256" r="256" fill="url(#foi-disc)"/>
-  <circle cx="256" cy="256" r="256" fill="url(#foi-glow)"/>
-  <!-- Bezel depth rings -->
-  <circle cx="256" cy="256" r="248" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="6"/>
-  <circle cx="256" cy="256" r="214" fill="none" stroke="#1E1B4B" stroke-opacity="0.38" stroke-width="10"/>
-
-  <!-- Tilted Back Card -->
-  <g transform="rotate(-9 256 256)">
-    <rect x="116" y="131" width="280" height="250" rx="30" fill="#818CF8" fill-opacity="0.4" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="5"/>
-  </g>
-
-  <!-- Front Flashcard -->
-  <rect x="116" y="131" width="280" height="250" rx="30" fill="#FFFFFF" filter="url(#card-depth)"/>
-  <!-- Subtle inner border on card -->
-  <rect x="116" y="131" width="280" height="250" rx="30" fill="none" stroke="#E0E7FF" stroke-width="4"/>
-
-  <!-- CFI Winged Teaching Crest on the card -->
-  <g transform="translate(256, 198)">
-    <path d="M -20 -4 C -45 -18, -78 -20, -104 -6 C -86 11, -56 14, -28 8 Z" fill="#4338CA"/>
-    <path d="M -20 8 C -40 1, -66 -1, -88 12 C -70 24, -45 24, -22 18 Z" fill="#6366F1" opacity="0.9"/>
-    <path d="M 20 -4 C 45 -18, 78 -20, 104 -6 C 86 11, 56 14, 28 8 Z" fill="#4338CA"/>
-    <path d="M 20 8 C 40 1, 66 -1, 88 12 C 70 24, 45 24, 22 18 Z" fill="#6366F1" opacity="0.9"/>
-    <path d="M 0 -20 L 5.8 -6 L 20 -5 L 10 5 L 12.5 20 L 0 11.5 L -12.5 20 L -10 5 L -20 -5 L -5.8 -6 Z" fill="#F59E0B"/>
-  </g>
-
-  <!-- Flashcard content lines -->
-  <rect x="156" y="248" width="200" height="18" rx="9" fill="#4338CA" fill-opacity="0.95"/>
-  <rect x="156" y="280" width="164" height="13" rx="6.5" fill="#818CF8" fill-opacity="0.65"/>
-  <rect x="156" y="304" width="184" height="13" rx="6.5" fill="#818CF8" fill-opacity="0.65"/>
-  <rect x="156" y="328" width="128" height="13" rx="6.5" fill="#818CF8" fill-opacity="0.65"/>
-
-  <!-- Success check pip -->
-  <circle cx="356" cy="342" r="16" fill="#10B981"/>
-  <path d="M 349 342 L 354 347 L 364 337" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-</svg>
-"""
-
 COVERS = {
     "part-61-calculator": {
         "output_path": "part-61-calculator/icons/og-part-61-calculator.png",
@@ -384,16 +329,6 @@ COVERS = {
         "subtitle": "Free FAA PAVE Flight Risk Assessment Tool",
         "bg_gradient": "linear-gradient(140deg, #051A18 0%, #064E3B 32%, #0A3C38 65%, #0F766E 100%)",
         "icon_content": FLIGHTRISK_SVG,
-        "title_font_size": 78,
-        "subtitle_font_size": 34,
-        "badge_shadow": "0 24px 64px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.16)"
-    },
-    "foi-cards": {
-        "output_path": "foi-cards/og-foi-cards.png",
-        "title": "FOI Cards",
-        "subtitle": "FAA Fundamentals of Instructing Flashcards",
-        "bg_gradient": "linear-gradient(140deg, #181438 0%, #1E1B4B 32%, #312E81 68%, #4338CA 100%)",
-        "icon_content": FOI_SVG,
         "title_font_size": 78,
         "subtitle_font_size": 34,
         "badge_shadow": "0 24px 64px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.16)"

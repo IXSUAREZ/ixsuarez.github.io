@@ -4,9 +4,17 @@ Engineer-facing contract for every page and app on this site. If a change
 violates this file, the change is wrong — update the constitution deliberately,
 never by drift.
 
-## Current sitewide appearance — September 27, 2026
+## Current sitewide appearance — Glass, December 2026
 
-Polished Aurum is the current appearance contract for public pages, editorial
+[docs/design/GLASS.md](docs/design/GLASS.md) is the current contract for colour,
+type, controls and navigation on every page and web app. It supersedes every
+material, type, radius and dock description below; those sections remain as
+history. Content, routes, calculations, saved data and semantic colours are
+unchanged by it.
+
+## Polished Aurum appearance (superseded) — September 27, 2026
+
+Polished Aurum was the appearance contract for public pages, editorial
 pages, and standalone tools. This section supersedes earlier default-theme and
 palette descriptions below. A new visitor starts with System appearance; the
 menu also offers Day and Night. Day uses `#E3E3E3` as its page background and
@@ -86,7 +94,7 @@ flight; the secondary action helps visitors find their path. The first section
 after the sky offers three student choices: new to flying, already training,
 and looking for a pilot tool. Instruction options are a compact list. The About
 section shows a short introduction and credentials, with the full story in a
-native disclosure. The Hangar features CertPath, FlightRisk, and PilotSolve,
+native disclosure. The Hangar shows the current tool catalog,
 then links to the full Tools directory. FAQ precedes a single contact card;
 the email-draft form lives in a disclosure.
 
@@ -159,8 +167,7 @@ motion rules below. Those sections remain as historical implementation notes.
   - **Hero supporting text / editorial serif**: Iowan Old Style stack (`"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;` via `--font-editorial` and `--font-serif`). Used on `.horizon-lede`, `.hero-tagline`, `.hero-supporting`, `.hero-lede`, `.post-header .lede`, `.article-header .lede`, `.page-hero p`, and `.service-hero p` for an authoritative, luxury editorial finish.
 - Use the tracked SUAREZ.CFI wordmark and the shared dark header. Public navigation
   is Training, Learn, Journal, Tools, About, and Fly with Diego. App headers keep
-  their tool identity and working app controls. FOI uses the same finish in a
-  focused dark study shell.
+  their tool identity and working app controls.
 - Primary actions are tactile gold; secondary actions are silver/paper. Use 5–8px
   control corners and 10–12px panels, with readable labels and visible focus.
 - Simply Endorsed category assignments and Part 61 category/step meanings remain
@@ -241,7 +248,7 @@ that maps the `--tool-*` tokens. Registry:
 | Class          | Assignment                                   | Status    |
 | -------------- | -------------------------------------------- | --------- |
 | `theme-blue`   | Simply Endorsed CFI (+ Certificate Generator)| live      |
-| `theme-orange` | CertPath                           | live      |
+| `theme-orange` | CertPath (retired; direct link only)          | reserved  |
 | `theme-teal`   | reserved (next tool)                         | reserved  |
 | `theme-night`  | reserved (dark app surfaces)                 | reserved  |
 
@@ -285,7 +292,7 @@ Three nav contexts, chosen by how the visitor arrives:
    site link set (including the Tools dropdown) stays; app-specific controls
    may append inside `.nav-links`/`.nav-tools`. The `.link-back` is the exit
    ritual: in-app it is the always-visible quiet way home.
-3. **Immersive chip** (`.chipnav` in `foi-cards/`) — for focused, deck-style
+3. **Immersive chip** (`.chipnav`, currently unused) — for focused, deck-style
    study apps. Compact dark chip with back-link, wordmark, and minimal
    actions; no site footer. Use only when the app IS the destination.
 
@@ -317,9 +324,9 @@ Workflow:
 
 Sync skips, deliberately:
 
-- `flight-risk-assessment/` — compiled React SPA; its chrome is baked in by
+- `flight-risk-assessment/` — compiled React SPA (it does load the shared dock files); its chrome is baked in by
   its own build and would be overwritten (or corrupted) by syncing.
-- `foi-cards/` — immersive chip variant by design (see §4), no site footer.
+- `foi-cards/` — retired; the page only forwards to `/tools/`.
 
 ## 6. Motion contract
 
@@ -351,7 +358,7 @@ scale(0.97) on small icon keys only.
 ## 7. Dark as a mode, via tokens
 
 There is no global dark theme. Dark is an app-level mode: an app surface that
-is intrinsically dark (FOI Cards) re-declares the SAME token names
+is intrinsically dark re-declares the SAME token names
 (`--bg`, `--surface`, `--ink`, `--ink-muted`, …) with dark values, scoped to
 its own stylesheet/root. Components read tokens, so the mode change is a
 token swap — never a forked component set, never page-level hex overrides.

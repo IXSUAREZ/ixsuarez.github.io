@@ -120,13 +120,6 @@
       "source": "assets/identities/engine-explorer/icon-master.png",
       "previewSource": "assets/preview-sources/crank-core-ios-preview.png"
     },
-    "foi-cards": {
-      "label": "FOI Cards",
-      "icon": null,
-      "background": "#e2e1eb",
-      "source": "assets/identities/foi-cards/icon-master.png",
-      "previewSource": "assets/preview-sources/foi-cards-ios-preview.png"
-    },
     "pilotsolve": {
       "label": "PilotSolve",
       "icon": null,
@@ -288,7 +281,7 @@
     "flight-lesson-guide": {
       "label": "Flight Lesson Guide",
       "icon": "ListChecks",
-      "background": "#E3E3E3",
+      "background": "#F4F1EA",
       "source": "assets/identities/flight-lesson-guide/icon-master.png"
     }
   },
@@ -300,14 +293,6 @@
       "summary": "FAA endorsement lookup",
       "description": "Find model endorsements, checklists, and related FAA guidance.",
       "topic": "CFI"
-    },
-    {
-      "id": "part-61-calculator",
-      "label": "CertPath",
-      "path": "/part-61-calculator/",
-      "summary": "FAA rating planner",
-      "description": "Map FAA training requirements to your experience and build an estimated rating plan.",
-      "topic": "Training"
     },
     {
       "id": "flight-risk-assessment",
@@ -324,14 +309,6 @@
       "summary": "3D engines & flight instruments",
       "description": "Study engines and a connected traditional six-pack with interactive 3D teaching reconstructions.",
       "topic": "Aircraft systems"
-    },
-    {
-      "id": "foi-cards",
-      "label": "FOI Cards",
-      "path": "/foi-cards/",
-      "summary": "Fundamentals of Instructing flashcards",
-      "description": "Practice instructor knowledge with a focused study deck and saved progress.",
-      "topic": "CFI"
     },
     {
       "id": "pilotsolve",
@@ -380,7 +357,7 @@
       "identity": "part-61-calculator",
       "title": "CertPath | Free FAA Training Planner & Cost Estimate",
       "description": "CertPath is a free CFI planning aid. Compare your current credentials and flight time with FAA Part 61 requirements, then get a personalized training plan, endorsements, milestones, cost estimate, and official source links.",
-      "indexable": true,
+      "indexable": false,
       "primary_cta": "/ground-school-louisville-ky/"
     },
     {
@@ -5628,16 +5605,6 @@
       "identity": "engine-explorer",
       "title": "Crank & Core | 3D Engine Explorer",
       "description": "Explore engine teaching models and a traditional six-pack instrument bench. Study pitot-static and gyroscopic systems with interactive controls in Crank & Core by SuarezCFI.",
-      "indexable": true,
-      "primary_cta": "/ground-school-louisville-ky/"
-    },
-    {
-      "path": "/foi-cards/",
-      "file": "foi-cards/index.html",
-      "kind": "page",
-      "identity": "foi-cards",
-      "title": "FOI Cards | Fundamentals of Instructing Flashcards",
-      "description": "Study Fundamentals of Instructing with free FOI flashcards, topic review, and progress saved on your device. Built for instructor study by SuarezCFI.",
       "indexable": true,
       "primary_cta": "/ground-school-louisville-ky/"
     },

@@ -1,6 +1,6 @@
 {
   "app": "PilotSolve",
-  "cache": "pilotsolve-site-66296aff4f94",
+  "cache": "pilotsolve-site-bb8dd99c4402",
   "preparedAt": "2026-10-04T13:07:46.076Z",
   "route": "/pilotsolve/",
   "files": [
@@ -18,6 +18,11 @@
     "/assets/appearance.js",
     "/assets/avionics.css",
     "/assets/tactile.js",
-    "./neumorphism.css"
+    "./neumorphism.css",
+    "/assets/fonts/archivo-latin.woff2",
+    "/assets/fonts/instrument-serif-latin-italic.woff2",
+    "/assets/fonts/instrument-serif-latin.woff2",
+    "/assets/fonts/plus-jakarta-sans-latin-ext.woff2",
+    "/assets/fonts/plus-jakarta-sans-latin.woff2"
   ]
 }

@@ -1,5 +1,8 @@
 {
   "documents": [
+    "analytics/index.html",
+    "analytics/privacy/index.html",
+    "analytics/terms/index.html",
     "chess/index.html",
     "simply-endorsed/index.html",
     "foi-cards/index.html",

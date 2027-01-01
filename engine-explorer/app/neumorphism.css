@@ -416,4 +416,4 @@ html[data-gold-mode][data-gold-mode].suarezcfi-embedded-engine,html[data-gold-mo
 }
 /* opened on its own, or when a model cannot be fetched: white line on the blue sheet */
 html body #root .app.collection:not(.is-loading) .engine-blueprint{filter:invert(1) brightness(2)!important;opacity:.5!important}
-html body #root .app.collection .topbar :is(.brand,.brand *:not(svg,svg *,img)),html body #root .app.collection header :is(.brand,.brand *:not(svg,svg *,img)){color:var(--sheet-ink)!important}
+html body #root .app.collection :is(.product-brand,.product-brand *:not(svg,svg *,img)){color:var(--sheet-ink)!important}

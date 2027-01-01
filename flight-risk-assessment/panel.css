@@ -16,6 +16,7 @@ html[data-gold-mode][data-gold-mode] body.flightrisk-view .aviation-backdrop>*{d
 html[data-gold-mode][data-gold-mode]:has(body.flightrisk-view){background:#132657!important}
 html[data-gold-mode=dark][data-gold-mode]:has(body.flightrisk-view){background:#0A1330!important}
 /* ink on the panel, and ink on a plate */
+html[data-gold-mode][data-gold-mode] body.flightrisk-view #root main{min-height:100vh}
 html[data-gold-mode][data-gold-mode] body.flightrisk-view #root{--g-ink:#FFFFFF;--g-muted:#CBD7EE;--g-accent:#FFC531;--g-rule:#FFC531;--g-line:#4A5E92;color:#fff;font-family:var(--font-ui);background:none!important}
 html[data-gold-mode][data-gold-mode] body.flightrisk-view :is(#root :is(.bg-white,.bg-surface-card,.bg-card,.bg-page,.bg-soft,.bg-alt,.bg-accent-50,.bg-surface-soft,.bg-risk-high-tint,.bg-risk-mod-tint,.bg-risk-low-tint),[role=dialog],[role=alertdialog],[aria-label="Assessment progress and risk summary"]){--g-ink:#0A0E1A;--g-muted:#3B4862;--g-accent:#B22A08;--g-line:#C5D0DF;--g-rule:#0A0E1A;--g-surface:#fff;color:#0A0E1A}
 html[data-gold-mode=dark][data-gold-mode] body.flightrisk-view :is(#root :is(.bg-white,.bg-surface-card,.bg-card,.bg-page,.bg-soft,.bg-alt,.bg-accent-50,.bg-surface-soft,.bg-risk-high-tint,.bg-risk-mod-tint,.bg-risk-low-tint),[role=dialog],[role=alertdialog],[aria-label="Assessment progress and risk summary"]){--g-ink:#FFFFFF;--g-muted:#C3CFE8;--g-accent:#FFC531;--g-line:#3B4A78;--g-rule:#FFC531;--g-surface:#1C2850;color:#fff}
@@ -121,7 +122,8 @@ html[data-gold-mode][data-gold-mode] body.flightrisk-view .fr-dial.on{opacity:1}
 html[data-gold-mode][data-gold-mode] body.flightrisk-view .fr-dial>*{position:absolute;display:block}
 html[data-gold-mode][data-gold-mode] body.flightrisk-view .fr-hole:before{content:"";position:absolute;inset:-5.5%;border-radius:15%;z-index:-1;background:linear-gradient(155deg,#3D5596,#22366F 46%,#182853);box-shadow:inset 0 2px 0 rgb(255 255 255/.3),inset 0 0 0 1px rgb(255 255 255/.08),0 0 0 2px #0A1432,0 18px 30px -8px rgb(0 0 0/.65)}
 html[data-gold-mode][data-gold-mode] body.flightrisk-view .fr-hole{inset:4%;border-radius:50%;background:radial-gradient(circle at 50% 42%,#02040B 0 58%,#0A1228 72%);box-shadow:inset 0 14px 26px #000,0 2px 0 rgb(255 255 255/.22)}
-html[data-gold-mode][data-gold-mode] body.flightrisk-view .fr-unit{inset:0;filter:drop-shadow(0 10px 14px rgb(0 0 0/.5))}
+html[data-gold-mode][data-gold-mode] body.flightrisk-view .fr-shade{inset:2%;border-radius:50%;box-shadow:0 10px 16px 2px rgb(0 0 0/.6)}
+html[data-gold-mode][data-gold-mode] body.flightrisk-view .fr-unit{inset:0;will-change:transform}
 html[data-gold-mode][data-gold-mode] body.flightrisk-view .fr-unit canvas{position:absolute;left:6.45%;top:6.45%;width:87.1%;height:87.1%;border-radius:50%}
 html[data-gold-mode][data-gold-mode] body.flightrisk-view .fr-unit img{position:absolute;inset:0;width:100%;height:100%}
 html[data-gold-mode][data-gold-mode] body.flightrisk-view .fr-glass{position:absolute;inset:6.4%;border-radius:50%;background:linear-gradient(128deg,rgb(255 255 255/.3) 0,rgb(255 255 255/.07) 31%,transparent 31.5% 64%,rgb(255 255 255/.06) 100%);box-shadow:inset 0 10px 24px rgb(0 0 0/.5)}

@@ -4,10 +4,10 @@
   const root = document.getElementById('root'); if (!root || !document.body.animate) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)'), first = (() => { try { const k = sessionStorage.getItem('fr-panel'); sessionStorage.setItem('fr-panel', '1'); return !k; } catch { return false; } })();
   const box = document.createElement('div'); box.className = 'fr-dial'; box.setAttribute('aria-hidden', 'true');
-  box.innerHTML = '<i class="fr-hole"></i><div class="fr-unit"><canvas></canvas><i class="fr-glass"></i><img src="/assets/scenes/o-bezel.webp" alt="" width="920" height="920" decoding="async"></div>' + [0, 1, 2, 3].map(i => `<i class="fr-screw s${i}"></i>`).join('');
+  box.innerHTML = '<i class="fr-hole"></i><i class="fr-shade"></i><div class="fr-unit"><canvas></canvas><i class="fr-glass"></i><img src="/assets/scenes/o-bezel.webp" alt="" width="920" height="920" decoding="async"></div>' + [0, 1, 2, 3].map(i => `<i class="fr-screw s${i}"></i>`).join('');
   const bay = document.createElement('div'); bay.className = 'fr-bay'; bay.setAttribute('aria-hidden', 'true'); bay.append(box); root.before(bay);
   const cv = box.querySelector('canvas'), x = cv.getContext('2d'), unit = box.querySelector('.fr-unit');
-  let size = 0; const fit = () => { const w = Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, 2)); if (w && w !== size) { size = cv.width = cv.height = w; } };
+  let size = 0; const fit = () => { const w = Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 2)); if (w && w !== size) { size = cv.width = cv.height = w; } };
   /* the face: 540 units from center to rim. bank > 0 is a left bank, so the horizon turns clockwise */
   function face(bank, pitch) {
     fit(); if (!size) return; const k = size / 1080, py = pitch * 13, R = Math.PI / 180;
@@ -34,7 +34,8 @@
   new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) wake(); }).observe(box); document.addEventListener('visibilitychange', () => document.hidden || wake()); addEventListener('resize', () => { size = 0; if (still.matches || rest) face(0, 0); else wake(); });
   const settle = 'cubic-bezier(.2,1.24,.36,1)', drop = 'cubic-bezier(.3,.02,.2,1)', play = (n, k, o) => n.animate(k, { fill: 'backwards', easing: settle, ...o });
   function mount() { // the hole first, then the instrument drops in, four screws turn home, and the gyro spins up
-    play(unit, [{ transform: 'translate(9%,-46%) scale(1.5) rotate(17deg)', opacity: 0, filter: 'drop-shadow(0 120px 60px rgb(0 0 0/.55))' }, { opacity: 1, offset: .22 }, { transform: 'translate(0,0) scale(.985) rotate(-.6deg)', filter: 'drop-shadow(0 6px 8px rgb(0 0 0/.6))', offset: .82 }, { transform: 'none', filter: 'drop-shadow(0 10px 14px rgb(0 0 0/.5))' }], { duration: 760, easing: drop });
+    play(unit, [{ transform: 'translate(9%,-46%) scale(1.5) rotate(17deg)', opacity: 0 }, { opacity: 1, offset: .22 }, { transform: 'translate(0,0) scale(.985) rotate(-.6deg)', offset: .82 }, { transform: 'none' }], { duration: 760, easing: drop });
+    play(box.querySelector('.fr-shade'), [{ transform: 'translate(-6%,22%) scale(1.16)', opacity: 0 }, { opacity: .5, offset: .4 }, { transform: 'none', opacity: 1 }], { duration: 760, easing: drop });
     box.querySelectorAll('.fr-screw').forEach((n, i) => play(n, [{ transform: 'scale(2.1) rotate(-560deg)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'none', opacity: 1 }], { delay: 600 + [0, 2, 1, 3][i] * 110, duration: 620 }));
   }
   const plates = () => [...root.querySelectorAll('#profile .shadow-e1.bg-white,#profile aside>.bg-white')].filter(n => n.offsetHeight && n.getBoundingClientRect().top < innerHeight);

@@ -31,9 +31,9 @@
 <!-- /page-metadata -->
 <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /><meta name="author" content="Diego Suarez" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,600;1,6..72,700&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/scenes/runway-tall.webp" as="image" type="image/webp" media="(max-width:1020px)" fetchpriority="high">
+  <link rel="preload" href="/assets/scenes/runway.webp" as="image" type="image/webp" media="(min-width:1021px)" fetchpriority="high">
   <link rel="stylesheet" href="/assets/design-system.css?v=abe951e60d" />
   <link rel="stylesheet" href="/learn/style.css?v=21a1764acc" />
   <link rel="stylesheet" href="/assets/contact-form.css?v=f68a3f213c" />
@@ -221,13 +221,12 @@
   </style>
 <script defer data-domain="suarezcfi.com" src="https://plausible.io/js/script.js"></script>
 <link rel="stylesheet" href="/assets/site-discovery.css?v=fb6c7bee00" />
-  <link rel="stylesheet" href="/assets/premium.css?v=345cf70ddd">
 <script defer src="/assets/tactile.js?v=66b9aa061e"></script>
 <link rel="stylesheet" href="/assets/glass.css?v=219574750a">
 <script defer src="/assets/glass.js?v=a50167c941"></script>
 <link rel="stylesheet" href="/assets/avionics.css?v=d9e0a0fc04">
 </head>
-<body class="editorial-page">
+<body class="editorial-page" data-scene="runway">
   <!-- Aviation-themed backdrop and coordinate margins -->
   <div class="aviation-backdrop" aria-hidden="true">
     <div class="aviation-grid"></div>
@@ -272,7 +271,7 @@
   </header>
   <!-- /site-nav -->
   <main>
-    <section class="page-hero service-hero">
+    <section class="page-hero service-hero" data-object="plane-land">
       <div class="container">
         <span class="eyebrow">Louisville flight training planning</span>
         <img class="page-identity" src="/assets/identities/flight-training-louisville-ky/logo.png" alt="" width="64" height="64" />

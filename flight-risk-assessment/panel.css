@@ -16,7 +16,7 @@ html[data-gold-mode][data-gold-mode] body.flightrisk-view .aviation-backdrop>*{d
 html[data-gold-mode][data-gold-mode]:has(body.flightrisk-view){background:#132657!important}
 html[data-gold-mode=dark][data-gold-mode]:has(body.flightrisk-view){background:#0A1330!important}
 /* ink on the panel, and ink on a plate */
-html[data-gold-mode][data-gold-mode] body.flightrisk-view #root main{min-height:100vh}
+html[data-gold-mode][data-gold-mode] body.flightrisk-view #root,html[data-gold-mode][data-gold-mode] body.flightrisk-view #root main{min-height:100vh}
 html[data-gold-mode][data-gold-mode] body.flightrisk-view #root{--g-ink:#FFFFFF;--g-muted:#CBD7EE;--g-accent:#FFC531;--g-rule:#FFC531;--g-line:#4A5E92;color:#fff;font-family:var(--font-ui);background:none!important}
 html[data-gold-mode][data-gold-mode] body.flightrisk-view :is(#root :is(.bg-white,.bg-surface-card,.bg-card,.bg-page,.bg-soft,.bg-alt,.bg-accent-50,.bg-surface-soft,.bg-risk-high-tint,.bg-risk-mod-tint,.bg-risk-low-tint),[role=dialog],[role=alertdialog],[aria-label="Assessment progress and risk summary"]){--g-ink:#0A0E1A;--g-muted:#3B4862;--g-accent:#B22A08;--g-line:#C5D0DF;--g-rule:#0A0E1A;--g-surface:#fff;color:#0A0E1A}
 html[data-gold-mode=dark][data-gold-mode] body.flightrisk-view :is(#root :is(.bg-white,.bg-surface-card,.bg-card,.bg-page,.bg-soft,.bg-alt,.bg-accent-50,.bg-surface-soft,.bg-risk-high-tint,.bg-risk-mod-tint,.bg-risk-low-tint),[role=dialog],[role=alertdialog],[aria-label="Assessment progress and risk summary"]){--g-ink:#FFFFFF;--g-muted:#C3CFE8;--g-accent:#FFC531;--g-line:#3B4A78;--g-rule:#FFC531;--g-surface:#1C2850;color:#fff}

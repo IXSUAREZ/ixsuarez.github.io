@@ -1,3 +1,5 @@
+> Current interface: [STYLE-2.2-WEB.md](STYLE-2.2-WEB.md), January 2027. Everything below is a historical record.
+
 > Historical Aurum record below. Current material authority: [NEUMORPHISM.md](NEUMORPHISM.md). Current implementation evidence: [neumorphism-implementation-status.md](neumorphism-implementation-status.md) and [design QA](../../design-qa.md).
 
 # Polished Aurum implementation status

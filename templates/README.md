@@ -1,11 +1,11 @@
-# Graphite Horizon template kit
+# Page templates
 
-All seven templates use the same live navigation, footer, typography, materials,
-and versioned premium stylesheet. They are authoring sources, not public routes.
+All six templates use the same live navigation, footer, typography and materials
+(Style 2.2, see `docs/design/STYLE-2.2-WEB.md`). They are authoring sources, not
+public routes. The home page is hand-built in `/index.html` and has no template.
 
 | Template | Use | Working example / content owner |
 | --- | --- | --- |
-| `home.html` | Cinematic entry, sky switch, service rows | `/index.html`, `assets/premium-home.js` |
 | `service.html` | Training, discovery, ground and prep pages | `/flight-training-louisville-ky/` |
 | `library.html` | Journal index, topic and learning libraries | `/blog/`, `/learn/` |
 | `article.html` | General reading pages | `/blog/_template/index.html` is the richer dated blog variant |
@@ -27,9 +27,10 @@ exports. Use the existing category tokens in Simply Endorsed and Part 61.
 `premium-workspace` is a restrained max-width shell. Use native labelled inputs,
 buttons and fieldsets inside it. Shared `.btn--primary`, `.btn--secondary`, and
 `.btn--tertiary` styles provide the tactile controls. Do not use category color
-for shared navigation or replace category meaning with gold.
+for shared navigation or replace category meaning with yellow.
 
-After editing premium.css, run `scripts/apply-premium-theme.py` to refresh its
-content-based cache version across the site. `scripts/build-flightrisk.py`
+`premium.css` remains only under Simply Endorsed, Crank & Core's first page and
+FlightRisk. After editing it, run `scripts/apply-premium-theme.py` to refresh its
+version there. `scripts/build-flightrisk.py`
 rebuilds all three FlightRisk routes into the static site. Neither command
 publishes anything.

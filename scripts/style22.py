@@ -107,6 +107,8 @@ SECTIONS['aircraft-systems'] = ('blueprint', 'plane-side')
 
 def place(path):
     """(scene, object) for a page, or None when it has no scene header."""
+    if path.name == '404.html':  # off course: the chart, and the airplane looking for its route
+        return ('chart', 'plane-top')
     rel = path.relative_to(ROOT).parent.as_posix()
     if rel in PAGES:
         return PAGES[rel]
@@ -130,7 +132,7 @@ def prepare(path, s):
         s = re.sub(r'<style>\s*main\.info\{.*?</style>\n?', '', s, flags=re.S)
         if PRELOAD not in s:
             s = s.replace('<link rel="stylesheet"', PRELOAD + '\n<link rel="stylesheet"', 1)
-        return re.sub(r'<body>', '<body data-page="info">', s, count=1)
+        return re.sub(r'<body(?![^>]*data-page)([^>]*)>', r'<body\1 data-page="info">', s, count=1)
     if not re.search(r'<body[^>]*\b(journal-article|journal-library|editorial-page)\b', s) or 'class="tools-' in s:
         return s
     s = re.sub(r'[ \t]*<link[^>]*href="https://fonts\.(?:googleapis|gstatic)\.com[^>]*>\n?', '', s)
@@ -157,6 +159,7 @@ def pages():
     for d in ('learn', 'blog', 'simply-endorsed/blog'):
         yield from (p for p in sorted((ROOT / d).rglob('index.html')) if not p.name.startswith('._') and '_template' not in p.parts)
     yield from (ROOT / k / 'index.html' for k in PAGES if '/' not in k and k not in ('learn', 'blog'))
+    yield ROOT / '404.html'
     yield from (ROOT / k / 'index.html' for k in ('analytics', 'analytics/privacy', 'analytics/terms'))
 
 

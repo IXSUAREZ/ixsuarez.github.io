@@ -5,6 +5,7 @@ from hashlib import sha256
 import re,argparse,posixpath
 from journal import enhance
 from theme_assets import load_asset_versions
+import style22
 root=Path(__file__).resolve().parents[1]
 version=sha256((root/'assets/avionics.css').read_bytes()).hexdigest()[:10]
 appearance_version=sha256((root/'assets/appearance.js').read_bytes()).hexdigest()[:10]
@@ -18,6 +19,8 @@ changed=[]
 for p in root.rglob('*.html'):
  if p.name.startswith('._'):continue
  rel=p.relative_to(root)
+ # Chess keeps its own design: a frozen copy of the earlier stylesheet and bar color.
+ frozen=rel.parts[0]=='chess'
  if any(x in rel.parts for x in ['.git','node_modules','_local-only','.wrangler-integration','output']):continue
  s=p.read_text(errors='strict')
  if '<head' not in s.lower():continue
@@ -54,17 +57,20 @@ for p in root.rglob('*.html'):
  if not re.search(r'<head[\s>]',s,re.I):continue
  t=re.sub(r'\n?\s*<script src="/assets/appearance.js(?:\?[^\"]*)?"></script>','',base)
  t=re.sub(r'\s*<meta\s+[^>]*name="theme-color"[^>]*>\s*','',t,flags=re.I)
- t=re.sub(r'(<head[^>]*>)\s*',lambda m:m.group(1)+'\n<meta name="theme-color" content="#F4F1EA">\n'+appearance+'\n',t,count=1,flags=re.I)
+ t=re.sub(r'(<head[^>]*>)\s*',lambda m:m.group(1)+'\n<meta name="theme-color" content="'+('#F4F1EA' if frozen else '#EEF2F6')+'">\n'+appearance+'\n',t,count=1,flags=re.I)
  # Dock, search and canvas light: every page carrying the shared dock.
  t=re.sub(r'\s*<(?:link[^>]*href|script[^>]*src)="/assets/glass\.(?:css|js)(?:\?[^"]*)?"[^>]*>(?:</script>)?','',t)
  shell='class="av-destinations"' in t
  if shell:
   t=t.replace('</head>',f'<link rel="stylesheet" href="/assets/glass.css?v={asset_versions["assets/glass.css"]}">\n<script defer src="/assets/glass.js?v={asset_versions["assets/glass.js"]}"></script>\n</head>',1)
  # The single material authority must follow every app-owned stylesheet.
- t=re.sub(r'\s*<link[^>]*href="/assets/avionics\.css(?:\?[^\"]*)?"[^>]*>', '', t)
- t=t.replace('</head>',f'<link rel="stylesheet" href="/assets/avionics.css?v={version}">\n</head>')
+ sheet,digest=('chess-avionics',asset_versions['assets/chess-avionics.css']) if frozen else ('avionics',version)
+ t=re.sub(r'\s*<link[^>]*href="/assets/'+sheet+r'\.css(?:\?[^\"]*)?"[^>]*>', '', t)
+ t=t.replace('</head>',f'<link rel="stylesheet" href="/assets/{sheet}.css?v={digest}">\n</head>')
  if 'journal-article' in t or 'journal-library' in t:
   t=enhance(t)
+ # Each page's scene, object, title voice and font (Style 2.2).
+ t=style22.prepare(p,t)
  if t!=s:
   changed.append(str(rel))
   if not args.check:p.write_text(t+opaque_tail)

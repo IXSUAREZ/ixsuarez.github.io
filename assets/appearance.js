@@ -1,4 +1,4 @@
-/* Shared glass and gold appearance; off-white (Day) on first visit. */
+/* Shared Style 2.2 appearance; paper (Day) on first visit. */
 (function () {
   'use strict';
   var key = 'suarez-cfi-appearance', legacyKey = 'suarez:appearance', solidKey = 'suarez:solid-controls';
@@ -21,9 +21,11 @@
   var solid = read(solidKey) === 'true';
   var os = matchMedia('(prefers-color-scheme: dark)');
   var transparency = matchMedia('(prefers-reduced-transparency: reduce)');
+  // Chess keeps its own design, so it also keeps its own browser bar colors.
+  var own = /^\/chess(\/|$)/.test((window.location && window.location.pathname) || '');
   function themeColor(theme) {
     document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#181613' : '#F4F1EA');
+      meta.setAttribute('content', theme === 'dark' ? (own ? '#181613' : '#0A1228') : (own ? '#F4F1EA' : '#EEF2F6'));
     });
   }
   function apply() {

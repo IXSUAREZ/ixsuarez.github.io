@@ -42,8 +42,8 @@ for file in ('simply-endorsed-cfi/site.webmanifest', 'simply-endorsed/site.webma
              'pilotsolve/manifest.webmanifest'):
     manifest=json.loads((root/file).read_text())
     colors={key:manifest.get(key) for key in ('background_color','theme_color')}
-    errors=[f'{key} must use the Day off-white fallback #F4F1EA, got {value!r}'
-            for key,value in colors.items() if value != '#F4F1EA']
+    errors=[f'{key} must use the Day paper fallback #EEF2F6, got {value!r}'
+            for key,value in colors.items() if value != '#EEF2F6']
     pwa_manifests.append({'file':file,'colors':colors,'integration_errors':errors})
 known_files={page['file'] for page in registered_pages} | set(supporting_files)
 excluded_html=[]
@@ -62,14 +62,16 @@ supporting=[]
 for file in supporting_files:
     source=(root/file).read_text(); head=source.split('</head>',1)[0]
     errors=theme_asset_errors(file, source, asset_versions, retired_assets)
-    for asset in ['appearance.js','avionics.css']:
+    # Chess keeps its own design through a frozen copy of the earlier stylesheet.
+    authority='chess-avionics.css' if file.startswith('chess/') else 'avionics.css'
+    for asset in ['appearance.js',authority]:
         expected='/assets/'+asset+'?v='+sha256((root/'assets'/asset).read_bytes()).hexdigest()[:10]
         if expected not in head: errors.append('missing/current-byte URL: '+asset)
     scripts=re.findall(r'<script[^>]*src="([^"]+)"',head)
     if not scripts or not scripts[0].startswith('/assets/appearance.js?'):
         errors.append('appearance not first script')
     styles=re.findall(r'<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"',head)
-    if not styles or not styles[-1].startswith('/assets/avionics.css?'):
+    if not styles or not styles[-1].startswith('/assets/'+authority+'?'):
         errors.append('material authority not final head stylesheet')
     for href in styles:
         if href.startswith(('http:','https:','//')): continue
@@ -122,7 +124,7 @@ supporting_fail=[r for r in supporting if r['integration_errors']]
 print(f'{len(supporting)-len(supporting_fail)}/{len(supporting)} supporting documents have current appearance/material assets')
 for row in supporting_fail: print(row['file'],row['integration_errors'])
 pwa_fail=[item for item in pwa_manifests if item['integration_errors']]
-print(f'{len(pwa_manifests)-len(pwa_fail)}/{len(pwa_manifests)} installable app manifests use the Aurum gray fallback')
+print(f'{len(pwa_manifests)-len(pwa_fail)}/{len(pwa_manifests)} installable app manifests use the Day paper color')
 for item in pwa_fail: print(item['file'],item['integration_errors'])
 for file in unclassified: print('Unclassified HTML document:',file)
 for file in restored_retired_assets: print('Retired asset restored in active site:',file)

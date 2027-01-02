@@ -80,8 +80,8 @@ class ThemeAssetTests(unittest.TestCase):
                          'pilotsolve/manifest.webmanifest'):
                 manifest = root / name
                 manifest.parent.mkdir(parents=True)
-                manifest.write_text(json.dumps({'background_color': '#F4F1EA',
-                                                'theme_color': '#F4F1EA'}))
+                manifest.write_text(json.dumps({'background_color': '#EEF2F6',
+                                                'theme_color': '#EEF2F6'}))
             (root / 'config/theme-assets.json').write_text(json.dumps(
                 {'managed': managed, 'retired': ['legacy.css']}))
             (root / 'config/site-pages.json').write_text(json.dumps(
@@ -103,7 +103,7 @@ class ThemeAssetTests(unittest.TestCase):
             self.assertEqual(report['restored_retired_assets'], ['legacy.css'])
             (root / 'legacy.css').unlink()
             manifest = root / 'pilotsolve/manifest.webmanifest'
-            manifest.write_text(json.dumps({'background_color': '#F4F1EA',
+            manifest.write_text(json.dumps({'background_color': '#EEF2F6',
                                             'theme_color': '#080b10'}))
             result = subprocess.run(command, capture_output=True, text=True)
             self.assertEqual(result.returncode, 1)
@@ -131,7 +131,7 @@ class ThemeSyncTests(unittest.TestCase):
     def make_fixture(self, root, extra_assets):
         for folder in ('scripts', 'config', 'assets'):
             (root / folder).mkdir(parents=True)
-        for script in ('sync-avionics.py', 'theme_assets.py'):
+        for script in ('sync-avionics.py', 'theme_assets.py', 'style22.py'):
             shutil.copy2(Path(__file__).parents[1] / script, root / 'scripts' / script)
         # Journal generation is a separate authoring job. An unexpected call to
         # enhance would expose accidental parsing of Rotax's embedded payload.
@@ -238,7 +238,7 @@ class ThemeSyncTests(unittest.TestCase):
             self.assertEqual(current_tail.encode(), tail.encode())
             versions, _ = theme.load_asset_versions(root)
             self.assertIn('<title>Original viewer</title>', head)
-            self.assertIn('content="#F4F1EA"', head)
+            self.assertIn('content="#EEF2F6"', head)
             self.assertIn('./rotax-component-studies.css?v=' +
                           versions['engine-explorer/rotax-component-studies.css'] + '#viewer', head)
             self.assertLess(head.index('/assets/appearance.js'), head.index('./rotax-component-studies.css'))

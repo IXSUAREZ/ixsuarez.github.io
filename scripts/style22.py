@@ -121,6 +121,11 @@ def place(path):
 
 
 def prepare(path, s):
+    if path.relative_to(ROOT).parts[0] == 'templates':  # authoring sources: font in, retired sheet out
+        s = re.sub(r'[ \t]*<link[^>]*href="/assets/premium\.css[^>]*>\n?', '', s)
+        if PRELOAD not in s:
+            s = re.sub(r'([ \t]*)(<link rel="stylesheet")', lambda m: m[1] + PRELOAD + '\n' + m[1] + m[2], s, count=1)
+        return s
     if '<main class="info">' in s:  # the analytics overview, privacy and terms
         s = re.sub(r'<style>\s*main\.info\{.*?</style>\n?', '', s, flags=re.S)
         if PRELOAD not in s:

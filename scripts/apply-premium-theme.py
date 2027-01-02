@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Keep the shared premium finish last in every authored page/template.
+"""Give every authored page its page class and current script versions, then the Style 2.2 cascade.
 
-Run after generating a page. FlightRisk owns its compiled HTML separately.
-Redirect stubs and archives are intentionally excluded.
+Run after generating a page. The name is historical: premium.css is retired from
+authored pages (only FlightRisk, Crank & Core and Simply Endorsed still load it
+as a base). sync-avionics.py adds the scene, font and final stylesheet.
 """
 import re
 from hashlib import sha256
@@ -10,11 +11,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VERSION = sha256((ROOT / 'assets' / 'premium.css').read_bytes()).hexdigest()[:10]
-LINK = f'  <link rel="stylesheet" href="/assets/premium.css?v={VERSION}">'
+PREMIUM_BASE = {'engine-explorer/index.html', 'simply-endorsed-cfi/index.html'}
 SCRIPT_VERSIONS = {name: sha256((ROOT / 'assets' / name).read_bytes()).hexdigest()[:10]
-                   for name in ('site-nav.js', 'premium-home.js')}
+                   for name in ('site-nav.js',)}
 CALCULATOR_VERSION = sha256((ROOT / 'simply-endorsed/js/part61-calculator-ui.js').read_bytes()).hexdigest()[:10]
-HOME_VERSION = sha256((ROOT / 'assets/home-avionics.css').read_bytes()).hexdigest()[:10]
 
 
 def version_scripts(source):
@@ -50,20 +50,15 @@ def apply():
                 attrs += f' class="{category}"'
             return '<body' + attrs + '>'
         updated = re.sub(r'<body([^>]*)>', body, source, count=1)
-        updated = re.sub(r'^[ \t]*<link[^>]*href="/assets/premium\.css[^>]*>\n?', '', updated, flags=re.M)
-        avionics_link = re.search(r'<link rel="stylesheet" href="/assets/avionics\.css(?:\?[^\"]*)?">', updated)
-        if avionics_link:
-            updated = updated[:avionics_link.start()] + LINK + '\n' + updated[avionics_link.start():]
+        if relative.as_posix() in PREMIUM_BASE:
+            updated = re.sub(r'/assets/premium\.css(?:\?[^"]*)?', f'/assets/premium.css?v={VERSION}', updated)
         else:
-            updated = updated.replace('</head>', LINK + '\n</head>', 1)
+            updated = re.sub(r'^[ \t]*<link[^>]*href="/assets/premium\.css[^>]*>\n?', '', updated, flags=re.M)
         updated = version_scripts(updated)
-        if relative == Path('index.html'):
-            updated = re.sub(r'/assets/home-avionics\.css(?:\?[^\"]*)?', f'/assets/home-avionics.css?v={HOME_VERSION}', updated)
-        updated = re.sub(r'(<meta name="theme-color" content=")[^"]+', r'\g<1>#0E1721', updated)
         if updated != source:
             path.write_text(updated, encoding="utf-8")
             changed += 1
-    print(f"Premium theme: {changed} pages updated")
+    print(f"Page classes and scripts: {changed} pages updated")
     # Compiled app shells keep their own layout; only the shared asset URL changes.
     for path in (ROOT / 'flight-risk-assessment').rglob('index.html'):
         source = path.read_text(encoding='utf-8')

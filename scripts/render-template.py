@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('template', choices=['home', 'service', 'library', 'article', 'workspace', 'study', 'editor'])
+parser.add_argument('template', choices=['service', 'library', 'article', 'workspace', 'study', 'editor'])
 parser.add_argument('destination', type=Path)
 parser.add_argument('--title', required=True)
 parser.add_argument('--description', required=True)

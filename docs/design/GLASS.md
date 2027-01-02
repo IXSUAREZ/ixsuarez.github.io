@@ -1,4 +1,6 @@
-# Glass: the current SuarezCFI interface
+> History. Replaced in January 2027 by [STYLE-2.2-WEB.md](STYLE-2.2-WEB.md). Chess still uses this look.
+
+# Glass: the SuarezCFI interface of December 2026
 
 Approved in December 2026. This replaces the neumorphic (clay) material on every
 page and web app. `NEUMORPHISM.md`, `POLISHED_AURUM.md` and the layered notes in

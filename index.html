@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="theme-color" content="#F4F1EA">
-<script src="/assets/appearance.js?v=ccdf1e43a0"></script>
+<meta name="theme-color" content="#EEF2F6">
+<script src="/assets/appearance.js?v=b850dfe468"></script>
 <!-- page-metadata: generated from config/site-pages.json -->
 <title>Flight Instructor in Louisville, KY | Diego Suarez, CFI</title>
 <meta name="description" content="Learn to fly with Diego Suarez, a CFI at Kentucky Flight Training Center at Bowman Field in Louisville, KY. Request a discovery flight or explore pilot tools." />
@@ -33,9 +33,7 @@
 <!-- /page-metadata -->
 <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /><meta name="author" content="Diego Suarez" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500;1,6..72,600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/design-system.css?v=abe951e60d" />
   <link rel="stylesheet" href="/assets/contact-form.css?v=f68a3f213c" />
   <style>
@@ -658,22 +656,18 @@
     }
   </style>
 <script defer data-domain="suarezcfi.com" src="https://plausible.io/js/script.js"></script>
-  <link rel="stylesheet" href="/assets/premium-home.css?v=8f55c39fcc">
 <link rel="stylesheet" href="/assets/site-discovery.css?v=fb6c7bee00" />
-<link rel="stylesheet" href="/assets/home-avionics.css?v=8232c58b93">
 <link rel="stylesheet" href="/assets/tool-catalog.css?v=20ac1c4ed7">
-  <link rel="stylesheet" href="/assets/premium.css?v=345cf70ddd">
-<script defer src="/assets/tactile.js?v=66b9aa061e"></script>
+<link rel="stylesheet" href="/assets/flight-home.css?v=35ca064914">
+<script defer src="/assets/tactile.js?v=c87813d171"></script>
 <link rel="stylesheet" href="/assets/glass.css?v=219574750a">
-<script defer src="/assets/glass.js?v=a50167c941"></script>
-<link rel="stylesheet" href="/assets/avionics.css?v=d9e0a0fc04">
+<script defer src="/assets/glass.js?v=0f1725fe15"></script>
+<link rel="stylesheet" href="/assets/avionics.css?v=718c6434f1">
 </head>
 <body class="home-page">
-  <!-- Aviation-themed backdrop and coordinate margins -->
-  <div class="aviation-backdrop" aria-hidden="true">
-    <div class="aviation-grid"></div>
-    <div class="aviation-ambience"></div>
-  </div>
+  <!-- The flight behind the page: assets/scenes/flight.js. Time of day follows the real sun at Bowman Field. -->
+  <div class="flight" data-flight data-airplane="/assets/scenes/airplane.bin?v=812a11c9e2" aria-hidden="true"><canvas class="flight-scene"></canvas><canvas class="flight-craft"></canvas></div>
+  <script>(function(r,D){var n=new Date,q=(new URLSearchParams(location.search).get('sky')||''),d=(n-Date.UTC(n.getUTCFullYear(),0,0))/864e5|0,g=2*Math.PI/365*(d-1),e=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),c=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g),h=4*Math.acos(Math.cos(90.833*D)/(Math.cos(38.228*D)*Math.cos(c))-Math.tan(38.228*D)*Math.tan(c))/D,m=((n.getUTCHours()*60+n.getUTCMinutes()-1062.656+e+720)%1440+1440)%1440-720,s=m<-h-30||m>h+30?'day':m<-h+75?'morning':m>h-60?'dusk':'day';r.dataset.sky=/^(day|morning|dusk|night)$/.test(q)?q:r.dataset.goldMode=='dark'?'night':s})(document.documentElement,Math.PI/180)</script>
 
   <!-- site-nav -->
   <header class="nav-wrap" role="banner">
@@ -715,9 +709,8 @@
   <!-- /site-nav -->
 
   <main id="top">
-    <section class="horizon-hero" id="hero" aria-labelledby="hero-heading" data-motion="off" data-sky-mode="auto" data-sky-phase="day">
-      <div class="horizon-sky-fallback" aria-hidden="true"></div>
-      <canvas class="horizon-clouds" id="horizon-clouds" aria-hidden="true"></canvas>
+    <section class="horizon-hero" id="hero" aria-labelledby="hero-heading" data-leg="runway" data-ink="dark">
+      <script>document.getElementById('hero').dataset.ink=/dusk|night/.test(document.documentElement.dataset.sky)?'light':'dark'</script>
       <div class="container">
         <div class="horizon-copy">
           <p class="horizon-kicker">Bowman Field · Louisville, KY</p>
@@ -735,7 +728,7 @@
       </div>
     </section>
 
-    <section id="next-steps" class="next-steps" aria-labelledby="next-steps-heading">
+    <section id="next-steps" class="next-steps" data-leg="climb" data-ink="dark" aria-labelledby="next-steps-heading">
       <div class="container">
         <div class="section-header section-header--placard">
           <span class="eyebrow">Start where you are</span>
@@ -765,14 +758,15 @@
       </div>
     </section>
 
-    <section id="services" class="flight-plan" aria-labelledby="services-heading">
+    <section id="services" class="flight-plan" aria-labelledby="services-heading" data-leg="fields" data-ink="light">
+      <svg class="flight-track" data-track aria-hidden="true" focusable="false"><svg data-track-ahead><path class="tr-case"/><path class="tr-plan"/></svg><svg data-track-flown><path class="tr-case"/><path class="tr-flown"/></svg><g data-track-dots></g></svg>
       <div class="container">
         <div class="section-header section-header--placard">
           <span class="eyebrow">Flight instruction</span>
           <h2 id="services-heading">Flight instruction, one step at a time.</h2>
         </div>
         <nav class="plan-rows" aria-label="Instruction services">
-          <a class="plan-row" href="/discovery-flight-louisville-ky/" data-cta-id="home-services-discovery">
+          <a class="plan-row" data-waypoint href="/discovery-flight-louisville-ky/" data-cta-id="home-services-discovery">
             <span class="plan-row-num" aria-hidden="true">01</span>
             <span class="plan-row-text">
               <span class="plan-row-name">Discovery Flight</span>
@@ -782,7 +776,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
             </span>
           </a>
-          <a class="plan-row" href="/ground-school-louisville-ky/" data-cta-id="home-services-ground">
+          <a class="plan-row" data-waypoint href="/ground-school-louisville-ky/" data-cta-id="home-services-ground">
             <span class="plan-row-num" aria-hidden="true">02</span>
             <span class="plan-row-text">
               <span class="plan-row-name">Ground Instruction</span>
@@ -790,7 +784,7 @@
             </span>
             <svg class="plan-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
           </a>
-          <a class="plan-row" href="/faa-written-test-prep/" data-cta-id="home-services-written">
+          <a class="plan-row" data-waypoint href="/faa-written-test-prep/" data-cta-id="home-services-written">
             <span class="plan-row-num" aria-hidden="true">03</span>
             <span class="plan-row-text">
               <span class="plan-row-name">Written Prep</span>
@@ -798,7 +792,7 @@
             </span>
             <svg class="plan-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
           </a>
-          <a class="plan-row" href="/checkride-oral-prep/" data-cta-id="home-services-oral">
+          <a class="plan-row" data-waypoint href="/checkride-oral-prep/" data-cta-id="home-services-oral">
             <span class="plan-row-num" aria-hidden="true">04</span>
             <span class="plan-row-text">
               <span class="plan-row-name">Oral Prep</span>
@@ -810,7 +804,7 @@
       </div>
     </section>
 
-    <section aria-labelledby="profile-heading" id="about">
+    <section aria-labelledby="profile-heading" id="about" data-leg="above" data-ink="dark">
       <div class="container">
         <div class="about-panel">
           <div class="about-main">
@@ -870,8 +864,9 @@
       </div>
     </section>
 
-    <section id="tools" class="tools-dock" aria-labelledby="tools-heading">
+    <section id="tools" class="tools-dock" aria-labelledby="tools-heading" data-leg="panel" data-ink="light">
       <div class="container">
+        <div class="panel-dials" aria-hidden="true"><canvas data-dial="asi"></canvas><canvas data-dial="alt"></canvas><canvas data-dial="vsi"></canvas></div>
         <div class="section-header section-header--placard">
           <span class="eyebrow">Free pilot tools</span>
           <h2 id="tools-heading">Useful tools for the next decision.</h2>
@@ -884,7 +879,7 @@
       </div>
     </section>
 
-    <section id="faq" aria-labelledby="faq-heading">
+    <section id="faq" aria-labelledby="faq-heading" data-leg="check" data-ink="light">
       <div class="container">
         <div class="section-header section-header--placard">
           <span class="eyebrow">Common questions</span>
@@ -929,7 +924,7 @@
       </div>
     </section>
 
-    <section id="contact" aria-labelledby="contact-heading">
+    <section id="contact" aria-labelledby="contact-heading" data-leg="final" data-ink="light">
       <div class="container">
         <div class="contact">
           <div class="contact-sheet">
@@ -1305,9 +1300,9 @@
       io.observe(ledger);
     })();
   </script>
-  <script src="/assets/site-nav.js?v=8ebfaf4ad4" defer></script>
+  <script src="/assets/site-nav.js?v=d4840cf37f" defer></script>
 
-    <script defer src="/assets/premium-home.js?v=cceb30ee1c"></script>
+<script src="/assets/scenes/flight.js?v=70eed5065d" defer></script>
 <script src="/assets/tool-catalog.js?v=4975239d06" defer></script>
 </body>
 </html>

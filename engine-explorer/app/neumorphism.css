@@ -282,3 +282,138 @@ html body .app .loading-eyebrow {font:700 13px/1.4 var(--nu-text)!important;lett
 :root:is([data-gold-mode="dark"],[data-suarez-theme="dark"]) body .app .loading-model svg {filter:brightness(1.7)}
 /* Narrow screens: the page places its notes and Resources keys on this line. */
 @media(max-width:999px) {html body #root .app.collection:not(.fi-app) .collection-intro {padding-top:44px}}
+
+/* ==== Style 2.2: the engine on a blueprint sheet. Look only: parts, labels, teaching colours and math belong to the app. ==== */
+@property --pct{syntax:"<integer>";inherits:true;initial-value:0}
+:root{--sheet:url("/assets/scenes/blueprint.webp");--sheet-tall:url("/assets/scenes/blueprint-tall.webp");--sheet-bg:#1E57C4;--sheet-ink:#fff;--sheet-soft:#EAF0FF;--sheet-line:rgb(255 255 255/.34);--load:1;
+ --c-sun:linear-gradient(180deg,#FFD752,#FFC531 62%,#F6B41A);--c-sun-shadow:inset 0 1px 0 #FFF0BE,0 4px 0 #A87200,0 12px 18px -8px rgb(2 8 35/.6);
+ --c-key:linear-gradient(180deg,#fff,#EDF2F8);--c-key-shadow:inset 0 1px 0 #fff,0 4px 0 #8FA3C4,0 12px 18px -8px rgb(2 8 35/.55);--c-key-ink:#0A0E1A}
+:root:is([data-gold-mode=dark],[data-suarez-theme=dark],[data-theme=night]){--sheet:url("/assets/scenes/blueprint-night.webp");--sheet-tall:url("/assets/scenes/blueprint-night-tall.webp");--sheet-bg:#0D2250;--sheet-soft:#D5DEF2;--sheet-line:rgb(190 208 255/.3);
+ --c-key:linear-gradient(180deg,#31457F,#223367);--c-key-shadow:inset 0 1px 0 rgb(255 255 255/.24),0 4px 0 #081029,0 12px 18px -8px #000;--c-key-ink:#fff}
+@media screen{
+html body,html body #root{background:var(--sheet-bg)!important}
+html body #root .app{background:var(--sheet-bg) var(--sheet) 50% 0/cover no-repeat!important;color:var(--sheet-ink)!important;--nu-display:"Archivo 22",Archivo,"Arial Narrow",Arial,sans-serif;--nu-text:"Archivo 22",Archivo,system-ui,sans-serif;font-family:var(--nu-text)!important}
+html body #root .app :is(.viewport,.workspace){background:none!important}
+html body :is(.audit-dialog,.ignition-lab){--nu-display:"Archivo 22",Archivo,"Arial Narrow",Arial,sans-serif;--nu-text:"Archivo 22",Archivo,system-ui,sans-serif;font-family:var(--nu-text)!important;border-radius:18px!important}
+/* type: capitals act, sentence case explains */
+html body #root .app .collection-intro h2{font-family:var(--nu-display)!important;font-stretch:74%;font-weight:900!important;font-size:clamp(3.5rem,8.1vw,8.2rem)!important;line-height:.84!important;letter-spacing:-.012em!important;text-transform:uppercase;text-wrap:balance;color:var(--sheet-ink)!important;margin:14px 0 0;font-synthesis:none}
+html body #root .app .collection-intro .kicker,html body #root .app .collection-intro .kicker *{font-family:var(--nu-text)!important;font-stretch:108%;font-size:16px!important;font-weight:720!important;letter-spacing:0!important;color:var(--sheet-ink)!important}
+html body #root .app .collection-intro .kicker{display:flex;align-items:center;gap:10px}
+html body #root .app .collection-intro .kicker::before{content:"";width:34px;height:6px;background:#FFC531}
+html body #root .app.collection:not(.fi-app) .collection-intro>p:not(.kicker){color:var(--sheet-soft)!important;font-size:clamp(17px,1.4vw,21px);font-weight:480}
+/* keys: a lit face and a visible side */
+html body #root .app :is(button,select,.resource-menu>summary,.more-menu>summary):not(.engine-hit-area){border:0!important;border-radius:10px!important;background:var(--c-key)!important;color:var(--c-key-ink)!important;box-shadow:var(--c-key-shadow)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;font-family:var(--nu-text)!important;font-stretch:104%;font-weight:680;transition:transform .12s,box-shadow .12s!important}
+html body #root .app :is(button,.resource-menu>summary):not(:disabled,.engine-hit-area):active{transform:translateY(3px)!important;box-shadow:inset 0 1px 0 #ffffff80,0 1px 0 #50648a!important}
+html body #root .app :is(.primary,.engine-choice,.engine-switcher button[aria-pressed=true],.study-tabs button[aria-pressed=true],.tools-tabs button[aria-pressed=true],.browse-tabs button[aria-pressed=true],.part-row.active,.rail-button[aria-expanded=true],.tool-disclosure>button[aria-expanded=true],.resource-menu[open]>summary,button[aria-pressed=true],button[role=switch][aria-checked=true],button[aria-current=step]){background:var(--c-sun)!important;color:#0A0E1A!important;box-shadow:var(--c-sun-shadow)!important}
+html body #root .app :is(button[aria-pressed=true],.part-row.active) :is(strong,small,span,svg,b){color:#0A0E1A!important}
+html body #root .app button:disabled{opacity:1;color:color-mix(in srgb,var(--c-key-ink) 62%,transparent)!important;filter:saturate(.35)}
+html body #root .app :is(button,a,input,select,summary):focus-visible{outline:3px solid #FFC531!important;outline-offset:4px}
+/* choosing */
+html body #root .app.collection:not(.fi-app) .engine-switcher{gap:14px;max-width:38rem}
+html body #root .app.collection:not(.fi-app) .engine-switcher button{min-height:74px;padding:12px 18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;text-align:left}
+html body #root .app .engine-switcher strong{font:760 18px/1.1 var(--nu-display)!important;font-stretch:104%!important;letter-spacing:-.012em;color:inherit}
+html body #root .app .engine-switcher button span{font-size:14px;font-weight:560;color:inherit}
+html body #root .app :is(.collection-specs,.model-notice){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body #root .app .collection-specs{color:var(--sheet-ink)!important;gap:16px!important}
+html body #root .app .collection-specs img{box-sizing:content-box;background:#fff;padding:9px 12px;border-radius:6px;box-shadow:0 3px 0 #8FA3C4}
+html body #root .app .collection-specs>div{border-color:var(--sheet-line)!important}
+html body #root .app .collection-specs strong{font-size:17px;font-stretch:106%;font-weight:720;color:var(--sheet-ink)!important}
+html body #root .app .collection-specs span{font-size:15px;color:var(--sheet-soft)!important}
+html body #root .app .collection-specs .lycoming-wordmark{font-family:var(--nu-display)!important;font-stretch:80%;font-weight:900;font-size:24px;letter-spacing:.01em!important;color:var(--sheet-ink)!important}
+html body #root .app .engine-choice{min-height:62px;padding-inline:26px!important;font-size:19px;font-weight:740!important;border-radius:11px!important}
+/* the engine's name stands behind it and gains weight as the model comes in */
+html body #root .app.collection:not(.fi-app) .engine-title{display:flex;align-items:baseline;gap:.14em;z-index:1;margin:0;color:var(--sheet-ink)!important;font-family:var(--nu-display)!important;font-stretch:72%;font-weight:900!important;font-size:min(17.6vw,35dvh)!important;line-height:.78!important;letter-spacing:-.014em!important;opacity:1!important;white-space:nowrap;flex-wrap:nowrap;transition:none}
+html body #root .app.collection:not(.fi-app) .engine-title:is(.lycoming-title){font-size:min(13vw,28dvh)!important}
+html body #root .app.collection .engine-title span{font:inherit!important;letter-spacing:inherit!important}
+html body #root .app.collection.is-loading .engine-title{font-weight:calc(120 + 780*var(--load))!important}
+html body #root .app.collection.is-loading .engine-title span{font-size:0!important}
+html body #root .app.collection.is-loading .engine-title span::after{font-size:min(17.6vw,35dvh)}
+html body #root .app.collection.is-loading .engine-title.lycoming-title span::after{font-size:min(13vw,28dvh)}
+html body #root .app.collection.is-loading .engine-title span:first-child::after{content:"912"}
+html body #root .app.collection.is-loading .engine-title span:last-child::after{content:"ULS"}
+html body #root .app.collection.is-loading .engine-title.lycoming-title span:first-child::after{content:"IO-360"}
+html body #root .app.collection.is-loading .engine-title.lycoming-title span:last-child::after{content:"L2A"}
+/* opening: the veil is clear, the crank train turns on the sheet behind it */
+html body #root .app :is(.canvas-host,.canvas-host:is(*)){opacity:1!important;filter:none!important;transition:none!important}
+html body #root .app .viewport>.loading-model{z-index:9;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:0;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-align:left;pointer-events:none;color:var(--sheet-ink)!important;overflow:visible}
+html body #root .app.is-revealing .loading-model{opacity:0!important;transition:opacity .28s!important}
+html.stage-on body #root .app .engine-blueprint{display:none}
+html body #root .app .engine-blueprint{align-self:center;margin:auto;width:min(620px,92%);height:min(300px,40vh)}
+html body #root .app .engine-blueprint::before,html body #root .app .blueprint-scan{display:none}
+html body #root .app .loading-model svg{filter:none!important}html body #root .app .loading-model svg *{stroke:#fff!important}
+html body #root .app .loading-copy{align-items:flex-start;gap:5px;width:min(460px,100%)}
+html body #root .app .loading-eyebrow{display:none}
+html body #root .app .loading-copy strong{font-family:var(--nu-display)!important;font-stretch:106%;font-weight:740!important;font-size:clamp(20px,1.75vw,26px)!important;line-height:1.1;letter-spacing:-.014em;color:var(--sheet-ink)!important}
+html body #root .app .loading-copy>span:nth-of-type(2){font-size:16px!important;font-weight:500;color:var(--sheet-soft)!important}
+html body #root .app .loading-activity{--pct:calc(var(--load)*100);position:relative;width:calc(100% - 72px);height:12px;margin-top:12px;background:rgb(2 8 35/.42);border-radius:3px;box-shadow:inset 0 2px 4px rgb(2 8 35/.6),0 1px 0 rgb(255 255 255/.28);overflow:visible}
+html body #root .app .loading-activity::before{width:100%;height:100%;border-radius:3px;background:linear-gradient(180deg,#FFDB66,#FFC531 55%,#EDA90F);transform-origin:0 50%;transform:scaleX(var(--load));animation:none!important}
+html body #root .app .loading-activity::after{counter-reset:pct var(--pct);content:counter(pct) "%" / "";position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%);font:760 20px/1 var(--nu-display);font-stretch:96%;font-variant-numeric:tabular-nums;color:var(--sheet-ink)}
+html body #root .app .error{background:#fff!important;color:#0A0E1A!important;border-radius:10px;border-left:8px solid #F04E23!important}
+/* menus and dialogs are printed cards */
+html body #root .app :is(.resource-menu>div,.more-menu>div){border-radius:12px!important;border:0!important;background:var(--nu-surface)!important;box-shadow:0 24px 50px -18px rgb(2 8 35/.7)!important}
+html body #root .app .resource-menu>summary{min-height:46px;padding-inline:16px;font-size:15px}
+html body #root .app .resource-menu>summary svg{color:currentColor!important}
+/* exploring */
+html body #root .app.explorer{background-position:50% 50%!important}
+html body #root .app .engine-context{color:var(--sheet-ink)!important}
+html body #root .app .engine-context strong{font-family:var(--nu-display)!important;font-stretch:78%;font-weight:880;font-size:25px;line-height:1;text-transform:uppercase;letter-spacing:0;color:var(--sheet-ink)!important}
+html body #root .app .engine-context>span{font-size:15px;font-weight:560;color:var(--sheet-soft)!important}
+html body #root .app .engine-back{font-size:15px}
+html body #root .app .edge-rail{gap:10px!important;padding:4px 4px 10px!important}
+html body #root .app .edge-rail :is(.action-groups,.quick-actions){gap:10px}
+html body #root .app .rail-button{border-radius:10px!important;font-weight:700!important}
+html body #root .app .rail-button span{font-weight:700;letter-spacing:-.01em}
+html body #root .app .explorer-panel{border:0!important;border-radius:14px!important;background:var(--nu-surface)!important;color:var(--nu-ink)!important;box-shadow:0 30px 60px -22px rgb(2 8 35/.75),0 6px 0 -1px color-mix(in srgb,var(--nu-surface) 72%,#2b3e66)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body #root .app .explorer-panel-header{padding:12px 10px 12px 18px;border-bottom:0!important;background:linear-gradient(#FFC531 0 0) 18px 0/56px 6px no-repeat,var(--nu-surface)!important}
+html body #root .app .explorer-panel-header h2{font-family:var(--nu-display)!important;font-stretch:76%;font-weight:900!important;font-size:31px!important;line-height:.95!important;letter-spacing:-.006em!important;text-transform:uppercase;padding-top:6px}
+html body #root .app .explorer-panel *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media(min-width:761px){html body #root .app.explorer .canvas-host{-webkit-mask:linear-gradient(90deg,transparent,#000 48px calc(100% - 48px),transparent);mask:linear-gradient(90deg,transparent,#000 48px calc(100% - 48px),transparent)}html body #root .app.explorer .explorer-panel{height:auto!important;bottom:auto!important;max-height:calc(100dvh - 92px)!important}html body #root .app.explorer .explorer-panel-body{max-height:calc(100dvh - 92px - 70px)!important;overflow:auto}}
+html body #root .app .explorer-panel :is(h3,h4,.lesson-heading strong,.cycle-title strong){font-family:var(--nu-display)!important;font-stretch:106%;font-weight:730!important;letter-spacing:-.012em!important}
+html body #root .app .explorer-panel :not(svg,svg *,input[type=range]){font-family:var(--nu-text)!important}
+html body #root .app .explorer-panel :is(.search,select,.browse-tabs,.phase-control){border-radius:9px!important}
+html body #root .app :is(.part-row,.tool-content,.official-source-links a,.tool-disclosure>button,.lesson-list button,.source-link,.firing-disclosure,.firing-disclosure>.firing-toggle){border-radius:10px!important}
+html body #root .app .explorer-panel :is(button,select){box-shadow:var(--p-side,inset 0 0 0 1.5px #0A0E1A1F,0 3px 0 #AEBBC9)!important}
+html:is([data-gold-mode=dark],[data-suarez-theme=dark]) body #root .app .explorer-panel :is(button,select){--p-side:inset 0 0 0 1px #6E86C455,0 3px 0 #081029}
+html body #root .app .explorer-panel :is(button[aria-pressed=true],button[role=switch][aria-checked=true],button[aria-current=step],.part-row.active,.tool-disclosure>button[aria-expanded=true]){box-shadow:inset 0 1px 0 #FFF0BE,0 3px 0 #A87200!important}
+html body #root .app input[type=range]{accent-color:#FFC531}
+html body :is(.audit-dialog,.ignition-lab) :is(h2,h3){font-stretch:106%;font-weight:740!important;letter-spacing:-.014em!important}
+html body :is(.audit-dialog,.ignition-lab) h2{font-stretch:76%;font-weight:900!important;text-transform:uppercase;letter-spacing:-.006em!important;line-height:.95}
+html body :is(.audit-dialog,.ignition-lab) :is(button,select){border-radius:9px!important}
+html body #root .app .lycoming-guide :is(.lycoming-eyebrow,.lycoming-angle,.lycoming-facts b,.lycoming-cycle-readout,.lycoming-cylinder-row>span){font-family:var(--nu-text)!important;font-stretch:104%;letter-spacing:0!important;text-transform:none}
+html body #root .app .lycoming-guide .lycoming-facts b{font-family:var(--nu-display)!important;font-stretch:80%;font-weight:880;font-size:26px;line-height:1}
+html body #root .app .lycoming-guide .lycoming-facts span{font-size:13px}
+/* inside the site page the sheet is the page's own, so it runs on behind the dock */
+html[data-gold-mode][data-gold-mode].suarezcfi-embedded-engine,html[data-gold-mode][data-gold-mode].suarezcfi-embedded-engine body,html.suarezcfi-embedded-engine body #root,html.suarezcfi-embedded-engine body #root .app{background:none!important}
+/* wide: words on the left, the engine fills the rest of the sheet */
+@media(min-width:1000px){
+ html body #root .app.collection:not(.fi-app) .viewport{grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:auto auto auto 1fr;gap:26px clamp(12px,2vw,32px);height:100dvh;min-height:720px;padding:clamp(24px,5.4vh,60px) clamp(28px,4.4vw,72px) 120px;overflow:clip}
+ html body #root .app.collection:not(.fi-app) .collection-intro{z-index:7}
+ html body #root .app.collection:not(.fi-app) .collection-specs{grid-area:2 / 1}
+ html body #root .app.collection:not(.fi-app) .engine-choice{grid-area:3 / 1}
+ html body #root .app.collection:not(.fi-app) .engine-title{grid-area:1 / 2 / -1 / 3;justify-self:center;align-self:start;margin-top:clamp(52px,9dvh,84px)}
+ html body #root .app.collection:not(.fi-app) .viewport>:is(.canvas-host,.reference-stage),html body #root .app.collection:not(.fi-app) .engine-hit-area{grid-area:1 / 1 / -1 / 3;justify-self:end;align-self:center;width:calc(66% + 72px);height:calc(100% + 190px);min-height:0;margin:-56px calc(-1*clamp(28px,4.4vw,72px)) -120px 0}
+ html body #root .app.collection:not(.fi-app) .viewport>.canvas-host{-webkit-mask:linear-gradient(90deg,transparent,#000 110px);mask:linear-gradient(90deg,transparent,#000 110px)}
+ html body #root .app.collection:not(.fi-app) .viewport>.loading-model{grid-area:1 / 2 / -1 / 3;height:auto;min-height:0;align-self:end;justify-self:start;width:100%;padding-bottom:10px!important}
+}
+@media(max-width:999px){
+ html body #root .app{background-image:var(--sheet-tall)!important}
+ html body #root .app.collection:not(.fi-app) .viewport{--preview-height:clamp(340px,54dvh,560px);gap:20px;padding-bottom:120px;overflow:clip}
+ html body #root .app .collection-intro h2{font-size:clamp(2.9rem,15.4vw,8rem)!important}
+ html body #root .app.collection:not(.fi-app) .engine-title{grid-area:3 / 1;justify-self:center;align-self:start;font-size:min(29vw,13rem)!important}
+ html body #root .app.collection:not(.fi-app) .engine-title.lycoming-title{font-size:min(21vw,10rem)!important}
+ html body #root .app.collection.is-loading .engine-title span::after{font-size:min(29vw,13rem)}html body #root .app.collection.is-loading .engine-title.lycoming-title span::after{font-size:min(21vw,10rem)}
+ html body #root .app.collection:not(.fi-app) .viewport>.canvas-host{width:calc(100% + 2*clamp(16px,5vw,64px));margin-inline:calc(-1*clamp(16px,5vw,64px));height:112%;align-self:center}
+ html body #root .app.collection:not(.fi-app) .viewport>.loading-model{align-self:end;height:auto}
+}
+@media(max-width:560px){
+ html body #root .app.collection:not(.fi-app) .viewport{--preview-height:clamp(330px,46dvh,440px);gap:16px}
+ html body #root .app.collection:not(.fi-app) .collection-intro>p:not(.kicker){margin-top:12px;font-size:17px}
+ html body #root .app.collection:not(.fi-app) .engine-switcher{flex-wrap:nowrap;gap:10px;margin-top:18px}
+ html body #root .app.collection:not(.fi-app) .engine-switcher button{flex:1 1 0;min-height:78px;padding:10px 12px;justify-content:flex-start}
+ html body #root .app .engine-switcher strong{font-size:16px!important}
+}
+@media(forced-colors:active){html body #root .app :is(button,select,.explorer-panel){border:1px solid ButtonText!important}}
+}
+/* opened on its own, or when a model cannot be fetched: white line on the blue sheet */
+html body #root .app.collection:not(.is-loading) .engine-blueprint{filter:invert(1) brightness(2)!important;opacity:.5!important}
+html body #root .app.collection :is(.product-brand,.product-brand *:not(svg,svg *,img)){color:var(--sheet-ink)!important}

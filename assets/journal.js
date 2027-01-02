@@ -50,7 +50,7 @@
   function update() {
     pendingFrame = false;
     if (!article) return;
-    var rect = article.getBoundingClientRect();
+    var rect = article.parentElement.getBoundingClientRect(); // the article itself has no box of its own
     var viewport = window.innerHeight;
     var travel = rect.height - viewport;
     var progress = travel > 0 ? Math.max(0, Math.min(1, -rect.top / travel)) : (rect.top <= 0 ? 1 : 0);
@@ -141,6 +141,6 @@
   window.addEventListener('storage', function (event) { if (event.key === key) { read(); applyPreferences(); } });
   reduced.addEventListener('change', applyPreferences);
   wide.addEventListener('change', syncChapters);
-  if (article && 'ResizeObserver' in window) new ResizeObserver(schedule).observe(article);
+  if (article && 'ResizeObserver' in window) new ResizeObserver(schedule).observe(article.parentElement);
   setupMotion();
 }());

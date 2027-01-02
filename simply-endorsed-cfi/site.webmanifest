@@ -4,8 +4,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F4F1EA",
-  "theme_color": "#F4F1EA",
+  "background_color": "#EEF2F6",
+  "theme_color": "#EEF2F6",
   "shortcuts": [
     {
       "name": "Regulatory Definitions",

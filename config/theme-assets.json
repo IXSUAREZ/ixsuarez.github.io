@@ -39,7 +39,16 @@
     "pilotsolve/neumorphism.css",
     "engine-explorer/app/neumorphism.css",
     "assets/app-site-navigation.js",
-    "engine-explorer/rotax-component-studies.css"
+    "engine-explorer/rotax-component-studies.css",
+    "assets/chess-avionics.css",
+    "assets/flight-home.css",
+    "assets/journal.css",
+    "assets/journal.js",
+    "pilotsolve/panel.js",
+    "assets/scenes/flight.js",
+    "flight-risk-assessment/panel.css",
+    "flight-risk-assessment/panel.js",
+    "engine-explorer/app/assets/avionics-boundary.js"
   ],
   "retired": [
     "engine-explorer/app/assets/IgnitionLab-1GSDKlj9.js",

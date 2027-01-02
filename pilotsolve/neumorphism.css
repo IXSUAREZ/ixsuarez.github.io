@@ -183,3 +183,96 @@ html body #root .pilot-app .back-link {flex:none;min-height:44px;padding:0 16px 
 html body #root .pilot-app .number-field {align-items:center}
 html body #root .pilot-app.standalone {border:0!important}
 html body #root .pilot-app :is(.angle-adjustments,.angle-entry-row) button {border-radius:999px!important}
+
+/* ==== Style 2.2: a black instrument panel. Look only: layout, labels and math belong to the app. ====
+   Day shows figures as black-on-white counter windows, Night as lit figures on black glass. */
+@media screen{
+html body #root .pilot-app,html body #root .device-screen:has(.pilot-app) .bottom-sheet{
+  --g-ink:#FFFFFF;--g-muted:#C6D0E1;--g-line:#3B4456;--g-rule:#FFC531;--g-accent:#FFC531;--g-gold:#FFC531;--g-key-ink:#0A0E1A;--g-edge:#8F6200;--g-bg:#14171E;--g-surface:#232834;--g-raised:#2C3240;--g-control-line:#75829A;--g-mid:#FFC531;
+  --diagram-vector:#7CC0FF;
+  --p-screw:#D3DAE6 0 1.8px,#4B5467 2.2px 3.8px,transparent 4.4px;
+  --p-metal:linear-gradient(180deg,#3A4251 0,#272D39 46%,#1D212B 100%);
+  --p-key:linear-gradient(180deg,#48526A 0,#343C4C 55%,#2B3240 100%);
+  --p-key-shadow:inset 0 1px 0 rgb(255 255 255/.24),0 4px 0 #090B10,0 10px 14px -6px rgb(0 0 0/.8);
+  --p-sun:linear-gradient(180deg,#FFD752,#FFC531 62%,#F6B41A);--p-sun-shadow:inset 0 1px 0 #FFF0BE,0 4px 0 #A87200,0 10px 14px -6px rgb(0 0 0/.8);
+  --p-well:#05070B;--p-well-shadow:inset 0 3px 7px #000,0 1px 0 rgb(255 255 255/.16);
+  --p-window:linear-gradient(180deg,#D9E0E8 0,#FBFCFD 16%,#FFFFFF 70%,#DCE3EA 100%);--p-figure:#0A0E1A;--p-unit:#33405A;
+  --g-clear:var(--p-key);--g-clear-shadow:var(--p-key-shadow);--g-field:var(--p-well);--g-field-shadow:var(--p-well-shadow);--g-spring:cubic-bezier(.3,1.35,.5,1);
+  --av-neu-canvas:#14171E;--av-neu-surface:#2C3240;--av-neu-well:#05070B;--av-neu-dark:#000;--av-neu-light:rgb(255 255 255/.2);--av-neu-shadow:0 18px 30px -18px #000;--av-neu-shadow-sm:var(--p-key-shadow);--av-neu-inset:var(--p-well-shadow);--av-neu-gold-shadow:var(--p-sun-shadow);
+  --nu-canvas:#14171E;--nu-surface:#272D39;--nu-well:#05070B;--nu-ink:#FFFFFF;--nu-muted:#C6D0E1;--nu-line:#3B4456;--nu-accent:#FFC531;--nu-gold:#FFC531;--nu-key-ink:#0A0E1A;--nu-shadow:var(--av-neu-shadow);--nu-shadow-sm:var(--p-key-shadow);--nu-inset:var(--p-well-shadow);--nu-gold-shadow:var(--p-sun-shadow);
+  --nu-clear:var(--p-key);--nu-clear-shadow:var(--p-key-shadow);--nu-field:var(--p-well);--nu-field-shadow:var(--p-well-shadow);--nu-spring:var(--g-spring);
+  --bg:#14171E;--surface:#272D39;--raised:#2C3240;--text:#fff;--muted:#C6D0E1;--line:#3B4456;--blue:#FFC531;--cyan:#FFC531;--soft:#05070B;
+  color-scheme:dark;font-family:var(--font-ui,"Archivo",system-ui,sans-serif);
+}
+html:is([data-gold-mode=dark],[data-suarez-theme=dark]) body #root .pilot-app{--p-window:linear-gradient(180deg,#000 0,#0B0F18 60%,#131926 100%);--p-figure:#FFD257;--p-unit:#C6D0E1}
+html body #root .pilot-app{background:#14171E url("/assets/scenes/panel-tall.webp") 50% 0/cover no-repeat!important}
+html:is([data-gold-mode=dark],[data-suarez-theme=dark]) body #root .pilot-app{background-image:url("/assets/scenes/panel-night-tall.webp")!important}
+html body #root .pilot-app :is(.pilot-content,.pilot-mobile-scroll,.pilot-scroll,.scroll-slot){background:none!important}
+html:has(body>#root .pilot-app),html[data-gold-mode][data-gold-mode] body:has(>#root .pilot-app){background:#0A0C12!important}
+html[data-gold-mode][data-gold-mode] body>#root:has(.pilot-app){background:linear-gradient(90deg,#07090E,#12161F 50%,#07090E)!important}
+/* type: capitals act, sentence case explains */
+html body #root .pilot-app .wordmark{font-family:var(--font-display)!important;font-stretch:76%;font-weight:900;font-size:31px;line-height:.9;letter-spacing:-.005em;text-transform:uppercase}
+html body #root .pilot-app h1{font-family:var(--font-display)!important;font-stretch:75%;font-weight:900;font-size:clamp(46px,14.4vw,84px);line-height:.86;letter-spacing:-.008em;text-transform:uppercase;margin:12px 0 12px}
+html body #root .pilot-app .section-heading h1{font-size:clamp(38px,11vw,62px)}
+html body #root .pilot-app h2{font-family:var(--font-display)!important;font-stretch:77%;font-weight:900;font-size:32px;line-height:.92;letter-spacing:-.006em;text-transform:uppercase;border-top:0;margin-top:34px;padding-top:18px;background:linear-gradient(#FFC531 0 0) 0 0/56px 6px no-repeat}
+html body #root .pilot-app :is(.sheet-heading,.panel,.totals,.reuse-panel,.helper-picker,.appearance-panel) h2{font-size:25px;background:none;padding-top:0;margin-top:0}
+html body #root .pilot-app .pilot-header{background:linear-gradient(180deg,#14171E 62%,transparent)!important}
+html body #root .pilot-app .pilot-header .header-title{font-family:var(--font-display)!important;font-stretch:77%;font-weight:900;font-size:clamp(17px,4.9vw,32px);line-height:1;letter-spacing:0;text-transform:uppercase}
+html body #root .pilot-app :is(.section-kicker,.eyebrow,.page-intro .eyebrow){font-family:var(--font-ui);font-stretch:108%;font-size:15px;font-weight:720;color:#FFC531}
+html body #root .pilot-app :is(.field-label,.result-label,.card-title){font-family:var(--font-ui);font-stretch:104%;font-weight:680;color:#fff!important}
+/* keys and switches */
+html body #root .pilot-app .icon-button{border-radius:11px!important;background:var(--p-key)!important;box-shadow:var(--p-key-shadow)!important;color:#fff!important}
+html body #root .pilot-app :is(.secondary,.choice-trigger,.calculate-input,.back-link,.primary,.key-done,.keypad-done,.angle-adjustments button,.angle-entry-row button){border-radius:10px!important;border:0!important}
+html body #root .pilot-app :is(.key-grid,.calculator-grid) button{border:0!important;border-radius:10px!important;font-family:var(--font-display)!important;font-stretch:84%;font-weight:800}
+html body #root .pilot-app :is(.key-grid,.calculator-grid) button:not(.equals,.key-done,.keypad-done){background:var(--p-key)!important;box-shadow:var(--p-key-shadow)!important;color:#fff!important}
+html body #root .pilot-app :is(.primary,.key-done,.keypad-done,.equals),html body #root .pilot-app .choice-option[aria-pressed=true],html body #root .device-screen:has(.pilot-app) .bottom-sheet .choice-option[aria-pressed=true]{border:0!important;background:var(--p-sun)!important;box-shadow:var(--p-sun-shadow)!important;color:#0A0E1A!important;font-weight:760}
+html body #root .pilot-app :is(button,.icon-button):not(.favorite-tile,.tool-row):not(:disabled):active{transform:translateY(3px)}
+html body #root .pilot-app .segmented{padding:5px;border:0!important;border-radius:12px!important;background:var(--p-well)!important;box-shadow:var(--p-well-shadow)!important}
+html body #root .pilot-app .segmented>button{border:0!important;border-radius:8px!important;font-weight:700;color:#fff!important}
+html body #root .pilot-app .segmented>button:is([aria-pressed=true],.active){background:var(--p-sun)!important;color:#0A0E1A!important;box-shadow:inset 0 1px 0 #FFF0BE,inset 0 -3px 0 #C98A00!important}
+html body #root .pilot-app .numeric-keypad{background:linear-gradient(180deg,#2C3240,#171B23)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.2),0 -18px 30px -14px #000!important}
+/* plates */
+html body #root .pilot-app :is(.panel,.reuse-panel,.appearance-panel){border:0!important;border-radius:16px!important;background:var(--p-metal)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 0 0 1px #05070B,0 20px 30px -18px #000!important}
+html body #root .pilot-app .favorite-tile{border:0!important;border-radius:16px!important;padding:18px 16px 20px;background:radial-gradient(circle at 12px 12px,var(--p-screw)),radial-gradient(circle at calc(100% - 12px) 12px,var(--p-screw)),radial-gradient(circle at 12px calc(100% - 12px),var(--p-screw)),radial-gradient(circle at calc(100% - 12px) calc(100% - 12px),var(--p-screw)),var(--p-metal)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.2),inset 0 -3px 0 rgb(0 0 0/.45),0 0 0 1px #05070B,0 18px 26px -16px #000!important}
+html body #root .pilot-app .favorite-tile>svg:first-child{flex:none;box-sizing:border-box;width:60px;height:60px;padding:15px;margin-bottom:10px;border-radius:50%;color:#fff!important;background:radial-gradient(circle at 50% 42%,#0D1017 0 60%,#05070B 64%,#3C4454 66% 69%,#8F9AAF 73%,#2A303D 79%,#11141B 88%)}
+html body #root .pilot-app .favorite-chevron{color:#FFC531!important}
+html body #root .pilot-app .favorite-copy strong{font-family:var(--font-display)!important;font-stretch:78%;font-weight:880;font-size:clamp(18px,5.3vw,24px);line-height:.96;letter-spacing:-.004em;text-transform:uppercase}
+html body #root .pilot-app .favorite-copy small{font-size:14px;line-height:1.35;color:var(--nu-muted)!important}
+html body #root .pilot-app .tool-list .tool-row{min-height:76px;border-bottom:1px solid #05070B!important;box-shadow:0 1px 0 rgb(255 255 255/.11)!important}
+html body #root .pilot-app .tool-list .tool-row strong{font-family:var(--font-display)!important;font-stretch:106%;font-size:18px;font-weight:720;letter-spacing:-.012em}
+html body #root .pilot-app .tool-list .tool-row small{font-size:15px;color:var(--nu-muted)!important}
+html body #root .pilot-app .tool-row>svg:first-child{color:#FFC531!important}
+/* windows: where figures go in and come out */
+html body #root .pilot-app .search-field{min-height:58px;border:0!important;border-radius:12px!important;background:var(--p-well)!important;box-shadow:var(--p-well-shadow)!important}
+html body #root .pilot-app .search-field input{font-size:17px;color:#fff!important}
+html body #root .pilot-app :is(.number-field,.text-field input,.expression input,select){border:0!important;border-radius:9px!important;background:var(--p-window)!important;color:var(--p-figure)!important;box-shadow:inset 0 2px 5px rgb(0 0 0/.5),0 0 0 2px #05070B,0 1px 0 3px rgb(255 255 255/.12)!important}
+html body #root .pilot-app .number-field :is(strong,input,span,small){color:var(--p-figure)!important}
+html body #root .pilot-app .number-field strong{font-family:var(--font-display)!important;font-stretch:84%;font-weight:850;font-size:clamp(25px,7vw,31px);letter-spacing:0;font-variant-numeric:tabular-nums}
+html body #root .pilot-app .number-field :is(small,.unit){color:var(--p-unit)!important}
+html body #root .pilot-app .field-value>.number-field{min-width:86px;justify-content:center}
+html body #root .pilot-app .number-field[data-empty=true] strong{font-family:var(--font-ui)!important;font-stretch:100%;font-size:17px;font-weight:620;color:var(--p-unit)!important}
+html body #root .pilot-app .field-row.active .number-field{outline:4px solid #FFC531;outline-offset:2px}
+html body #root .pilot-app .unit-split{border:0!important;border-radius:9px!important;background:var(--p-key)!important;box-shadow:var(--p-key-shadow)!important;color:#fff!important}
+html body #root .pilot-app :is(.result-panel,.totals,.trip-totals,.loading-totals){border:0!important;border-radius:14px!important;background:linear-gradient(180deg,#000,#0A0E17)!important;box-shadow:inset 0 4px 14px #000,0 0 0 2px #3C4454,0 0 0 5px #11141B,0 1px 0 6px rgb(255 255 255/.14)!important}
+html body #root .pilot-app :is(.result-value,.result-number,.calc-answer){font-family:var(--font-display)!important;font-stretch:80%;font-weight:880;letter-spacing:0;font-variant-numeric:tabular-nums;color:#FFC531!important}
+/* three-position switch panel */
+html body #root .pilot-app .bottom-nav{height:74px;min-height:74px;border-radius:16px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:radial-gradient(circle at 9px 9px,var(--p-screw)),radial-gradient(circle at calc(100% - 9px) 9px,var(--p-screw)),radial-gradient(circle at 9px calc(100% - 9px),var(--p-screw)),radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),var(--p-screw)),linear-gradient(180deg,#353C4B 0,#222835 44%,#171B24 100%)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.24),inset 0 -3px 0 rgb(0 0 0/.5),0 0 0 1px #05070B,0 20px 36px -12px #000!important}
+html body #root .pilot-app .bottom-nav::before{border-radius:9px;background:var(--p-sun);box-shadow:inset 0 1px 0 #FFF0BE,inset 0 -4px 0 #C98A00,0 2px 5px rgb(0 0 0/.6),0 0 20px rgb(255 197 49/.28)}
+html body #root .pilot-app .bottom-nav button{color:#fff!important;border-radius:9px!important}
+html body #root .pilot-app .bottom-nav button[aria-current=page],html body #root .pilot-app .bottom-nav button[aria-current=page] :is(svg,span){color:#0A0E1A!important}
+html body #root .pilot-app .bottom-nav button span{font-size:13px;font-weight:720}
+html body #root .pilot-app .calculation-sheet,html body #root .device-screen:has(.pilot-app) .bottom-sheet{background:linear-gradient(180deg,#2B3140,#191D27)!important;border-radius:20px 20px 0 0!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 -24px 44px -14px #000!important}
+@media(prefers-reduced-motion:no-preference){html body #root .pilot-app .favorite-tile>svg:first-child{transition:transform .6s var(--g-spring)}html body #root .pilot-app .favorite-tile:active>svg:first-child{transform:rotate(-14deg)}}
+}
+/* the flight computer opening */
+@property --ps-v{syntax:"<number>";inherits:true;initial-value:1}
+@media screen{
+.ps-open{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:#0C0E14}
+.ps-open:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,rgb(70 82 108/.75),transparent 62%);opacity:var(--ps-v)}
+.ps-wheel{position:relative;width:min(104vw,86vh,820px);aspect-ratio:1;will-change:transform}
+.ps-wheel:before{content:"";position:absolute;inset:1%;border-radius:50%;box-shadow:0 40px 60px rgb(0 0 0/.75)}
+.ps-disc{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;will-change:rotate}
+.ps-hair{position:absolute;left:50%;bottom:50%;width:4px;height:51%;margin-left:-2px;border-radius:2px;background:linear-gradient(#F04E23 62%,transparent 62%);transform-origin:50% 100%;box-shadow:0 0 0 0 transparent}
+.ps-hair:before{content:"";position:absolute;inset:0 -17px 38%;border-radius:7px;background:linear-gradient(90deg,rgb(255 255 255/.26),rgb(255 255 255/.06) 40%,rgb(255 255 255/.16));box-shadow:0 0 0 1.5px rgb(255 255 255/.4),0 6px 10px rgb(0 0 0/.35)}
+}
+@media (prefers-reduced-motion:reduce),print,(forced-colors:active){.ps-open{display:none}}

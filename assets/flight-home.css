@@ -1,0 +1,207 @@
+@font-face{font-family:B612;font-style:normal;font-weight:700;font-display:swap;src:url("/assets/fonts/b612-latin-700.woff2") format("woff2")}
+/* Home: one continuous flight. The scene is fixed behind ordinary sections that scroll normally.
+   Each section is a leg of the flight; `data-ink` says which text color reads on its scene. */
+.flight{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-1;overflow:hidden;background:#6DB2F7 center/cover no-repeat;pointer-events:none}
+.flight canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0}
+.flight .flight-scene{transition:opacity .35s}
+.flight-on .flight .flight-scene,.flight-on .flight .flight-craft{opacity:1}
+.flight{background-image:url("/assets/scenes/home-day.webp")}
+[data-sky=morning] .flight{background-image:url("/assets/scenes/home-morning.webp")}
+[data-sky=dusk] .flight{background-image:url("/assets/scenes/home-dusk.webp")}
+[data-sky=night] .flight{background-image:url("/assets/scenes/home-night.webp")}
+@media(orientation:portrait){
+ .flight{background-image:url("/assets/scenes/home-day-tall.webp")}
+ [data-sky=morning] .flight{background-image:url("/assets/scenes/home-morning-tall.webp")}
+ [data-sky=dusk] .flight{background-image:url("/assets/scenes/home-dusk-tall.webp")}
+ [data-sky=night] .flight{background-image:url("/assets/scenes/home-night-tall.webp")}
+}
+@media screen{
+html[data-gold-mode]:has(body.home-page){background:#0A1228!important}
+html[data-gold-mode][data-gold-mode] body.home-page{background:transparent!important;overflow-x:clip}
+html[data-gold-mode][data-gold-mode] body.home-page main{display:block;overflow:clip}
+html[data-gold-mode][data-gold-mode] body.home-page main>section{position:relative;margin:0;padding:0;border:0;background:none!important;color:var(--on)}
+html[data-gold-mode][data-gold-mode] body.home-page main>section>.container{width:auto;max-width:1560px;margin:0 auto;padding:0 clamp(20px,5vw,84px);box-sizing:border-box;position:relative}
+/* quiet the scene behind words, as the films do */
+html[data-gold-mode][data-gold-mode] body.home-page .section-header,html[data-gold-mode][data-gold-mode] body.home-page .horizon-copy{position:relative;isolation:isolate;max-width:none;margin:0;text-align:left}
+html[data-gold-mode][data-gold-mode] body.home-page :is(.section-header,.horizon-copy)::before{content:"";position:absolute;z-index:-1;inset:-26% auto -22% -12%;width:min(118%,1000px);background:radial-gradient(closest-side,var(--hush,transparent) 0 42%,transparent);pointer-events:none}
+html[data-gold-mode][data-gold-mode] body.home-page .section-header .eyebrow{display:block;margin:0 0 14px}
+html[data-gold-mode][data-gold-mode] body.home-page .section-header h2{color:var(--on)!important}
+html[data-gold-mode][data-gold-mode] body.home-page .section-header p{max-width:44ch;margin:20px 0 0;font-size:clamp(17px,1.4vw,21px);line-height:1.5;font-weight:540;color:var(--on-soft)}
+html[data-gold-mode][data-gold-mode] body.home-page [data-ink=light] :is(h1,h2){text-shadow:0 .05em .16em rgb(2 8 35 / .34)}
+html[data-sky=day] [data-leg]{--hush:transparent}html[data-sky=morning] [data-leg]{--hush:rgb(255 236 206 / .6)}html[data-sky=dusk] [data-leg]{--hush:rgb(42 28 68 / .62)}html[data-sky=night] [data-leg]{--hush:rgb(6 13 38 / .6)}
+html[data-sky=day] [data-leg=fields]{--hush:rgb(20 56 32 / .86)}html[data-sky=morning] [data-leg=fields]{--hush:rgb(255 244 214 / .8)}html[data-sky=dusk] [data-leg=fields]{--hush:rgb(20 32 60 / .7)}
+html [data-leg]:is([data-leg=panel],[data-leg=check]){--hush:transparent!important}
+
+/* 1 runway */
+html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero{height:100vh;height:100svh;min-height:600px;max-height:none;overflow:visible;display:block}
+html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero>.container{height:100%;max-width:none;display:block;padding-top:clamp(40px,8.2vh,104px)}
+html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero .horizon-kicker{margin:0 0 clamp(10px,1.6vh,18px)}
+html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero h1{max-width:none;margin:0;color:var(--on)!important;font-size:min(11.1vw,21.5vh)!important;line-height:.84!important}
+html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero h1 span{display:block;width:max-content;max-width:100%;color:inherit;font-stretch:72%;animation:land .9s var(--s-heavy) both}
+html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero h1 span+span{animation-delay:.1s}
+@keyframes land{from{font-weight:420;transform:translateY(.16em)}to{font-weight:900;transform:none}}
+html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero .horizon-lede{max-width:40ch;margin:clamp(16px,2.6vh,28px) 0 0;font-size:clamp(17px,1.45vw,22px);line-height:1.45;font-weight:600;color:var(--on-soft)!important}
+html[data-gold-mode][data-gold-mode] body.home-page .horizon-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-start;margin:clamp(20px,3.4vh,34px) 0 0}
+html[data-gold-mode][data-gold-mode] body.home-page .horizon-actions a{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:auto;min-height:60px;padding:0 26px;border-radius:10px!important;font-size:17px;font-weight:740;text-decoration:none}
+html[data-gold-mode][data-gold-mode] body.home-page .horizon-actions .horizon-tools{background:linear-gradient(180deg,#fff,#E9EFF5)!important;color:#0A0E1A!important;border:0!important;box-shadow:inset 0 1px 0 #fff,0 4px 0 #8F9DB0,0 12px 18px -8px rgb(2 8 35 / .5)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-gold-mode][data-gold-mode] body.home-page .horizon-actions .button-icon{width:26px;height:26px;flex:none}
+html[data-gold-mode][data-gold-mode] body.home-page .horizon-bottom{position:absolute;left:clamp(20px,5vw,84px);right:auto;bottom:calc(var(--dock-clearance,100px) + 2px);margin:0;padding:0;background:none}
+html[data-gold-mode][data-gold-mode] body.home-page .horizon-signature{margin:0;padding:8px 14px;border-radius:8px;background:rgb(10 14 26 / .78);color:#fff!important;font-family:var(--font-ui)!important;font-stretch:104%;font-weight:620;font-size:15px;letter-spacing:0;text-transform:none}
+
+/* 2 climb: three next steps */
+html[data-gold-mode][data-gold-mode] body.home-page .next-steps{padding:clamp(120px,26vh,260px) 0 clamp(90px,20vh,200px)}
+html[data-gold-mode][data-gold-mode] body.home-page .next-steps .section-header h2{max-width:10ch}
+html[data-gold-mode][data-gold-mode] body.home-page .next-step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,26px);margin:clamp(40px,9vh,96px) 0 0;border:0}
+html[data-gold-mode][data-gold-mode] body.home-page .next-step-card.next-step-card{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(22px,2vw,34px);border:0;border-radius:16px;background:var(--g-surface);color:var(--g-ink);text-decoration:none;box-shadow:inset 0 -6px 0 var(--g-line),0 34px 60px -28px rgb(2 8 35 / .6);transition:transform .45s var(--s-heavy),box-shadow .2s}
+html[data-gold-mode][data-gold-mode] body.home-page .next-step-number{display:block;font-family:var(--font-ui);font-stretch:108%;font-weight:720;font-size:15px;line-height:1.3;color:var(--g-accent)}
+html[data-gold-mode][data-gold-mode] body.home-page .next-step-card.next-step-card h3{margin:clamp(26px,5vh,54px) 0 14px;font-stretch:74%;font-weight:900!important;font-size:clamp(2.1rem,3.3vw,3.5rem)!important;line-height:.88!important;letter-spacing:-.01em!important;text-transform:uppercase;color:var(--g-ink)}
+html[data-gold-mode][data-gold-mode] body.home-page .next-step-card.next-step-card p{margin:0;font-size:17px;line-height:1.5;color:var(--g-ink)}
+html[data-gold-mode][data-gold-mode] body.home-page .next-step-card.next-step-card .next-step-link{margin-top:auto;padding-top:24px;font-family:var(--font-ui);font-stretch:104%;font-weight:740;font-size:17px;color:var(--g-ink);text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--s-sun);text-underline-offset:6px}
+@media(hover:hover){html[data-gold-mode][data-gold-mode] body.home-page .next-step-card.next-step-card:hover{transform:translateY(-8px);box-shadow:inset 0 -6px 0 var(--s-sun),0 44px 70px -28px rgb(2 8 35 / .66)}}
+
+/* 3 farmland: four lessons along the ground track */
+html[data-gold-mode][data-gold-mode] body.home-page .flight-plan{padding:clamp(120px,30vh,300px) 0 clamp(120px,26vh,260px)}
+html[data-gold-mode][data-gold-mode] body.home-page .flight-track{position:absolute;inset:0 0 auto;width:100%;pointer-events:none;overflow:visible}
+.flight-track path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.flight-track .tr-case{stroke:rgb(8 24 20 / .36);stroke-width:13}.flight-track .tr-plan{stroke:#fff;stroke-opacity:.75;stroke-width:3;stroke-dasharray:2 14}.flight-track .tr-flown{stroke:#FFC531;stroke-width:8}
+.flight-track line{stroke:#fff;stroke-width:3}.flight-track circle{fill:#0A0E1A;stroke:#fff;stroke-width:4}
+html[data-gold-mode][data-gold-mode] body.home-page .flight-plan .section-header{margin-left:41%}
+html[data-gold-mode][data-gold-mode] body.home-page .flight-plan .section-header h2{font-size:clamp(2.2rem,4.2vw,4.4rem)!important;max-width:16ch}
+html[data-gold-mode][data-gold-mode] body.home-page .plan-rows{display:flex;flex-direction:column;gap:clamp(70px,17vh,170px);margin:clamp(80px,18vh,180px) 0 0 41%;padding:0;border:0;background:none;box-shadow:none;border-radius:0;overflow:visible}
+html[data-gold-mode][data-gold-mode] body.home-page .plan-row{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(16px,2vw,32px);min-height:0;padding:clamp(20px,2.1vw,34px) clamp(20px,2.3vw,38px);border:0;border-radius:16px;background:var(--g-surface);color:var(--g-ink);text-decoration:none;box-shadow:inset 7px 0 0 var(--g-line),0 30px 50px -22px rgb(2 14 8 / .62);transition:transform .45s var(--s-heavy),box-shadow .35s}
+html[data-gold-mode][data-gold-mode] body.home-page .plan-row[data-passed]{box-shadow:inset 7px 0 0 var(--s-sun),0 30px 50px -22px rgb(2 14 8 / .62)}
+html[data-gold-mode][data-gold-mode] body.home-page .plan-row .plan-row-num{width:auto;min-width:0;font-family:var(--font-display)!important;font-stretch:70%;font-weight:900!important;font-size:clamp(3rem,5vw,5.4rem);line-height:.8;letter-spacing:-.02em;color:var(--g-ink)}
+html[data-gold-mode][data-gold-mode] body.home-page .plan-row .plan-row-text{display:block;min-width:0}
+html[data-gold-mode][data-gold-mode] body.home-page .plan-row-name{display:block;font-family:var(--font-display)!important;font-stretch:76%;font-weight:900;font-size:clamp(1.7rem,2.8vw,3rem);line-height:.9;letter-spacing:-.008em;text-transform:uppercase;color:var(--g-ink)}
+html[data-gold-mode][data-gold-mode] body.home-page .plan-row-desc{display:block;margin:10px 0 0;padding:0;font-size:clamp(16px,1.2vw,18px);line-height:1.45;color:var(--g-ink)}
+html[data-gold-mode][data-gold-mode] body.home-page .plan-row .plan-pill{display:inline-flex;align-items:center;gap:8px;width:auto;min-height:52px;padding:0 22px;font-size:17px;white-space:nowrap}
+html[data-gold-mode][data-gold-mode] body.home-page .plan-row svg{flex:none;width:24px;height:24px;color:var(--g-ink)}html[data-gold-mode][data-gold-mode] body.home-page .plan-row .plan-pill svg{width:17px;height:17px;color:#0A0E1A}
+@media(hover:hover){html[data-gold-mode][data-gold-mode] body.home-page .plan-row:hover{transform:translateX(-8px)}}
+
+/* 4 above the clouds: Diego */
+html[data-gold-mode][data-gold-mode] body.home-page #about{padding:clamp(300px,62vh,620px) 0 clamp(300px,76vh,800px)}
+html[data-gold-mode][data-gold-mode] body.home-page .about-panel{margin:0;padding:clamp(18px,1.8vw,28px);border:0;border-radius:20px;background:var(--g-surface);color:var(--g-ink);box-shadow:0 44px 80px -34px rgb(2 8 35 / .7)}
+html[data-gold-mode][data-gold-mode] body.home-page .about-main{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:clamp(24px,4vw,68px);align-items:center;text-align:left}
+html[data-gold-mode][data-gold-mode] body.home-page .about-photo{width:100%;height:auto;max-width:none;aspect-ratio:1;object-fit:cover;border:0;border-radius:12px;box-shadow:none;margin:0}
+html[data-gold-mode][data-gold-mode] body.home-page .about-copy{max-width:none;padding:8px clamp(0px,1.6vw,28px) 8px 0}
+html[data-gold-mode][data-gold-mode] body.home-page .about-copy .eyebrow{color:var(--g-accent)!important}
+html[data-gold-mode][data-gold-mode] body.home-page .about-copy h2{margin:12px 0 22px;color:var(--g-ink)!important;font-size:clamp(2.9rem,5.6vw,5.8rem)!important;text-shadow:none!important}
+html[data-gold-mode][data-gold-mode] body.home-page .about-copy .about-text{max-width:56ch;margin:0 0 16px;font-size:clamp(17px,1.25vw,19px);line-height:1.58;color:var(--g-ink)}
+html[data-gold-mode][data-gold-mode] body.home-page .about-credential-summary{margin:0 0 16px;padding:0;font-family:var(--font-ui)!important;font-stretch:106%;font-weight:720;font-size:16px;line-height:1.4;letter-spacing:0;text-transform:none;color:var(--g-ink)}
+html[data-gold-mode][data-gold-mode] body.home-page .about-signature{font-family:var(--font-display)!important;font-style:normal;font-stretch:108%;font-weight:680;font-size:1.15rem;line-height:1.35;letter-spacing:-.01em;color:var(--g-ink);border-left:6px solid var(--s-sun);padding-left:18px;margin:20px 0}
+html[data-gold-mode][data-gold-mode] body.home-page :is(.about-more,.credentials-more,.email-draft)>summary{min-height:48px;display:flex;align-items:center;gap:12px;padding:0;font-family:var(--font-ui);font-stretch:104%;font-weight:720;font-size:17px;color:var(--g-ink);cursor:pointer;list-style:none}
+html[data-gold-mode][data-gold-mode] body.home-page :is(.about-more,.credentials-more,.email-draft)>summary::-webkit-details-marker{display:none}
+html[data-gold-mode][data-gold-mode] body.home-page :is(.about-more,.credentials-more,.email-draft)>summary::before{content:"";flex:none;width:14px;height:14px;margin:0 2px;background:conic-gradient(from 90deg at 5px 5px,transparent 90deg,var(--g-ink) 0) 0 0/0 0,linear-gradient(var(--g-ink) 0 0) center/100% 3.5px no-repeat,linear-gradient(var(--g-ink) 0 0) center/3.5px 100% no-repeat;transform:none}
+html[data-gold-mode][data-gold-mode] body.home-page :is(.about-more,.credentials-more,.email-draft)[open]>summary::before{background:linear-gradient(var(--g-ink) 0 0) center/100% 3.5px no-repeat}
+html[data-gold-mode][data-gold-mode] body.home-page :is(.about-more,.credentials-more,.email-draft)>summary::after{content:none}
+html[data-gold-mode][data-gold-mode] body.home-page .profile-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin:20px 0 0}
+html[data-gold-mode][data-gold-mode] body.home-page .profile-avail{display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none;box-shadow:none;font-family:var(--font-ui);font-weight:680;font-size:16px;color:var(--g-ink)}
+html[data-gold-mode][data-gold-mode] body.home-page .profile-avail .dot{width:12px;height:12px;border-radius:50%;background:#18B45B;box-shadow:none;animation:none}
+html[data-gold-mode][data-gold-mode] body.home-page .credentials-more{margin:clamp(18px,2vw,28px) 0 0;padding:10px 0 0;border:0;border-top:1px solid var(--g-line);border-radius:0;background:none;box-shadow:none}
+html[data-gold-mode][data-gold-mode] body.home-page .credential-ledger{margin:10px 0 0;padding:0;border:0;background:none;box-shadow:none;border-radius:0}
+html[data-gold-mode][data-gold-mode] body.home-page .ledger-authority{display:block;padding:0 0 12px;background:none;border:0;font-family:var(--font-ui)!important;font-weight:650;font-size:15px;letter-spacing:0;text-transform:none;color:var(--g-muted)!important}
+html[data-gold-mode][data-gold-mode] body.home-page .ledger-body{padding:0;background:none}html[data-gold-mode][data-gold-mode] body.home-page .ledger-rows{margin:0;display:block;border:0}
+html[data-gold-mode][data-gold-mode] body.home-page .ledger-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 24px;margin:0;padding:14px 0;border:0;border-top:1px solid var(--g-line);background:none}
+html[data-gold-mode][data-gold-mode] body.home-page .ledger-row dt{margin:0;font-family:var(--font-ui)!important;font-stretch:106%;font-weight:720;font-size:17px;letter-spacing:0;text-transform:none;color:var(--g-ink)}
+html[data-gold-mode][data-gold-mode] body.home-page .ledger-row dd{margin:0;font-family:var(--font-ui)!important;font-size:16px;letter-spacing:0;color:var(--g-ink);font-variant-numeric:tabular-nums}
+
+/* 5 cockpit: tools on the panel */
+html[data-gold-mode][data-gold-mode] body.home-page .tools-dock{padding:clamp(80px,16vh,170px) 0 clamp(50px,8vh,90px);border:0;box-shadow:none;border-radius:0}
+html[data-gold-mode][data-gold-mode] body.home-page .tools-dock .section-header h2{max-width:11ch}
+html[data-gold-mode][data-gold-mode] body.home-page .panel-dials{position:absolute;right:clamp(20px,5vw,84px);top:0;display:flex;gap:clamp(8px,1vw,18px);width:min(50%,760px)}
+html[data-gold-mode][data-gold-mode] body.home-page .panel-dials canvas{display:block;flex:1 1 0;min-width:0;width:33%;aspect-ratio:1;height:auto}
+html[data-gold-mode][data-gold-mode] body.home-page .tools-dock-row{margin:clamp(44px,8vh,88px) 0 0;padding:0;border:0;background:none;box-shadow:none}
+html[data-gold-mode][data-gold-mode] body.home-page .tools-directory-link{margin:28px 0 0;text-align:left}
+html[data-gold-mode][data-gold-mode] body.home-page .tools-directory-link a{display:inline-flex;align-items:center;min-height:48px;font-family:var(--font-ui);font-stretch:104%;font-weight:740;font-size:18px;color:#fff!important;text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--s-sun);text-underline-offset:7px}
+
+/* 6 checklist */
+html[data-gold-mode][data-gold-mode] body.home-page #faq{padding:clamp(60px,10vh,110px) 0 clamp(110px,26vh,270px)}
+html[data-gold-mode][data-gold-mode] body.home-page #faq>.container{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1fr);gap:clamp(28px,5vw,84px);align-items:start}
+html[data-gold-mode][data-gold-mode] body.home-page #faq .section-header{position:sticky;top:clamp(40px,10vh,110px)}
+html[data-gold-mode][data-gold-mode] body.home-page .faq-wrap{max-width:none;margin:0}
+html[data-gold-mode][data-gold-mode] body.home-page .faq-sheet{position:relative;padding:clamp(52px,4.4vw,70px) clamp(20px,3vw,48px) clamp(16px,1.6vw,26px);border:0;border-radius:14px;color:var(--g-ink);background:linear-gradient(90deg,transparent calc(100% - 1px),#3E7CC822 0) 0 0/36px 36px,linear-gradient(transparent calc(100% - 1px),#3E7CC822 0) 0 0/36px 36px,var(--g-surface);box-shadow:0 44px 70px -30px rgb(0 0 0 / .9)}
+html[data-gold-mode][data-gold-mode] body.home-page .faq-sheet::before{content:"";position:absolute;left:50%;top:-16px;width:clamp(130px,30%,210px);height:44px;transform:translateX(-50%);border-radius:10px 10px 5px 5px;background:radial-gradient(circle at 50% 46%,#171B24 0 6px,transparent 7px),linear-gradient(180deg,#F5F8FC,#AEB9C9 45%,#66728A);box-shadow:inset 0 1px 0 #fff,0 10px 16px -6px rgb(0 0 0 / .6)}
+
+/* 7 final approach: contact */
+html[data-gold-mode][data-gold-mode] body.home-page #contact{padding:clamp(120px,24vh,240px) 0 clamp(200px,48vh,480px)}
+html[data-gold-mode][data-gold-mode] body.home-page .contact{margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:0}
+html[data-gold-mode][data-gold-mode] body.home-page .contact-sheet{width:min(100%,560px);max-width:none;margin:0;box-sizing:border-box;padding:clamp(24px,2.8vw,46px);border:0;border-radius:20px;text-align:left;background:var(--g-surface);color:var(--g-ink);box-shadow:0 44px 80px -34px rgb(2 8 35 / .8)}
+html[data-gold-mode][data-gold-mode] body.home-page .contact-sheet .eyebrow{color:var(--g-accent)!important}
+html[data-gold-mode][data-gold-mode] body.home-page .contact-sheet h2{margin:10px 0 26px;color:var(--g-ink)!important;font-size:clamp(3rem,5.4vw,5.4rem)!important;text-shadow:none!important}
+html[data-gold-mode][data-gold-mode] body.home-page .contact-sheet .contact-crown{display:flex;width:100%;box-sizing:border-box;justify-content:center;min-height:62px;margin:0 0 24px;padding:0 20px;font-size:18px}
+html[data-gold-mode][data-gold-mode] body.home-page .contact-phone{display:inline-block;font-family:var(--font-display)!important;font-stretch:78%;font-weight:900;font-size:clamp(2.6rem,4.4vw,4rem);line-height:1;letter-spacing:-.005em;color:var(--g-ink);text-decoration:none;font-variant-numeric:tabular-nums}
+html[data-gold-mode][data-gold-mode] body.home-page .contact-sheet :is(.contact-phone-note,.contact-direct){margin:10px 0 0;font-size:17px;line-height:1.5;color:var(--g-ink)}
+html[data-gold-mode][data-gold-mode] body.home-page .contact-sheet .contact-direct a{color:var(--g-accent);font-weight:680;text-underline-offset:4px}
+html[data-gold-mode][data-gold-mode] body.home-page .email-draft>summary{padding:0;font-family:var(--font-ui);font-stretch:104%;font-weight:720;font-size:17px;color:var(--g-ink)}
+/* runway at night: the footer */
+html[data-gold-mode][data-gold-mode] body.home-page{padding-bottom:0}
+html[data-gold-mode][data-gold-mode] body.home-page footer.site-footer-v2.site-footer-v2{background:linear-gradient(180deg,transparent 0,transparent min(30vh,300px),rgb(6 11 27 / .9) min(50vh,500px),#060B1B min(62vh,620px))!important;padding-top:min(52vh,500px)!important}
+html[data-gold-mode][data-gold-mode] body.home-page .eyebrow::before{content:none}
+html[data-gold-mode][data-gold-mode] body.home-page .faq-item .faq-body{border:0;margin:0}
+html[data-gold-mode][data-gold-mode] body.home-page :is(.faq-item,.faq-item[open]){margin:0;padding:0;border-width:0 0 1px;border-left:0!important;background:none}
+html[data-gold-mode][data-gold-mode] body.home-page .faq-item:last-child{border-bottom:0}
+html[data-gold-mode][data-gold-mode] body.home-page .faq-item::before{content:none}
+html[data-gold-mode][data-gold-mode] body.home-page .email-draft>summary{min-height:48px;display:flex;align-items:center;margin-top:8px}
+/* labels over moving scenery sit on a solid tag, like the callouts in the films */
+html[data-gold-mode][data-gold-mode] body.home-page :is(.horizon-kicker,main>section:is(.next-steps,.flight-plan) .section-header .eyebrow){display:block;width:max-content;max-width:100%;box-sizing:border-box;align-self:flex-start;padding:7px 13px 8px;border-radius:7px;background:#0A0E1A;color:#fff!important}
+
+@media(max-width:900px){
+ html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero{min-height:620px}
+ html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero>.container{display:flex;flex-direction:column;padding-top:clamp(26px,5.4svh,56px);padding-bottom:calc(var(--dock-clearance,96px) + 10px)}
+ html[data-gold-mode][data-gold-mode] body.home-page .horizon-copy{flex:1;display:flex;flex-direction:column}
+ html[data-gold-mode][data-gold-mode] body.home-page .horizon-copy::before{inset:-6% -30% 46% -30%}
+ html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero h1{font-size:min(15.6vw,11.2svh)!important}
+ html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero h1 span{font-stretch:76%}html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero h1 span+span{font-size:.84em;font-stretch:70%}
+ html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero .horizon-lede{font-size:17px;max-width:34ch}
+ html[data-gold-mode][data-gold-mode] body.home-page .horizon-actions{margin-top:auto;gap:14px}
+ html[data-gold-mode][data-gold-mode] body.home-page .horizon-actions a{width:100%;min-height:56px;padding:0 16px}
+ html[data-gold-mode][data-gold-mode] body.home-page .horizon-bottom{display:none}
+ html[data-gold-mode][data-gold-mode] body.home-page .next-steps{padding:36svh 0 20svh}
+ html[data-gold-mode][data-gold-mode] body.home-page .next-step-grid{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:40px}
+ html[data-gold-mode][data-gold-mode] body.home-page .next-step-card.next-step-card h3{margin:16px 0 12px;font-size:2.5rem!important}
+ html[data-gold-mode][data-gold-mode] body.home-page .flight-plan>.container{padding-left:76px}
+ html[data-gold-mode][data-gold-mode] body.home-page .flight-plan :is(.section-header,.plan-rows){margin-left:0}
+ html[data-gold-mode][data-gold-mode] body.home-page .flight-plan .section-header h2{font-size:clamp(2.1rem,9.4vw,3.4rem)!important}
+ html[data-gold-mode][data-gold-mode] body.home-page .plan-rows{gap:13svh;margin-top:12svh}
+ html[data-gold-mode][data-gold-mode] body.home-page .plan-row{grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;padding:22px 18px 22px 24px}
+ html[data-gold-mode][data-gold-mode] body.home-page .plan-row .plan-row-num{grid-column:1/-1;font-size:2.9rem}
+ html[data-gold-mode][data-gold-mode] body.home-page .plan-row .plan-row-name{font-size:1.95rem}
+ html[data-gold-mode][data-gold-mode] body.home-page .plan-row .plan-pill{grid-column:1/-1;justify-self:start;min-height:50px}
+ html[data-gold-mode][data-gold-mode] body.home-page .plan-row>svg{align-self:end}
+ html[data-gold-mode][data-gold-mode] body.home-page #about{padding:52svh 0 72svh}
+ html[data-gold-mode][data-gold-mode] body.home-page .about-main{grid-template-columns:minmax(0,1fr);gap:22px}
+ html[data-gold-mode][data-gold-mode] body.home-page .about-copy{padding:0 6px 6px}
+ html[data-gold-mode][data-gold-mode] body.home-page .about-copy h2{font-size:clamp(3rem,15vw,5rem)!important}
+ html[data-gold-mode][data-gold-mode] body.home-page .credentials-more{margin-inline:6px}
+ html[data-gold-mode][data-gold-mode] body.home-page .ledger-row{grid-template-columns:minmax(0,1fr)}
+ html[data-gold-mode][data-gold-mode] body.home-page .panel-dials{position:static;width:100%;margin:0 0 28px}
+ html[data-gold-mode][data-gold-mode] body.home-page .tools-dock .section-header h2{max-width:none;font-size:clamp(2.6rem,13vw,5rem)!important}
+ html[data-gold-mode][data-gold-mode] body.home-page #faq>.container{grid-template-columns:minmax(0,1fr)}html[data-gold-mode][data-gold-mode] body.home-page #faq .section-header{position:relative;top:auto}
+ html[data-gold-mode][data-gold-mode] body.home-page #faq .section-header h2{font-size:clamp(3.4rem,17vw,6rem)!important}
+ html[data-gold-mode][data-gold-mode] body.home-page .faq-sheet{margin-inline:-6px;padding-inline:18px}html[data-gold-mode][data-gold-mode] body.home-page .faq-item .faq-body{padding-left:0;padding-right:0}
+ html[data-gold-mode][data-gold-mode] body.home-page #contact{padding:54svh 0 30svh}
+}
+}
+@media(prefers-reduced-motion:reduce){html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero h1 span{animation:none}}
+@media print{.flight,.flight-track,.panel-dials{display:none!important}}
+
+@media(max-width:600px) and (max-height:720px){
+ html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero{min-height:560px}
+ html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero>.container{padding-top:20px}
+ html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero h1{font-size:min(14vw,9svh)!important}
+ html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero .horizon-lede{font-size:16px;line-height:1.38;margin-top:10px}
+ html[data-gold-mode][data-gold-mode] body.home-page .horizon-actions{gap:10px}html[data-gold-mode][data-gold-mode] body.home-page .horizon-actions a{min-height:50px}
+}
+/* no 3D available: the same airplane as a still picture */
+html:not(.flight-on) body.home-page .horizon-hero::after,.flight-no-craft body.home-page .horizon-hero::after{content:"";position:absolute;z-index:-1;left:70.5%;top:75%;width:min(44vw,78vh);aspect-ratio:1.9;transform:translate(-50%,-52%);background:url("/assets/scenes/o-plane-hero.webp") center/contain no-repeat;opacity:0;animation:still-in .01s 2.5s forwards}
+@media(max-width:900px),(max-aspect-ratio:1/1){html:not(.flight-on) body.home-page .horizon-hero::after,.flight-no-craft body.home-page .horizon-hero::after{left:50%;top:58%;width:min(72vw,40vh)}}
+@media(scripting:none){html body.home-page .horizon-hero::after{animation-delay:0s!important}}
+@keyframes still-in{to{opacity:1}}
+
+/* dusk: white words near the bright horizon get a darker sky behind them */
+html[data-gold-mode][data-sky=dusk] body.home-page :is(.horizon-hero,.next-steps){--on-soft:#fff}
+html[data-gold-mode][data-sky=dusk] body.home-page .horizon-copy::before{inset:-40vh -60vw -14vh -20vw;width:auto;background:linear-gradient(102deg,rgb(38 14 62 / .74) 0,rgb(38 14 62 / .6) 46%,transparent 78%)}
+html[data-gold-mode][data-sky=dusk] body.home-page .next-steps .section-header::before{background:radial-gradient(closest-side,rgb(38 14 62 / .7) 0 50%,transparent)}
+@media(max-width:900px){html[data-gold-mode][data-sky=dusk] body.home-page .next-steps .section-header::before{inset:-30% -20% -34%;width:auto;background:radial-gradient(closest-side,rgb(38 14 62 / .8) 0 62%,transparent)}html[data-gold-mode][data-sky=dusk] body.home-page .horizon-copy::before{inset:-20vh -20vw auto;height:84vh;background:linear-gradient(180deg,rgb(38 14 62 / .62) 0,rgb(38 14 62 / .72) 66%,transparent)}}
+/* phones: "Learn to fly." always takes two lines, so hold them from the start, whichever lettering is ready first */
+@media(max-width:900px) and (max-aspect-ratio:7/10){html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero h1 span:first-child{min-height:1.68em}}

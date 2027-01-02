@@ -29,7 +29,10 @@ const rootIcons = [
     fs.writeFileSync(path.join(dir,'logo.png'),logo);
     fs.writeFileSync(path.join(dir,'mark.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><image width="512" height="512" href="data:image/png;base64,${logo.toString('base64')}"/></svg>\n`);
     const preview = path.join(dir,'preview.png');
-    if (identity.previewSource) {
+    if (fs.existsSync(preview)) {
+      // The sharing picture is finished artwork in the site's current style, not an enlarged icon.
+      // Delete it first if you want a plain one drawn from the icon.
+    } else if (identity.previewSource) {
       // Preserve an explicitly selected social preview independently of the icon artwork.
       const previewSource = path.join(root, identity.previewSource);
       await sharp(previewSource).resize(1200,1200,{fit:'fill'}).png().toFile(preview);

@@ -4,13 +4,18 @@ Engineer-facing contract for every page and app on this site. If a change
 violates this file, the change is wrong — update the constitution deliberately,
 never by drift.
 
-## Current sitewide appearance — Glass, December 2026
+## Current sitewide appearance — Style 2.2, January 2027
 
-[docs/design/GLASS.md](docs/design/GLASS.md) is the current contract for colour,
-type, controls and navigation on every page and web app. It supersedes every
-material, type, radius and dock description below; those sections remain as
-history. Content, routes, calculations, saved data and semantic colours are
-unchanged by it.
+[docs/design/STYLE-2.2-WEB.md](docs/design/STYLE-2.2-WEB.md) is the current contract
+for color, type, places, motion, controls and navigation on every page and web app
+except Chess. It supersedes every material, type, radius, dock and homepage-sky
+description below; those sections remain as history. Diego approved replacing the
+protected homepage sky with the flight, which keeps its real Louisville sun timing.
+Content, routes, calculations, saved data and semantic colors are unchanged by it.
+
+## Glass (superseded) — December 2026
+
+[docs/design/GLASS.md](docs/design/GLASS.md) was the previous contract.
 
 ## Polished Aurum appearance (superseded) — September 27, 2026
 

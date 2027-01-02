@@ -1,8 +1,8 @@
 {
   "scope": "Canonical opaque text, input-border and base metallic-gradient pairs plus Simply Endorsed category text on filled cards and normal/hover Day/Night reading surfaces. Night hover retains the solid surface and adds a gold edge. Includes sRGB glass compositing over black/white bounds, shared error text and text-selection colors. Excludes edge shadows, other app overrides, diagrams, disabled states and full rendered accessibility.",
-  "stylesheet_sha256": "4cac1e1a7cb37bb8dac2ea6f3de37210566a228b8d4ee015b3114fd58716cafe",
+  "stylesheet_sha256": "cf47e361524025e2bc21d39ddd4bff6cbddcbc342706d7f1d8d6edc776708805",
   "category_palette_sha256": "e4ffa6a6a24591eebe284898554ecf51df5b17c9974b6241200a08a43c4d297d",
-  "category_stylesheet_sha256": "a56da9dc2433a82d4ea4c3fb972348007d64b72a1ce1db1c275c635b0da51321",
+  "category_stylesheet_sha256": "2f09bfcfbc58aa4202e2a084102c4b757b14a4658ddee1013b4c8827d3397dd4",
   "checks": [
     {
       "mode": "day",

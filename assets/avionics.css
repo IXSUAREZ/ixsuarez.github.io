@@ -1188,10 +1188,11 @@ html[data-gold-mode] body footer.site-footer-v2{
  }
 }
 @media screen and (prefers-reduced-motion:no-preference){
- html[data-gold-mode] body.journal-article .article-header h1{animation:gain 1s var(--s-heavy) both}
+ html[data-gold-mode][data-land] body.journal-article .article-header h1{animation:gain 1s var(--s-heavy) both}
  html[data-gold-mode] body.journal-article .article-header::after{animation:settle 1.3s .12s var(--s-heavy) both}
 }
-@keyframes gain{from{font-variation-settings:"wght" 480}to{font-variation-settings:"wght" 900}}
+/* to is left out on purpose: a title always lands on its own weight. data-land is set by appearance.js only when the words break the same way light and heavy */
+@keyframes gain{from{font-weight:480}}
 @keyframes settle{from{translate:0 70px;scale:.9;rotate:-7deg}to{translate:0 0;scale:1;rotate:0deg}}
 /* ---- footer: the runway at night, on every page */
 @media screen{
@@ -1418,6 +1419,8 @@ body [hidden]{display:none!important}
 
  /* the library: one row for each collection */
  html[data-gold-mode][data-gold-mode] body.learn-index #library-search{padding-block:clamp(36px,4vw,64px) 0}
+ /* the search box is built by script: keep its room so the list below does not jump */
+ @media(scripting:enabled){html[data-gold-mode][data-gold-mode] body.learn-index #library-search:empty{box-sizing:border-box;min-height:clamp(331px,8.4vw + 243px,377px)}@media(max-width:1020px){html[data-gold-mode][data-gold-mode] body.learn-index #library-search:empty{min-height:384px}}@media(max-width:640px){html[data-gold-mode][data-gold-mode] body.learn-index #library-search:empty{min-height:434px}}@media(max-width:480px){html[data-gold-mode][data-gold-mode] body.learn-index #library-search:empty{min-height:526px}}@media(max-width:410px){html[data-gold-mode][data-gold-mode] body.learn-index #library-search:empty{min-height:577px}}}
  html[data-gold-mode][data-gold-mode] body.learn-index .library-search-panel{margin:0;padding:clamp(24px,3vw,44px);border:0;border-radius:18px;background:var(--g-surface);box-shadow:0 26px 44px -30px rgb(2 8 35 / .6),inset 0 -5px 0 var(--g-line)}
  html[data-gold-mode][data-gold-mode] body.learn-index .library-search-panel h2{font-stretch:76%!important;font-weight:900!important;font-size:clamp(2rem,3.2vw,3.2rem)!important;line-height:.9!important;text-transform:uppercase}
  html[data-gold-mode][data-gold-mode] body.learn-index .library-search-panel :is(p,label,span){font-size:16px}
@@ -1487,11 +1490,11 @@ body [hidden]{display:none!important}
  @media(max-width:900px){html[data-gold-mode][data-gold-mode] body[data-scene] :is(.service-panel--split,.service-contact-panel,.faq-panel){grid-template-columns:minmax(0,1fr)}html[data-gold-mode][data-gold-mode] body[data-scene] .faq-panel>.faq-list{grid-column:1;grid-row:auto}html[data-gold-mode][data-gold-mode] body[data-scene] .service-contact-panel{margin-inline:-8px;padding:32px 24px 36px}}
 }
 @media screen and (prefers-reduced-motion:no-preference){
- html[data-gold-mode] body[data-scene] .page-hero h1:not(.is-long){animation:gain 1s var(--s-heavy) both}
- html[data-gold-mode] body[data-scene] .page-hero h1.is-long{animation:gain-say 1s var(--s-heavy) both}
+ html[data-gold-mode][data-land] body[data-scene] .page-hero h1:not(.is-long){animation:gain 1s var(--s-heavy) both}
+ html[data-gold-mode][data-land] body[data-scene] .page-hero h1.is-long{animation:gain-say 1s var(--s-heavy) both}
  html[data-gold-mode] body[data-scene] .page-hero>.container::after{animation:settle 1.3s .12s var(--s-heavy) both}
 }
-@keyframes gain-say{from{font-variation-settings:"wght" 420}to{font-variation-settings:"wght" 720}}
+@keyframes gain-say{from{font-weight:420}}
 
 /* ---- small parts shared by these pages */
 @media screen{
@@ -1578,7 +1581,7 @@ body [hidden]{display:none!important}
  html[data-gold-mode][data-gold-mode] body[data-page=info] .info aside{margin-top:44px;padding-top:20px;border-top:1.5px solid var(--g-control-line);color:var(--g-ink)}
  html[data-gold-mode][data-gold-mode] body[data-page=info] .info small{font-size:16px;color:var(--g-muted)}
 }
-@media screen and (prefers-reduced-motion:no-preference){html[data-gold-mode][data-gold-mode] body[data-page=info] .info h1{animation:gain 1s var(--s-heavy) both}}
+@media screen and (prefers-reduced-motion:no-preference){html[data-gold-mode][data-gold-mode][data-land] body[data-page=info] .info h1{animation:gain 1s var(--s-heavy) both}}
 
 /* ---- Simply Endorsed guides, and how the category pages end ---- */
 @media screen{

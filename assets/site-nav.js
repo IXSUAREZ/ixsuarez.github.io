@@ -422,5 +422,11 @@
     measure(); motion();
   }
   function ready() { document.querySelectorAll('.nav').forEach(init); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
+  // Let the page draw its words first. A hidden tab, or a browser without frames, starts at once.
+  function afterPaint(start) {
+    if (document.hidden || typeof window.requestAnimationFrame !== 'function') { start(); return; }
+    var started = false, go = function () { if (!started) { started = true; start(); } };
+    window.requestAnimationFrame(function () { setTimeout(go, 0); }); setTimeout(go, 400);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { afterPaint(ready); }); else afterPaint(ready);
 })();

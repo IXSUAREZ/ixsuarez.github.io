@@ -3,14 +3,14 @@
   "origin": "https://suarezcfi.com",
   "summary": {
     "manifest_routes": 522,
-    "discovered_html": 531,
-    "audit_rows": 531,
+    "discovered_html": 532,
+    "audit_rows": 532,
     "alias_count": 3,
     "built_runtime_entry_count": 2,
-    "failure_count": 4,
+    "failure_count": 5,
     "broken_reference_count": 0,
     "jsonld_failure_count": 0,
-    "origin_unknown_failure_count": 4
+    "origin_unknown_failure_count": 5
   },
   "aliases": [
     {
@@ -27,6 +27,11 @@
     }
   ],
   "failures": [
+    {
+      "kind": "unmanifested_route",
+      "route": "/404.html",
+      "detail": "HTML route is outside config/site-pages.json"
+    },
     {
       "kind": "unmanifested_route",
       "route": "/analytics/index.html",
@@ -78,6 +83,33 @@
         "Useful tools for the next decision.",
         "The checklist.",
         "Talk to Diego.",
+        "Explore",
+        "Flight instruction"
+      ]
+    },
+    {
+      "route": "/404.html",
+      "title": "Off course | SUAREZ.CFI",
+      "description": "There is no page at this address. It may have moved, or the link may be mistyped.",
+      "kind": "discovered",
+      "identity": null,
+      "indexable": null,
+      "classification_note": null,
+      "source_urls": [
+        "https://www.instagram.com/suarez.cfi/",
+        "https://www.threads.net/@suarez.cfi",
+        "https://www.youtube.com/@SUAREZCFI",
+        "https://www.tiktok.com/@suarez.cfi",
+        "https://www.facebook.com/Suarez.CFI"
+      ],
+      "broken_refs": [],
+      "headings": [
+        "Off course",
+        "Pick up your route",
+        "Learn",
+        "Tools",
+        "Blog",
+        "Training",
         "Explore",
         "Flight instruction"
       ]

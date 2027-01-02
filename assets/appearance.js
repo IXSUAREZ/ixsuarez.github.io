@@ -77,6 +77,39 @@
   });
   apply();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply, {once: true});
+  // Titles gain weight as they land. Heavier letters are wider, so first make sure the words break into
+  // the same lines light and heavy; if they would not, the title simply stays still and nothing jumps.
+  // A frame callback runs before the title is first painted, so this is never seen.
+  if (!own && typeof window.requestAnimationFrame === 'function' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var tries = 0;
+    var land = function () {
+      var title = document.querySelector('.page-hero h1, .article-header h1, main.info h1');
+      if (!title) { if (document.readyState === 'loading' && tries++ < 600) window.requestAnimationFrame(land); return; }
+      if (!document.createRange || document.fonts && !document.fonts.check('900 20px "Archivo 22"')) return;
+      // Measure a hidden copy in a sealed box, so the page itself is laid out only once.
+      var box = document.createElement('div'), copy = title.cloneNode(true), width = title.clientWidth;
+      box.setAttribute('aria-hidden', 'true');
+      box.style.cssText = 'position:absolute;left:0;top:0;width:' + width + 'px;height:1px;overflow:hidden;visibility:hidden;contain:strict';
+      copy.style.cssText = 'width:' + width + 'px;max-width:none;margin:0;animation:none'; copy.removeAttribute('id');
+      box.appendChild(copy); title.parentNode.insertBefore(box, title.nextSibling);
+      var breaks = function (weight) {
+        copy.style.fontWeight = weight;
+        var range = document.createRange(), walk = document.createTreeWalker(copy, 4), top = copy.getBoundingClientRect().top, lines = '', node, match, word = /\S+/g;
+        while ((node = walk.nextNode())) {
+          word.lastIndex = 0;
+          while ((match = word.exec(node.data))) {
+            range.setStart(node, match.index); range.setEnd(node, match.index + match[0].length);
+            lines += Math.round((range.getBoundingClientRect().top - top) / 12) + ' ';
+          }
+        }
+        return lines;
+      };
+      var heavy = breaks(''), same = breaks('420') === heavy && breaks('560') === heavy && breaks('720') === heavy;
+      box.remove();
+      if (same) root.setAttribute('data-land', '');
+    };
+    window.requestAnimationFrame(land);
+  }
   var viewport = window.visualViewport;
   function layout() {
     var inset = viewport ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop) : 0;

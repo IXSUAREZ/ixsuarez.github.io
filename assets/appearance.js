@@ -106,15 +106,18 @@
       };
       var heavy = breaks(''), same = breaks('420') === heavy && breaks('560') === heavy && breaks('720') === heavy;
       box.remove();
-      if (same) root.setAttribute('data-land', '');
+      if (same) title.setAttribute('data-land', '');
     };
     window.requestAnimationFrame(land);
   }
   var viewport = window.visualViewport;
+  var inset = null, usable = null;
   function layout() {
-    var inset = viewport ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop) : 0;
-    root.style.setProperty('--av-keyboard-inset', inset + 'px');
-    root.style.setProperty('--av-usable-height', (viewport ? viewport.height : window.innerHeight) + 'px');
+    // Read first, then write only what changed: each write restyles the whole page.
+    var height = viewport ? viewport.height : window.innerHeight;
+    var nextInset = (viewport ? Math.max(0, window.innerHeight - height - viewport.offsetTop) : 0) + 'px', nextUsable = height + 'px';
+    if (nextInset !== inset) root.style.setProperty('--av-keyboard-inset', inset = nextInset);
+    if (nextUsable !== usable) root.style.setProperty('--av-usable-height', usable = nextUsable);
   }
   if (viewport) { viewport.addEventListener('resize', layout); viewport.addEventListener('scroll', layout); }
   window.addEventListener('resize', layout); layout();

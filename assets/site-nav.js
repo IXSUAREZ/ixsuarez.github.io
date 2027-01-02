@@ -202,7 +202,8 @@
     }
     if (window.ResizeObserver) new ResizeObserver(resize).observe(nav);
     window.addEventListener('resize', resize); if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
-    resize();
+    // The observer above reports the first size in this same frame, before anything is drawn.
+    if (!window.ResizeObserver) resize();
     compactDock(nav, dialog, toggle, index);
   }
   // A single owner for the shared dock; tactile.js deliberately excludes liquid-dock.
@@ -419,14 +420,17 @@
     new MutationObserver(function () { measuredWidth = 0; if (nav.isConnected) requestAnimationFrame(measure); }).observe(destinations, { childList: true, subtree: true });
     if (window.visualViewport) window.visualViewport.addEventListener('resize', viewportResize);
     if (document.fonts) document.fonts.ready.then(function () { measuredWidth = 0; measure(); });
-    measure(); motion();
+    if (!window.ResizeObserver) measure();
+    motion();
   }
   function ready() { document.querySelectorAll('.nav').forEach(init); }
-  // Let the page draw its words first. A hidden tab, or a browser without frames, starts at once.
-  function afterPaint(start) {
-    if (document.hidden || typeof window.requestAnimationFrame !== 'function') { start(); return; }
-    var started = false, go = function () { if (!started) { started = true; start(); } };
+  // Reading pages draw their words first; the menu takes shape right after. Apps drive their own
+  // menu keys as they start, so there, in a hidden tab, or without frames, it starts at once.
+  function begin() {
+    var app = document.querySelector('.nav [data-view],.nav [data-dock-key],.nav[data-dock-menu]') || !document.querySelector('.page-hero,.article-header,.tools-intro,.horizon-hero');
+    if (app || document.hidden || typeof window.requestAnimationFrame !== 'function') { ready(); return; }
+    var started = false, go = function () { if (!started) { started = true; ready(); } };
     window.requestAnimationFrame(function () { setTimeout(go, 0); }); setTimeout(go, 400);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { afterPaint(ready); }); else afterPaint(ready);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', begin); else begin();
 })();

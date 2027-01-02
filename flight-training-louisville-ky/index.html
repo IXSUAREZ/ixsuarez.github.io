@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="theme-color" content="#EEF2F6">
-<script src="/assets/appearance.js?v=4e52db2013"></script>
+<script src="/assets/appearance.js?v=b850dfe468"></script>
 <!-- page-metadata: generated from config/site-pages.json -->
 <title>Flight Training in Louisville, KY | Bowman Field | SuarezCFI</title>
 <meta name="description" content="Learn to fly with Diego Suarez at Bowman Field in Louisville, KY. Explore personal flight lessons, discovery flights, ground instruction, and your next training step." />
@@ -223,8 +223,8 @@
 <link rel="stylesheet" href="/assets/site-discovery.css?v=fb6c7bee00" />
 <script defer src="/assets/tactile.js?v=c87813d171"></script>
 <link rel="stylesheet" href="/assets/glass.css?v=219574750a">
-<script defer src="/assets/glass.js?v=a50167c941"></script>
-<link rel="stylesheet" href="/assets/avionics.css?v=cf47e36152">
+<script defer src="/assets/glass.js?v=0f1725fe15"></script>
+<link rel="stylesheet" href="/assets/avionics.css?v=dbd35f827a">
 </head>
 <body class="editorial-page" data-scene="runway">
   <!-- Aviation-themed backdrop and coordinate margins -->
@@ -781,9 +781,9 @@
       var current = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0];
       if (current) movePlane(current);
     });
-    movePlane(tabs[0]);
+    requestAnimationFrame(function () { movePlane(tabs[0]); });
   })();
   </script>
-  <script src="/assets/site-nav.js?v=972ae234aa" defer></script>
+  <script src="/assets/site-nav.js?v=d4840cf37f" defer></script>
   </body>
 </html>

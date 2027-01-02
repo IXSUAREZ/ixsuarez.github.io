@@ -203,3 +203,5 @@ html[data-gold-mode][data-sky=dusk] body.home-page :is(.horizon-hero,.next-steps
 html[data-gold-mode][data-sky=dusk] body.home-page .horizon-copy::before{inset:-40vh -60vw -14vh -20vw;width:auto;background:linear-gradient(102deg,rgb(38 14 62 / .74) 0,rgb(38 14 62 / .6) 46%,transparent 78%)}
 html[data-gold-mode][data-sky=dusk] body.home-page .next-steps .section-header::before{background:radial-gradient(closest-side,rgb(38 14 62 / .7) 0 50%,transparent)}
 @media(max-width:900px){html[data-gold-mode][data-sky=dusk] body.home-page .next-steps .section-header::before{inset:-30% -20% -34%;width:auto;background:radial-gradient(closest-side,rgb(38 14 62 / .8) 0 62%,transparent)}html[data-gold-mode][data-sky=dusk] body.home-page .horizon-copy::before{inset:-20vh -20vw auto;height:84vh;background:linear-gradient(180deg,rgb(38 14 62 / .62) 0,rgb(38 14 62 / .72) 66%,transparent)}}
+/* phones: "Learn to fly." always takes two lines, so hold them from the start, whichever lettering is ready first */
+@media(max-width:900px) and (max-aspect-ratio:7/10){html[data-gold-mode][data-gold-mode] body.home-page .horizon-hero h1 span:first-child{min-height:1.68em}}

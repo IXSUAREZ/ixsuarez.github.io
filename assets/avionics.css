@@ -1188,7 +1188,7 @@ html[data-gold-mode] body footer.site-footer-v2{
  }
 }
 @media screen and (prefers-reduced-motion:no-preference){
- html[data-gold-mode][data-land] body.journal-article .article-header h1{animation:gain 1s var(--s-heavy) both}
+ html[data-gold-mode][data-gold-mode] body.journal-article .article-header h1[data-land]{animation:gain 1s var(--s-heavy) both}
  html[data-gold-mode] body.journal-article .article-header::after{animation:settle 1.3s .12s var(--s-heavy) both}
 }
 /* to is left out on purpose: a title always lands on its own weight. data-land is set by appearance.js only when the words break the same way light and heavy */
@@ -1490,8 +1490,8 @@ body [hidden]{display:none!important}
  @media(max-width:900px){html[data-gold-mode][data-gold-mode] body[data-scene] :is(.service-panel--split,.service-contact-panel,.faq-panel){grid-template-columns:minmax(0,1fr)}html[data-gold-mode][data-gold-mode] body[data-scene] .faq-panel>.faq-list{grid-column:1;grid-row:auto}html[data-gold-mode][data-gold-mode] body[data-scene] .service-contact-panel{margin-inline:-8px;padding:32px 24px 36px}}
 }
 @media screen and (prefers-reduced-motion:no-preference){
- html[data-gold-mode][data-land] body[data-scene] .page-hero h1:not(.is-long){animation:gain 1s var(--s-heavy) both}
- html[data-gold-mode][data-land] body[data-scene] .page-hero h1.is-long{animation:gain-say 1s var(--s-heavy) both}
+ html[data-gold-mode][data-gold-mode] body[data-scene] .page-hero h1[data-land]:not(.is-long){animation:gain 1s var(--s-heavy) both}
+ html[data-gold-mode][data-gold-mode] body[data-scene] .page-hero h1.is-long[data-land]{animation:gain-say 1s var(--s-heavy) both}
  html[data-gold-mode] body[data-scene] .page-hero>.container::after{animation:settle 1.3s .12s var(--s-heavy) both}
 }
 @keyframes gain-say{from{font-weight:420}}
@@ -1581,7 +1581,7 @@ body [hidden]{display:none!important}
  html[data-gold-mode][data-gold-mode] body[data-page=info] .info aside{margin-top:44px;padding-top:20px;border-top:1.5px solid var(--g-control-line);color:var(--g-ink)}
  html[data-gold-mode][data-gold-mode] body[data-page=info] .info small{font-size:16px;color:var(--g-muted)}
 }
-@media screen and (prefers-reduced-motion:no-preference){html[data-gold-mode][data-gold-mode][data-land] body[data-page=info] .info h1{animation:gain 1s var(--s-heavy) both}}
+@media screen and (prefers-reduced-motion:no-preference){html[data-gold-mode][data-gold-mode][data-gold-mode] body[data-page=info] .info h1[data-land]{animation:gain 1s var(--s-heavy) both}}
 
 /* ---- Simply Endorsed guides, and how the category pages end ---- */
 @media screen{
@@ -1609,3 +1609,6 @@ body [hidden]{display:none!important}
  html[data-gold-mode][data-gold-mode] body .wordmark{font-family:var(--font-display)}
  @media(max-width:600px){html[data-gold-mode][data-gold-mode] body.journal-article .seo-guide-item{grid-template-columns:76px minmax(0,1fr);gap:16px}html[data-gold-mode][data-gold-mode] body.journal-library .cta-box .btn{flex:1 1 100%}}
 }
+
+/* the filter buttons are switched on by script: keep their place so the list never jumps */
+@media(scripting:enabled){html[data-gold-mode] body .tool-catalog .catalog-filters[hidden]{display:flex!important;visibility:hidden}}

@@ -72,6 +72,14 @@ Nothing moves behind reading text. Reduced motion shows the finished picture, st
 - One bottom dock, drawn as a cockpit switch panel. Its behavior is unchanged.
 - Targets are at least 44 CSS pixels for controls; text links inside reading text may be smaller.
 
+## Speed: words first
+
+- The page draws its words before anything decorative starts. `site-nav.js` (reading pages only), `tactile.js`, `glass.js` and the home flight all begin after the first frame. Apps that drive their own menu keys start the menu at once.
+- `assets/glass.js` is a compiled file with that one change made by hand in its last function. Repeat it if the file is ever compiled again.
+- Scripts read sizes first and write them only when they changed. Every write on the root restyles the whole page.
+- A title may only gain weight while it lands if its lines break the same way light and heavy. `appearance.js` checks that and marks the title with `data-land`.
+- Anything a script switches on later (lesson search, tool filters) has its space reserved.
+
 ## Adding a page
 
 1. Create it with `scripts/render-template.py` or `scripts/new-post.py`.

@@ -24,6 +24,7 @@ html[data-gold-mode][data-gold-mode] body.flightrisk-view #root .text-accent-600
 /* type */
 html[data-gold-mode][data-gold-mode] body.flightrisk-view :is(.font-mono,.font-serif,.font-editorial,.font-display,.font-sans,.hero-subtitle){font-family:var(--font-ui)!important}
 html[data-gold-mode][data-gold-mode] body.flightrisk-view #root p{font-family:var(--font-ui)!important}
+html[data-gold-mode][data-gold-mode] body.flightrisk-view #root :is(table,td,th,td span){font-family:var(--font-ui)!important}
 html[data-gold-mode][data-gold-mode] body.flightrisk-view .font-mono{font-variant-numeric:tabular-nums lining-nums;letter-spacing:0!important}
 html[data-gold-mode][data-gold-mode] body.flightrisk-view #root h1{font-size:clamp(50px,8.4vw,124px)!important;line-height:.86!important;letter-spacing:-.01em!important;margin-top:10px!important;max-width:none!important;text-wrap:balance}
 html[data-gold-mode][data-gold-mode] body.flightrisk-view #root h1~p:not(.font-mono),html[data-gold-mode][data-gold-mode] body.flightrisk-view #root .hero-subtitle{font-family:var(--font-ui)!important;font-size:clamp(17px,1.5vw,20px)!important;line-height:1.5!important;color:#E4ECFA!important;max-width:560px!important;margin-top:20px!important}

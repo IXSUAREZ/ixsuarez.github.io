@@ -16,11 +16,24 @@
   /** Photo placeholder window measured from the templates (px, canvas space) — 4:3 landscape */
   var PHOTO_BOX = { x: 132, y: 483, w: 824, h: 620, r: 24 };
 
+  /** Names are printed in the card's own ink: white on the painted cards,
+      near-black on the two gold ones. */
+  var CARD_INK = {
+    white: { name: "#ffffff", label: "#ffffff", shadow: "rgba(0, 6, 24, 0.45)" },
+    solo: { name: "#ffffff", label: "#ffe6c4", shadow: "rgba(0, 6, 24, 0.45)" },
+    gold: { name: "#1a1306", label: "#2e2104", shadow: "transparent" },
+  };
+
+  function inkFor(id) {
+    if (id === "commercial" || id === "multi-engine-commercial") return CARD_INK.gold;
+    return id === "first-solo" ? CARD_INK.solo : CARD_INK.white;
+  }
+
   /** Text baseline positions measured from the templates (px, canvas space) */
   var TEXT_LAYOUT = {
     studentBaseline: 1255,
     studentMaxWidth: 824,
-    labelBaseline: 1332,
+    labelBaseline: 1326,
     nameBaseline: 1404,
     instructorMaxWidth: 824,
   };
@@ -53,16 +66,16 @@
   // CATEGORY_THEMES palette (simply-endorsed/js/app.js) so the certificate
   // picker reads as part of the same color system as the endorsement categories.
   var CERT_TEMPLATES = [
-    { id: "first-solo", title: "First Solo", subtitle: "Milestone flight", image: "templates/first-solo.jpg?v=original-20260912", defaultRating: "CFI", theme: { accent: "#f59e0b", soft: "#fef7eb", line: "#fde7c2", ink: "#b37000" }, captionEvent: "on your first solo flight", captionBody: "A first solo is not just three trips around the pattern. It is the day the preparation, judgment, and repetition start to feel like real pilot decision-making. After focused student pilot training, {student} took the airplane around the pattern solo at Bowman Field. That empty right seat is a milestone every pilot remembers. This is what learning to fly in Louisville, Kentucky looks like: steady work, good habits, and a big step forward.", hashtags: ["#FirstSolo", "#StudentPilot", "#BowmanField"] }, // student-pilot
-    { id: "private", title: "Private Pilot", subtitle: "Certificate", image: "templates/private.jpg?v=original-20260912", defaultRating: "CFI", theme: { accent: "#0ea5e9", soft: "#ecf8fd", line: "#c3e9fa", ink: "#0476a9" }, captionEvent: "for passing your private pilot checkride", captionBody: "Earning a private pilot certificate takes more than a passed checkride. It reflects the cross-country planning, night flying, weather decisions, airspace questions, and countless landings that came before it. {student} put in the work and showed up ready. We are proud to celebrate another private pilot trained at Bowman Field with Kentucky Flight Training Center. The certificate is a finish line worth celebrating—and the beginning of a whole new kind of flying.", hashtags: ["#PrivatePilot", "#CheckridePassed", "#BowmanField"] }, // private-pilot
-    { id: "sport", title: "Sport Pilot", subtitle: "Certificate", image: "templates/sport.jpg?v=original-20260912", defaultRating: "CFI", theme: { accent: "#16a34a", soft: "#ecf8f1", line: "#c5e8d2", ink: "#0b7633" }, captionEvent: "for passing your sport pilot checkride", captionBody: "A sport pilot certificate opens the door to practical, hands-on flying in a light-sport aircraft. {student} earned it by building the same foundations every capable pilot needs: sound aeronautical decisions, consistent takeoffs and landings, and respect for the airplane. We are excited to celebrate this checkride success at Bowman Field. For anyone looking into flight training in Louisville, Kentucky, this is a great reminder that the journey starts with one lesson and grows one flight at a time.", hashtags: ["#SportPilot", "#LightSport", "#BowmanField"] }, // sport-pilot
-    { id: "instrument", title: "Instrument", subtitle: "Rating", image: "templates/instrument.jpg?v=original-20260912", defaultRating: "CFII", theme: { accent: "#64748b", soft: "#f3f4f6", line: "#d8dce2", ink: "#455162" }, captionEvent: "for passing your instrument rating checkride", captionBody: "The instrument rating is built one approach, hold, briefing, and missed approach at a time. {student} earned this rating by learning to manage the airplane and the bigger picture when the view outside is no longer the main reference. The training behind this milestone included IFR flight planning, weather interpretation, navigation, and instrument procedures. Whether the task was flying a published hold, briefing an approach, or making the decision to go missed, {student} learned to stay ahead of the airplane and trust a disciplined process. That is the heart of instrument flight training: safe, deliberate decisions when the outside view is not the answer. For pilots seeking instrument rating training in Louisville, this turns solid VFR skills into confident IFR flying.", hashtags: ["#InstrumentRating", "#IFRTraining", "#BowmanField", "#LouisvilleAviation"] }, // instrument-rating
-    { id: "commercial", title: "Commercial", subtitle: "Certificate", image: "templates/commercial.jpg?v=original-20260912", defaultRating: "CFI", theme: { accent: "#ca8a04", soft: "#fbf6eb", line: "#f2e2c0", ink: "#906200" }, captionEvent: "for passing your commercial pilot checkride", captionBody: "A commercial pilot certificate represents a higher standard of precision, judgment, and professionalism. {student} put in the time to sharpen the maneuvers, planning, and confidence required for this checkride—and earned the result. Commercial pilot training brings the fundamentals together with advanced maneuvers, energy management, and the discipline to consistently meet a professional standard. We are proud to recognize another commercial pilot accomplishment at Kentucky Flight Training Center. For pilots exploring commercial pilot training in Louisville, Kentucky, this certificate is a meaningful step toward broader aviation opportunities while keeping the fundamentals that got you here front and center.", hashtags: ["#CommercialPilot", "#CommercialPilotTraining", "#BowmanField", "#LouisvilleAviation"] }, // commercial-pilot
-    { id: "multi-engine-rating", title: "Multi-Engine", subtitle: "Rating Added", image: "templates/multi-engine-rating.png?v=original-20260912", defaultRating: "MEI", theme: { accent: "#1f2937", soft: "#edeeef", line: "#c7cacd", ink: "#151d27" }, captionEvent: "for passing your multi-engine rating checkride", captionBody: "Multi-engine training asks a pilot to stay ahead of the airplane: know the systems, recognize the problem, control the aircraft, and make a sound plan. {student} turned that challenge into steady, deliberate flying and earned a multi-engine rating. The work behind this milestone includes twin-engine systems, Vmc demonstrations, engine-failure scenarios, and the judgment required when asymmetric thrust changes the plan. Kentucky Flight Training Center is proud to celebrate this achievement at Bowman Field in Louisville, Kentucky. For pilots researching multi-engine training in Louisville or a multi-engine add-on rating, this is focused training that builds capable twin-engine pilots and habits that carry into every future flight.", hashtags: ["#MultiEngineRating", "#MultiEngineTraining", "#BowmanField", "#LouisvilleAviation"] }, // atp
-    { id: "multi-engine-commercial", title: "Multi-Engine", subtitle: "Commercial", image: "templates/multi-engine-commercial.png?v=original-20260912", defaultRating: "MEI", theme: { accent: "#ca8a04", soft: "#fbf6eb", line: "#f2e2c0", ink: "#906200" }, captionEvent: "for passing your commercial multi-engine checkride", captionBody: "Commercial multi-engine training brings professional precision to an already demanding airplane. {student} put in the work to combine commercial-level planning, accurate maneuver execution, and sound decision-making with the systems knowledge and engine-out discipline a twin requires. Earning a commercial multi-engine rating is a meaningful step for a pilot building toward professional aviation, and it reflects the preparation behind the checkride—not just the result. Kentucky Flight Training Center is proud to celebrate this accomplishment at Bowman Field. For pilots exploring commercial multi-engine training in Louisville, Kentucky, this milestone shows what focused practice, strong habits, and a high standard can produce.", hashtags: ["#CommercialMultiEngine", "#CommercialPilot", "#MultiEngineTraining", "#BowmanField", "#LouisvilleAviation"] }, // commercial-pilot
-    { id: "multi-engine-instructor", title: "MEI Instructor", subtitle: "Multi-Engine", image: "templates/multi-engine-instructor.png?v=original-20260912", defaultRating: "MEI", theme: { accent: "#2563a8", soft: "#edf5fc", line: "#c6ddf3", ink: "#174c7e" }, captionEvent: "for passing your MEI checkride", captionBody: "Becoming a multi-engine instructor means being ready to teach the why behind every twin-engine decision. {student} earned an MEI rating by bringing together strong right-seat teaching, precise Vmc discipline, engine-failure judgment, and a clear understanding of multi-engine systems. That is a major achievement for any flight instructor building a professional aviation career. Kentucky Flight Training Center is proud to celebrate this new multi-engine instructor at Bowman Field in Louisville, Kentucky. For pilots researching MEI training or multi-engine instructor training in Louisville, this certificate represents the skill and responsibility it takes to help the next generation of twin-engine pilots learn well.", hashtags: ["#MEI", "#MultiEngineInstructor", "#FlightInstructor", "#BowmanField", "#LouisvilleAviation"] }, // flight-instructor
-    { id: "cfi", title: "CFI", subtitle: "Instructor rating", image: "templates/cfi.jpg?v=original-20260912", defaultRating: "CFI", theme: { accent: "#dc2626", soft: "#fceeee", line: "#f6c9c9", ink: "#a11414" }, captionEvent: "for passing your CFI checkride", captionBody: "Becoming a certified flight instructor means being ready to explain the why, not just demonstrate the how. {student} earned the CFI certificate by learning to fly from the right seat, teach clearly, and hold every lesson to a professional standard. That is a major achievement for any aspiring flight instructor. Kentucky Flight Training Center is proud to celebrate this new CFI at Bowman Field and the students who will benefit from the knowledge they share next.", hashtags: ["#CFI", "#FlightInstructor", "#BowmanField"] }, // flight-instructor
-    { id: "cfii", title: "CFII", subtitle: "Instrument instructor", image: "templates/cfii.jpg?v=original-20260912", defaultRating: "CFII", theme: { accent: "#7c3aed", soft: "#f5effe", line: "#decefb", ink: "#4f0ac4" }, captionEvent: "for passing your CFII checkride", captionBody: "A CFII helps instrument students learn how to think ahead, manage workload, and fly safely when the outside view is not the answer. {student} earned this advanced instructor certificate through a lot of preparation, clear teaching, and strong instrument skills. We are proud to celebrate a new instrument flight instructor at Kentucky Flight Training Center and Bowman Field. Congratulations on a meaningful step in a professional aviation career—and on the pilots you will help train next.", hashtags: ["#CFII", "#FlightInstructor", "#BowmanField"] }, // specialty-operations
+    { id: "first-solo", title: "First Solo", subtitle: "Milestone flight", image: "templates/first-solo.jpg?v=e85f6f1c92", defaultRating: "CFI", theme: { accent: "#f59e0b", soft: "#fef7eb", line: "#fde7c2", ink: "#b37000" }, captionEvent: "on your first solo flight", captionBody: "A first solo is not just three trips around the pattern. It is the day the preparation, judgment, and repetition start to feel like real pilot decision-making. After focused student pilot training, {student} took the airplane around the pattern solo at Bowman Field. That empty right seat is a milestone every pilot remembers. This is what learning to fly in Louisville, Kentucky looks like: steady work, good habits, and a big step forward.", hashtags: ["#FirstSolo", "#StudentPilot", "#BowmanField"] }, // student-pilot
+    { id: "private", title: "Private Pilot", subtitle: "Certificate", image: "templates/private.jpg?v=e85f6f1c92", defaultRating: "CFI", theme: { accent: "#0ea5e9", soft: "#ecf8fd", line: "#c3e9fa", ink: "#0476a9" }, captionEvent: "for passing your private pilot checkride", captionBody: "Earning a private pilot certificate takes more than a passed checkride. It reflects the cross-country planning, night flying, weather decisions, airspace questions, and countless landings that came before it. {student} put in the work and showed up ready. We are proud to celebrate another private pilot trained at Bowman Field with Kentucky Flight Training Center. The certificate is a finish line worth celebrating—and the beginning of a whole new kind of flying.", hashtags: ["#PrivatePilot", "#CheckridePassed", "#BowmanField"] }, // private-pilot
+    { id: "sport", title: "Sport Pilot", subtitle: "Certificate", image: "templates/sport.jpg?v=e85f6f1c92", defaultRating: "CFI", theme: { accent: "#16a34a", soft: "#ecf8f1", line: "#c5e8d2", ink: "#0b7633" }, captionEvent: "for passing your sport pilot checkride", captionBody: "A sport pilot certificate opens the door to practical, hands-on flying in a light-sport aircraft. {student} earned it by building the same foundations every capable pilot needs: sound aeronautical decisions, consistent takeoffs and landings, and respect for the airplane. We are excited to celebrate this checkride success at Bowman Field. For anyone looking into flight training in Louisville, Kentucky, this is a great reminder that the journey starts with one lesson and grows one flight at a time.", hashtags: ["#SportPilot", "#LightSport", "#BowmanField"] }, // sport-pilot
+    { id: "instrument", title: "Instrument", subtitle: "Rating", image: "templates/instrument.jpg?v=e85f6f1c92", defaultRating: "CFII", theme: { accent: "#64748b", soft: "#f3f4f6", line: "#d8dce2", ink: "#455162" }, captionEvent: "for passing your instrument rating checkride", captionBody: "The instrument rating is built one approach, hold, briefing, and missed approach at a time. {student} earned this rating by learning to manage the airplane and the bigger picture when the view outside is no longer the main reference. The training behind this milestone included IFR flight planning, weather interpretation, navigation, and instrument procedures. Whether the task was flying a published hold, briefing an approach, or making the decision to go missed, {student} learned to stay ahead of the airplane and trust a disciplined process. That is the heart of instrument flight training: safe, deliberate decisions when the outside view is not the answer. For pilots seeking instrument rating training in Louisville, this turns solid VFR skills into confident IFR flying.", hashtags: ["#InstrumentRating", "#IFRTraining", "#BowmanField", "#LouisvilleAviation"] }, // instrument-rating
+    { id: "commercial", title: "Commercial", subtitle: "Certificate", image: "templates/commercial.jpg?v=e85f6f1c92", defaultRating: "CFI", theme: { accent: "#ca8a04", soft: "#fbf6eb", line: "#f2e2c0", ink: "#906200" }, captionEvent: "for passing your commercial pilot checkride", captionBody: "A commercial pilot certificate represents a higher standard of precision, judgment, and professionalism. {student} put in the time to sharpen the maneuvers, planning, and confidence required for this checkride—and earned the result. Commercial pilot training brings the fundamentals together with advanced maneuvers, energy management, and the discipline to consistently meet a professional standard. We are proud to recognize another commercial pilot accomplishment at Kentucky Flight Training Center. For pilots exploring commercial pilot training in Louisville, Kentucky, this certificate is a meaningful step toward broader aviation opportunities while keeping the fundamentals that got you here front and center.", hashtags: ["#CommercialPilot", "#CommercialPilotTraining", "#BowmanField", "#LouisvilleAviation"] }, // commercial-pilot
+    { id: "multi-engine-rating", title: "Multi-Engine", subtitle: "Rating Added", image: "templates/multi-engine-rating.jpg?v=e85f6f1c92", defaultRating: "MEI", theme: { accent: "#1f2937", soft: "#edeeef", line: "#c7cacd", ink: "#151d27" }, captionEvent: "for passing your multi-engine rating checkride", captionBody: "Multi-engine training asks a pilot to stay ahead of the airplane: know the systems, recognize the problem, control the aircraft, and make a sound plan. {student} turned that challenge into steady, deliberate flying and earned a multi-engine rating. The work behind this milestone includes twin-engine systems, Vmc demonstrations, engine-failure scenarios, and the judgment required when asymmetric thrust changes the plan. Kentucky Flight Training Center is proud to celebrate this achievement at Bowman Field in Louisville, Kentucky. For pilots researching multi-engine training in Louisville or a multi-engine add-on rating, this is focused training that builds capable twin-engine pilots and habits that carry into every future flight.", hashtags: ["#MultiEngineRating", "#MultiEngineTraining", "#BowmanField", "#LouisvilleAviation"] }, // atp
+    { id: "multi-engine-commercial", title: "Multi-Engine", subtitle: "Commercial", image: "templates/multi-engine-commercial.jpg?v=e85f6f1c92", defaultRating: "MEI", theme: { accent: "#ca8a04", soft: "#fbf6eb", line: "#f2e2c0", ink: "#906200" }, captionEvent: "for passing your commercial multi-engine checkride", captionBody: "Commercial multi-engine training brings professional precision to an already demanding airplane. {student} put in the work to combine commercial-level planning, accurate maneuver execution, and sound decision-making with the systems knowledge and engine-out discipline a twin requires. Earning a commercial multi-engine rating is a meaningful step for a pilot building toward professional aviation, and it reflects the preparation behind the checkride—not just the result. Kentucky Flight Training Center is proud to celebrate this accomplishment at Bowman Field. For pilots exploring commercial multi-engine training in Louisville, Kentucky, this milestone shows what focused practice, strong habits, and a high standard can produce.", hashtags: ["#CommercialMultiEngine", "#CommercialPilot", "#MultiEngineTraining", "#BowmanField", "#LouisvilleAviation"] }, // commercial-pilot
+    { id: "multi-engine-instructor", title: "MEI Instructor", subtitle: "Multi-Engine", image: "templates/multi-engine-instructor.jpg?v=e85f6f1c92", defaultRating: "MEI", theme: { accent: "#2563a8", soft: "#edf5fc", line: "#c6ddf3", ink: "#174c7e" }, captionEvent: "for passing your MEI checkride", captionBody: "Becoming a multi-engine instructor means being ready to teach the why behind every twin-engine decision. {student} earned an MEI rating by bringing together strong right-seat teaching, precise Vmc discipline, engine-failure judgment, and a clear understanding of multi-engine systems. That is a major achievement for any flight instructor building a professional aviation career. Kentucky Flight Training Center is proud to celebrate this new multi-engine instructor at Bowman Field in Louisville, Kentucky. For pilots researching MEI training or multi-engine instructor training in Louisville, this certificate represents the skill and responsibility it takes to help the next generation of twin-engine pilots learn well.", hashtags: ["#MEI", "#MultiEngineInstructor", "#FlightInstructor", "#BowmanField", "#LouisvilleAviation"] }, // flight-instructor
+    { id: "cfi", title: "CFI", subtitle: "Instructor rating", image: "templates/cfi.jpg?v=e85f6f1c92", defaultRating: "CFI", theme: { accent: "#dc2626", soft: "#fceeee", line: "#f6c9c9", ink: "#a11414" }, captionEvent: "for passing your CFI checkride", captionBody: "Becoming a certified flight instructor means being ready to explain the why, not just demonstrate the how. {student} earned the CFI certificate by learning to fly from the right seat, teach clearly, and hold every lesson to a professional standard. That is a major achievement for any aspiring flight instructor. Kentucky Flight Training Center is proud to celebrate this new CFI at Bowman Field and the students who will benefit from the knowledge they share next.", hashtags: ["#CFI", "#FlightInstructor", "#BowmanField"] }, // flight-instructor
+    { id: "cfii", title: "CFII", subtitle: "Instrument instructor", image: "templates/cfii.jpg?v=e85f6f1c92", defaultRating: "CFII", theme: { accent: "#7c3aed", soft: "#f5effe", line: "#decefb", ink: "#4f0ac4" }, captionEvent: "for passing your CFII checkride", captionBody: "A CFII helps instrument students learn how to think ahead, manage workload, and fly safely when the outside view is not the answer. {student} earned this advanced instructor certificate through a lot of preparation, clear teaching, and strong instrument skills. We are proud to celebrate a new instrument flight instructor at Kentucky Flight Training Center and Bowman Field. Congratulations on a meaningful step in a professional aviation career—and on the pilots you will help train next.", hashtags: ["#CFII", "#FlightInstructor", "#BowmanField"] }, // specialty-operations
   ];
 
   var RATINGS = ["CFI", "CFII", "MEI"];
@@ -118,18 +131,36 @@
     );
   }
 
+  /* The site's typeface at three fixed widths. Canvas text ignores width
+     keywords in some browsers, so each width is its own face: a face that
+     covers a single width is always drawn at that width. */
+  var CARD_FACES = { "Card Name": "66%", "Card Label": "112%", "Card Line": "86%" };
+
+  function loadCardFaces() {
+    return Promise.all(Object.keys(CARD_FACES).map(function (family) {
+      var face = new FontFace(family, "url(/assets/fonts/archivo-latin-wdth.woff2) format('woff2')", {
+        weight: "100 900",
+        stretch: CARD_FACES[family],
+      });
+      document.fonts.add(face);
+      return face.load();
+    }));
+  }
+
   function drawFittedText(ctx, text, centerX, baseline, opts) {
     var size = opts.startSize;
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
     var supportsLetterSpacing = "letterSpacing" in ctx;
     while (size > opts.minSize) {
-      ctx.font = opts.weight + " " + size + "px 'Inter Tight', Inter, sans-serif";
+      ctx.font = opts.weight + " " + size + "px '" + opts.face + "', 'Archivo 22', sans-serif";
       if (supportsLetterSpacing) ctx.letterSpacing = opts.letterSpacing + "px";
       if (ctx.measureText(text).width <= opts.maxWidth) break;
       size -= 4;
     }
-    ctx.fillText(text, centerX, baseline);
+    // A name that had to shrink stays centered in its space instead of sinking.
+    var lift = opts.lift ? (opts.startSize - size) * 0.36 * opts.lift : 0;
+    ctx.fillText(text, centerX, baseline - lift);
     if (supportsLetterSpacing) ctx.letterSpacing = "0px";
   }
 
@@ -155,46 +186,62 @@
         data.photo.naturalWidth * crop.scale,
         data.photo.naturalHeight * crop.scale
       );
+      // The photo sits a little below its metal frame, so the frame shades its edge.
+      ctx.strokeStyle = "#000000";
+      ctx.lineWidth = 40;
+      [[26, 7, 14, 0.42], [7, 2, 5, 0.4]].forEach(function (s) {
+        ctx.shadowBlur = s[0];
+        ctx.shadowOffsetX = s[1];
+        ctx.shadowOffsetY = s[2];
+        ctx.shadowColor = "rgba(0, 5, 20, " + s[3] + ")";
+        roundedRectPath(ctx, PHOTO_BOX.x - 20, PHOTO_BOX.y - 20, PHOTO_BOX.w + 40, PHOTO_BOX.h + 40, PHOTO_BOX.r + 20);
+        ctx.stroke();
+      });
       ctx.restore();
     }
 
-    // Text — white with a soft drop shadow, matching the template look
-    ctx.fillStyle = "#ffffff";
-    ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
-    ctx.shadowBlur = 12;
+    var ink = data.ink || CARD_INK.white;
+    ctx.fillStyle = ink.name;
+    ctx.shadowColor = ink.shadow;
+    ctx.shadowBlur = 10;
     ctx.shadowOffsetY = 4;
 
-    var cx = CANVAS.w / 2;
+    // Centered on the photo window, like the title
+    var cx = PHOTO_BOX.x + PHOTO_BOX.w / 2;
     if (data.studentName.trim()) {
       drawFittedText(ctx, data.studentName.trim().toUpperCase(), cx, TEXT_LAYOUT.studentBaseline, {
-        weight: 600,
-        startSize: 148,
-        minSize: 48,
+        weight: 900,
+        face: "Card Name",
+        lift: 0.75,
+        startSize: 152,
+        minSize: 32,
         maxWidth: TEXT_LAYOUT.studentMaxWidth,
         letterSpacing: 2,
       });
     }
     if (data.instructorName.trim()) {
-      // Slightly gray to set the instructor lines apart from the student's pure white name
-      ctx.fillStyle = "#e3e3e3";
+      ctx.fillStyle = ink.label;
       drawFittedText(ctx, "INSTRUCTED BY", cx, TEXT_LAYOUT.labelBaseline, {
-        weight: 500,
-        startSize: 76,
-        minSize: 40,
+        weight: 700,
+        face: "Card Label",
+        startSize: 40,
+        minSize: 28,
         maxWidth: TEXT_LAYOUT.instructorMaxWidth,
-        letterSpacing: 10,
+        letterSpacing: 5,
       });
+      ctx.fillStyle = ink.name;
       drawFittedText(
         ctx,
         data.rating + " " + data.instructorName.trim().toUpperCase(),
         cx,
         TEXT_LAYOUT.nameBaseline,
         {
-          weight: 500,
-          startSize: 72,
-          minSize: 36,
+          weight: 820,
+          face: "Card Line",
+          startSize: 76,
+          minSize: 30,
           maxWidth: TEXT_LAYOUT.instructorMaxWidth,
-          letterSpacing: 4,
+          letterSpacing: 1,
         }
       );
     }
@@ -740,6 +787,7 @@
       rating: state.rating,
       photo: state.photo,
       crop: state.crop,
+      ink: inkFor(state.templateId),
     });
   }
 
@@ -1720,11 +1768,9 @@
     // Preload the certificate font at the exact weights/sizes used on the
     // canvas so the first render is never drawn in a fallback face.
     Promise.all([
-      // One per size/weight the compositor actually draws with — the shrink
-      // loop measures text, so a fallback face here would mis-size the name.
-      document.fonts.load("600 148px 'Inter Tight'"),
-      document.fonts.load("500 76px 'Inter Tight'"),
-      document.fonts.load("500 72px 'Inter Tight'"),
+      // The shrink loop measures text, so a fallback face here would
+      // mis-size the name.
+      loadCardFaces(),
       document.fonts.ready,
     ])
       .then(function () {

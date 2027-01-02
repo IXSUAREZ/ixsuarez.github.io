@@ -56,6 +56,21 @@ page is readable, pauses off screen, and follows the real sun in Louisville.
 | Certificate Generator | print table | `assets/tool-system/certgen.css` |
 | Flight Lesson Guide | drawing board | `flight-lesson-guide/styles.css` |
 
+### Certificate cards
+
+The ten cards in `certificate-generator/templates/` share one layout: 1080 × 1920, a metal-framed
+plate, a raised title, the photo window, three lines of names, and the school badge. What changes is
+the place around the plate. Keep these rules when a card is added or redrawn:
+
+- **Gold plate means commercial. Black cockpit means multi-engine.** Commercial is gold on gold,
+  Multi-Engine Commercial is a gold plate on a black panel, and Multi-Engine Rating Added is a
+  graphite plate on a black panel with two RPM gauges.
+- Names are printed near-black on gold plates and white on the others (`inkFor`).
+- Keep the space beside the badge light: at most one small object on each side.
+- The photo window (`PHOTO_BOX`) and text lines (`TEXT_LAYOUT`) are part of the artwork. Change them together.
+- Names use the site's Archivo at fixed widths (`CARD_FACES`), because some browsers ignore width
+  keywords in canvas text.
+
 The packaged apps are not rebuilt. The look is CSS plus small scripts beside each app, which only read what the
 app shows. FlightRisk's scenery never reacts to the score, so a pretty sky cannot read as "go". Crank & Core's
 loading picture follows the real download and never adds a wait.

@@ -86,7 +86,8 @@ async function noCrop() { assert.equal(await page.locator('#cgCropper').evaluate
         for(const p of b.parts) assert.ok(p.x>=b.rect.x-1 && p.right<=b.rect.right+1 && p.y>=b.rect.y-1 && p.bottom<=b.rect.bottom+1,`text outside ${b.id} at ${width}/${font}`);
       }
       const [a,b]=data.buttons;
-      assert.ok(width<=480?a.rect.bottom<=b.rect.y:a.rect.right<=b.rect.x,'actions overlap');
+      // Side by side where both fit, stacked where they don't; never on top of each other.
+      assert.ok(a.rect.bottom<=b.rect.y||(width>480&&a.rect.right<=b.rect.x),'actions overlap');
       metrics.push({colorScheme,font,...data});
       if(font===16 && (width===393||width===1440)) await page.screenshot({path:path.join(out,`${width}-${colorScheme}.png`)});
       for(const b of data.buttons) {

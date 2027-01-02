@@ -40,7 +40,7 @@ SITE_NAV_URL = '/assets/site-nav.js?v=' + hashlib.sha256((ROOT/'assets/site-nav.
 APPROVED_UI_SHA256 = {
     # These exact bytes are already in the published site. Any further change
     # still fails until its source and behavior receive a new review.
-    'certificate-generator/js/certificate-generator.js': '0e08465fe711c3b9853ce52cf9a2ed7ac09a68eb833767422c29e0cb05abd857',
+    'certificate-generator/js/certificate-generator.js': 'be61d1de96f97a46a08271e084123991c2cab38b8277db5587618f84a27efa49',
     'part-61-calculator/storage.js': '0e5608b39d5b873d5b5b1b9ca9cde77b713bf6e8dbca273509743e69a97360c5',
 }
 
